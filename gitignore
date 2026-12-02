@@ -1,0 +1,18 @@
+# data: downloaded PDFs and derived files are not committed
+# papers.json IS committed, so the corpus can be rebuilt by rerunning collect.py
+data/pdfs/
+data/figures/
+data/chunks.json
+data/tables.json
+data/index/
+cache/
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# os / editor
+.DS_Store
+.vscode/settings.json
