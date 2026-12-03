@@ -2,7 +2,8 @@
 Step 4 of the pipeline: turn results tables into structured claims, then
 find where papers disagree.
 
-A claim is a (method, dataset, metric, value) tuple. Once claims are
+A claim is a (method, dataset, metric, value) tuple -- the same shape the
+ORKG leaderboard work uses for empirical AI papers. Once claims are
 structured, "do these papers agree?" becomes a query rather than a
 reading task.
 
@@ -146,6 +147,10 @@ METRIC_PATTERNS = [
     ("mae", "mae"),
     ("rank", "rank"),
     ("auc", "auc"),
+    ("ari", "ari"),
+    ("adjusted rand", "ari"),
+    ("nmi", "nmi"),
+    ("silhouette", "silhouette"),
 ]
 
 # Metrics that cannot plausibly exceed 100, used to reject a number that
@@ -173,6 +178,41 @@ Rules:
 - If this is not a results table with numeric scores, return
   {{"metric": "", "methods": [], "rows": []}}.
 - Do not invent rows or columns.
+
+Table:
+{grid}
+
+Return JSON of this shape:
+{{"metric": "accuracy",
+  "methods": ["MethodA", "MethodB"],
+  "rows": [{{"dataset": "Epilepsy", "values": ["0.98", "0.96"]}}]}}"""
+
+
+RETRY_PROMPT = """This is a results table from a machine learning paper
+comparing several methods across several datasets.
+{caption}
+
+The metric is not named in the header or the caption. In this literature a
+table of datasets against methods, with values between 0 and 1 or between
+0 and 100, reports classification accuracy. Assume accuracy unless the
+table clearly says otherwise.
+
+Rules:
+- "methods" are the systems compared, usually the column headers. Leave out
+  columns that are not the metric, such as train size, number of
+  parameters, series length or rank.
+- Each row is one dataset, values in the same order as "methods".
+- Copy names and values exactly as written. Use null for empty or "N/A".
+- Headers are sometimes merged by PDF extraction, as in
+  "SC ResNet50 ResNet152". Split them into the separate methods they name.
+- Never invent a name. Every method and dataset name you report must
+  appear in the table text above, copied from it.
+- If the method or dataset names are not legible in the table, return
+  {{"metric": "", "methods": [], "rows": []}}. Returning nothing is
+  correct and useful; inventing names like "MethodA" or "Dataset1" is
+  not, and will be discarded.
+- If the table really is not a comparison of methods over datasets,
+  return {{"metric": "", "methods": [], "rows": []}}.
 
 Table:
 {grid}
@@ -243,12 +283,41 @@ def table_captions(data_dir):
     return captions
 
 
-def is_results_table(grid):
-    """Does this table mention a known benchmark?"""
+def mentions_benchmark(grid):
+    """Does this table name a dataset or archive we recognise?"""
     return any(
         re.search(r"\b" + re.escape(name), grid, re.IGNORECASE)
         for name in BENCHMARK_HINTS
     )
+
+
+def looks_like_results_matrix(grid, min_rows=4, min_columns=3):
+    """Does this look like a comparison matrix, whatever it names?
+
+    A lexical filter misses tables whose datasets are not in the hint
+    list -- the UCR univariate archive has over a hundred names. This
+    looks at the shape instead: several labelled rows, several columns,
+    and mostly numeric cells.
+    """
+    rows = [r for r in grid.split("\n") if r.strip()]
+    if len(rows) < min_rows:
+        return False
+
+    numeric_rows = 0
+    for row in rows[1:]:
+        cells = [c.strip() for c in row.split("|")]
+        if len(cells) < min_columns:
+            continue
+        numbers = sum(1 for c in cells if re.fullmatch(r"[-+]?\d*\.?\d+%?", c))
+        if numbers >= min_columns - 1 and numbers >= len(cells) / 2:
+            numeric_rows += 1
+
+    return numeric_rows >= min_rows - 1
+
+
+def is_results_table(grid):
+    """Worth sending to the model?"""
+    return mentions_benchmark(grid) or looks_like_results_matrix(grid)
 
 
 # The model is asked for {"claims": [...]} but small models wrap the list
@@ -361,6 +430,29 @@ def extract_claims(table, cache_dir="cache", timeout=180, debug=False):
     found = matrix_claims(data)
     if found is None:
         found = claim_list(data)
+
+    # Second chance. A real results table whose metric is named nowhere
+    # makes the model give up, because the prompt tells it to take the
+    # metric from the header or the caption. The retry states the
+    # convention explicitly. Only empty results reach here, so cached
+    # successes are untouched.
+    if not found:
+        retry = ask_llm(
+            RETRY_PROMPT.format(
+                caption=f"Caption: {caption}\n" if caption else "",
+                grid=table["grid"][:MAX_GRID],
+            ),
+            cache_dir,
+            timeout,
+        )
+        try:
+            data = json.loads(retry)
+        except (json.JSONDecodeError, TypeError):
+            data = {}
+        found = matrix_claims(data) or claim_list(data) or []
+        if debug and found:
+            print(f"    retry recovered {len(found)} claims")
+
     if debug:
         print(f"    parsed {len(found)} raw claims")
     return found
@@ -469,6 +561,42 @@ def to_fraction(value, metric):
     return value
 
 
+# Names the model emits when it cannot read the real labels. Observed
+# in practice: MethodA, Method1, Dataset2, "Class 3". These are not in
+# the paper, and when several papers produce the same placeholder they
+# match each other and manufacture conflicts that do not exist.
+PLACEHOLDER = re.compile(
+    r"^(method|model|dataset|data|class|approach|algorithm|system|baseline"
+    r"|column|row|feature|variable|group|set|task)"
+    r"[\s_-]*([a-z]|\d+|[ivx]+)$",
+    re.IGNORECASE,
+)
+
+
+def is_placeholder(name):
+    """Is this a generic stand-in rather than a real name?"""
+    return bool(PLACEHOLDER.match(str(name).strip()))
+
+
+def name_in_grid(name, grid, minimum=3):
+    """Does this name actually appear in the table it came from?
+
+    The decisive check against fabrication. Anything the model reports
+    that is not in the source text was invented -- whether a placeholder
+    like "MethodA" or a plausible-looking name taken from elsewhere in
+    the paper. Compared with punctuation and spacing removed, so
+    "Disjoint-CNN" matches "Disjoint CNN" and a header merged by PDF
+    extraction such as "SC ResNet50 ResNet152" still matches "ResNet50".
+
+    Names shorter than `minimum` characters are not checked, since a
+    two-letter string matches almost anything by chance.
+    """
+    key = re.sub(r"[^a-z0-9]", "", str(name).lower())
+    if len(key) < minimum:
+        return True
+    return key in re.sub(r"[^a-z0-9]", "", grid.lower())
+
+
 def looks_transposed(raw_claims):
     """Did the model read the row labels as methods?
 
@@ -535,6 +663,19 @@ def claim_rows(table, raw_claims, debug=False, return_dropped=False):
         # rows and columns are both dataset names is handled too.
         if transposed:
             method_raw, dataset_raw = dataset_raw, method_raw
+
+        # Generic stand-ins are never real names.
+        if is_placeholder(method_raw) or is_placeholder(dataset_raw):
+            dropped["placeholder name, invented by the model"] += 1
+            continue
+
+        # A name absent from the source grid was not read from it.
+        if not name_in_grid(method_raw, table["grid"]):
+            dropped["method name not in the table"] += 1
+            continue
+        if not name_in_grid(dataset_raw, table["grid"]):
+            dropped["dataset name not in the table"] += 1
+            continue
 
         method = normalize_name(method_raw, METHOD_ALIASES)
         dataset = normalize_name(dataset_raw, DATASET_ALIASES)
