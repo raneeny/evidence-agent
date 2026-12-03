@@ -180,18 +180,159 @@ def check_ingestion(data_dir):
     print(f"figures with no image  : {len(missing_images)}")
 
 
+def check_index(data_dir):
+    """Did index.py produce a usable, self-consistent index?"""
+    index_dir = os.path.join(data_dir, "index")
+    vectors_path = os.path.join(index_dir, "vectors.npy")
+    chunks_path = os.path.join(index_dir, "chunks.json")
+
+    if not os.path.exists(vectors_path):
+        print("index missing -- run: python index.py --data data --build")
+        return
+
+    import numpy as np
+
+    vectors = np.load(vectors_path)
+    with open(chunks_path) as f:
+        indexed = json.load(f)
+
+    print(f"indexed chunks        : {len(indexed)}")
+    print(f"vectors               : {vectors.shape}")
+
+    # The single most dangerous failure here. vectors.npy row i must be
+    # the embedding of indexed[i]. If they drift apart, every result
+    # cites the wrong chunk, and nothing looks broken -- the scores are
+    # still plausible and the text is still real.
+    aligned = len(indexed) == vectors.shape[0]
+    print(f"rows match chunks     : {aligned}"
+          f"{'' if aligned else '  <-- MISALIGNED, rebuild the index'}")
+
+    # search() uses a dot product as cosine similarity, which is only
+    # valid if the vectors are unit length.
+    norms = np.linalg.norm(vectors, axis=1)
+    print(f"vector norms          : min {norms.min():.3f} max {norms.max():.3f}"
+          f"  (expect ~1.0)")
+
+    # A zero vector matches nothing; a NaN poisons every comparison.
+    print(f"zero vectors          : {int((norms < 1e-6).sum())}")
+    print(f"vectors with NaN      : {int(np.isnan(vectors).any(axis=1).sum())}")
+
+    # Near-duplicate text wastes retrieval slots: two copies of one
+    # passage look like two sources agreeing.
+    texts = collections.Counter(c["text"] for c in indexed)
+    repeated = [t for t, n in texts.items() if n > 1]
+    print(f"duplicate chunk texts : {len(repeated)}")
+
+    # What the filters removed, as a share of the original.
+    all_chunks = load(data_dir, "chunks.json")
+    if all_chunks:
+        removed = len(all_chunks) - len(indexed)
+        print(f"filtered out          : {removed} of {len(all_chunks)} "
+              f"({100 * removed / len(all_chunks):.0f}%)")
+
+    papers = len({c["paper_id"] for c in indexed})
+    print(f"papers represented    : {papers}")
+
+
+def check_claims(data_dir):
+    """Is the claim store comparable, and are its values plausible?"""
+    db_path = os.path.join(data_dir, "claims.db")
+    if not os.path.exists(db_path):
+        print("claims.db missing -- run: python claims.py --data data --extract")
+        return
+
+    import sqlite3
+
+    connection = sqlite3.connect(db_path)
+    try:
+        total = connection.execute("SELECT COUNT(*) FROM claims").fetchone()[0]
+    except sqlite3.OperationalError:
+        print("claims.db has no claims table -- the extraction did not finish")
+        return
+
+    papers, tables, datasets, methods = connection.execute(
+        "SELECT COUNT(DISTINCT paper_id), COUNT(DISTINCT table_id),"
+        " COUNT(DISTINCT dataset), COUNT(DISTINCT method) FROM claims"
+    ).fetchone()
+    print(f"claims                : {total}")
+    print(f"from papers / tables  : {papers} / {tables}")
+    print(f"datasets / methods    : {datasets} / {methods}")
+
+    print("metrics               :")
+    for metric, n in connection.execute(
+        "SELECT metric, COUNT(*) FROM claims GROUP BY metric ORDER BY 2 DESC"
+    ):
+        print(f"   {n:5d}  {metric}")
+
+    # Bounded metrics must sit in [0, 1] after rescaling. Anything
+    # outside means to_fraction did not fire, and that single failure
+    # turns every percent-vs-fraction pair into a false conflict.
+    bounded = ("accuracy", "f1", "auc", "auroc", "auprc", "precision", "recall")
+    out_of_range = connection.execute(
+        "SELECT COUNT(*) FROM claims WHERE metric IN ({}) "
+        "AND (value < 0 OR value > 1)".format(",".join("?" * len(bounded))),
+        bounded,
+    ).fetchone()[0]
+    print(f"\nbounded values outside [0,1]: {out_of_range}"
+          f"{'' if out_of_range == 0 else '  <-- rescaling failed'}")
+
+    # Exact 0 or 1 is occasionally real but usually a parsing artefact.
+    extremes = connection.execute(
+        "SELECT COUNT(*) FROM claims WHERE value IN (0.0, 1.0)"
+    ).fetchone()[0]
+    print(f"values exactly 0 or 1       : {extremes}")
+
+    # One paper supplying most claims means one big table dominates the
+    # store, and cross-paper comparison will be thin.
+    top = connection.execute(
+        "SELECT paper_id, COUNT(*) FROM claims GROUP BY paper_id"
+        " ORDER BY 2 DESC LIMIT 3"
+    ).fetchall()
+    print(f"claims per paper, top 3     : {top}")
+
+    # The same cell reported twice within one table is an extraction
+    # error rather than a disagreement -- a useful quality signal.
+    within = connection.execute(
+        """
+        SELECT COUNT(*) FROM (
+            SELECT table_id, method, dataset, metric
+            FROM claims GROUP BY table_id, method, dataset, metric
+            HAVING COUNT(DISTINCT value) > 1
+        )
+        """
+    ).fetchone()[0]
+    print(f"same cell twice in a table  : {within}  (extraction error signal)")
+
+    # The precondition for the whole conflict component.
+    comparable = connection.execute(
+        """
+        SELECT COUNT(*) FROM (
+            SELECT method, dataset, metric FROM claims
+            GROUP BY method, dataset, metric
+            HAVING COUNT(DISTINCT paper_id) > 1
+        )
+        """
+    ).fetchone()[0]
+    print(f"\ncells reported by >1 paper  : {comparable}")
+    if comparable < 10:
+        print("   too few for cross-paper conflicts -- broaden BENCHMARK_HINTS")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--data", default="data")
     parser.add_argument(
         "--stage",
         default="collection",
-        choices=["collection", "ingestion"],
+        choices=["collection", "ingestion", "index", "claims"],
         help="which stage's output to check",
     )
     args = parser.parse_args()
 
-    if args.stage == "collection":
-        check_collection(args.data)
-    else:
-        check_ingestion(args.data)
+    checks = {
+        "collection": check_collection,
+        "ingestion": check_ingestion,
+        "index": check_index,
+        "claims": check_claims,
+    }
+    checks[args.stage](args.data)
