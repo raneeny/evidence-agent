@@ -1,0 +1,677 @@
+[
+  {
+    "arxiv_id": "2103.14438v1",
+    "title": "Gated Transformer Networks for Multivariate Time Series Classification",
+    "abstract": "Deep learning model (primarily convolutional networks and LSTM) for time series classification has been studied broadly by the community with the wide applications in different domains like healthcare, finance, industrial engineering and IoT. Meanwhile, Transformer Networks recently achieved frontier performance on various natural language processing and computer vision tasks. In this work, we explored a simple extension of the current Transformer Networks with gating, named Gated Transformer Networks (GTN) for the multivariate time series classification problem. With the gating that merges two towers of Transformer which model the channel-wise and step-wise correlations respectively, we show how GTN is naturally and effectively suitable for the multivariate time series classification task. We conduct comprehensive experiments on thirteen dataset with full ablation study. Our results show that GTN is able to achieve competing results with current state-of-the-art deep learning models. We also explored the attention map for the natural interpretability of GTN on time series modeling. Our preliminary results provide a strong baseline for the Transformer Networks on multivariate time series classification task and grounds the foundation for future research.",
+    "published": "2021-03-26",
+    "authors": [
+      "Minghao Liu",
+      "Shengqi Ren",
+      "Siyuan Ma",
+      "Jiahui Jiao",
+      "Yizhou Chen",
+      "Zhiguang Wang",
+      "Wei Song"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2103.14438v1",
+    "pdf_path": "data/pdfs/2103.14438v1.pdf"
+  },
+  {
+    "arxiv_id": "2305.05532v1",
+    "title": "An ensemble of convolution-based methods for fault detection using vibration signals",
+    "abstract": "This paper focuses on solving a fault detection problem using multivariate time series of vibration signals collected from planetary gearboxes in a test rig. Various traditional machine learning and deep learning methods have been proposed for multivariate time-series classification, including distance-based, functional data-oriented, feature-driven, and convolution kernel-based methods. Recent studies have shown using convolution kernel-based methods like ROCKET, and 1D convolutional neural networks with ResNet and FCN, have robust performance for multivariate time-series data classification. We propose an ensemble of three convolution kernel-based methods and show its efficacy on this fault detection problem by outperforming other approaches and achieving an accuracy of more than 98.8\\%.",
+    "published": "2023-05-05",
+    "authors": [
+      "Xian Yeow Lee",
+      "Aman Kumar",
+      "Lasitha Vidyaratne",
+      "Aniruddha Rajendra Rao",
+      "Ahmed Farahat",
+      "Chetan Gupta"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2305.05532v1",
+    "pdf_path": "data/pdfs/2305.05532v1.pdf"
+  },
+  {
+    "arxiv_id": "2304.05078v1",
+    "title": "TodyNet: Temporal Dynamic Graph Neural Network for Multivariate Time Series Classification",
+    "abstract": "Multivariate time series classification (MTSC) is an important data mining task, which can be effectively solved by popular deep learning technology. Unfortunately, the existing deep learning-based methods neglect the hidden dependencies in different dimensions and also rarely consider the unique dynamic features of time series, which lack sufficient feature extraction capability to obtain satisfactory classification accuracy. To address this problem, we propose a novel temporal dynamic graph neural network (TodyNet) that can extract hidden spatio-temporal dependencies without undefined graph structure. It enables information flow among isolated but implicit interdependent variables and captures the associations between different time slots by dynamic graph mechanism, which further improves the classification performance of the model. Meanwhile, the hierarchical representations of graphs cannot be learned due to the limitation of GNNs. Thus, we also design a temporal graph pooling layer to obtain a global graph-level representation for graph learning with learnable temporal parameters. The dynamic graph, graph information propagation, and temporal convolution are jointly learned in an end-to-end framework. The experiments on 26 UEA benchmark datasets illustrate that the proposed TodyNet outperforms existing deep learning-based methods in the MTSC tasks.",
+    "published": "2023-04-11",
+    "authors": [
+      "Huaiyuan Liu",
+      "Xianzhang Liu",
+      "Donghua Yang",
+      "Zhiyu Liang",
+      "Hongzhi Wang",
+      "Yong Cui",
+      "Jun Gu"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2304.05078v1",
+    "pdf_path": "data/pdfs/2304.05078v1.pdf"
+  },
+  {
+    "arxiv_id": "2106.09636v2",
+    "title": "Multi-Stage Prototype Learning for Interpretable Time Series Classification",
+    "abstract": "Deep learning methods are powerful tools in classifying multivariate time series data. Despite their high performance, these methods are hard to interpret, which diminishes their applications in high-risk domains such as healthcare. In this paper, we propose a novel multi-stage prototype learning framework for multivariate time series classification. By design, our framework identifies predictive temporal patterns in individual variables as well as cross-variable patterns that are highly predictive of each class. We validate our model on one simulated and four real-world datasets and demonstrate comparable accuracy to state-of-the-art methods while providing substantially improved interpretability through explicit, hierarchical prototype-based explanations. These explanations reveal both single-variable temporal patterns as well as cross-variable interactions that are most predictive for each class, providing insights into underlying mechanisms of the predictive model.",
+    "published": "2021-06-17",
+    "authors": [
+      "Bhavesh Kalisetti",
+      "Vincent Wang",
+      "Gaurav R. Ghosal",
+      "Maryam Bijanzadeh",
+      "Reza Abbasi-Asl"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2106.09636v2",
+    "pdf_path": "data/pdfs/2106.09636v2.pdf"
+  },
+  {
+    "arxiv_id": "2302.06683v2",
+    "title": "Enhancing Multivariate Time Series Classifiers through Self-Attention and Relative Positioning Infusion",
+    "abstract": "Time Series Classification (TSC) is an important and challenging task for many visual computing applications. Despite the extensive range of methods developed for TSC, relatively few utilized Deep Neural Networks (DNNs). In this paper, we propose two novel attention blocks (Global Temporal Attention and Temporal Pseudo-Gaussian augmented Self-Attention) that can enhance deep learning-based TSC approaches, even when such approaches are designed and optimized for a specific dataset or task. We validate this claim by evaluating multiple state-of-the-art deep learning-based TSC models on the University of East Anglia (UEA) benchmark, a standardized collection of 30 Multivariate Time Series Classification (MTSC) datasets. We show that adding the proposed attention blocks improves base models' average accuracy by up to 3.6%. Additionally, the proposed TPS block uses a new injection module to include the relative positional information in transformers. As a standalone unit with less computational complexity, it enables TPS to perform better than most of the state-of-the-art DNN-based TSC methods. The source codes for our experimental setups and proposed attention blocks are made publicly available.",
+    "published": "2023-02-13",
+    "authors": [
+      "Mehryar Abbasi",
+      "Parvaneh Saeedi"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2302.06683v2",
+    "pdf_path": "data/pdfs/2302.06683v2.pdf"
+  },
+  {
+    "arxiv_id": "2406.06518v1",
+    "title": "Data Augmentation for Multivariate Time Series Classification: An Experimental Study",
+    "abstract": "Our study investigates the impact of data augmentation on the performance of multivariate time series models, focusing on datasets from the UCR archive. Despite the limited size of these datasets, we achieved classification accuracy improvements in 10 out of 13 datasets using the Rocket and InceptionTime models. This highlights the essential role of sufficient data in training effective models, paralleling the advancements seen in computer vision. Our work delves into adapting and applying existing methods in innovative ways to the domain of multivariate time series classification. Our comprehensive exploration of these techniques sets a new standard for addressing data scarcity in time series analysis, emphasizing that diverse augmentation strategies are crucial for unlocking the potential of both traditional and deep learning models. Moreover, by meticulously analyzing and applying a variety of augmentation techniques, we demonstrate that strategic data enrichment can enhance model accuracy. This not only establishes a benchmark for future research in time series analysis but also underscores the importance of adopting varied augmentation approaches to improve model performance in the face of limited data availability.",
+    "published": "2024-06-10",
+    "authors": [
+      "Romain Ilbert",
+      "Thai V. Hoang",
+      "Zonghua Zhang"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2406.06518v1",
+    "pdf_path": "data/pdfs/2406.06518v1.pdf"
+  },
+  {
+    "arxiv_id": "2604.16119v1",
+    "title": "Univariate Channel Fusion for Multivariate Time Series Classification",
+    "abstract": "Multivariate time series classification (MTSC) plays a crucial role in various domains, including biomedical signal analysis and motion monitoring. However, existing approaches, particularly deep learning models, often require high computational resources, making them unsuitable for real-time applications or deployment on low-cost hardware, such as IoT devices and wearable systems. In this paper, we propose the Univariate Channel Fusion (UCF) method to deal with MTSC efficiently. UCF transforms multivariate time series into a univariate representation through simple channel fusion strategies such as the mean, median, or dynamic time warping barycenter. This transformation enables the use of any classifier originally designed for univariate time series, providing a flexible and computationally lightweight alternative to complex models. We evaluate UCF in five case studies covering diverse application domains, including chemical monitoring, brain-computer interfaces, and human activity analysis. The results demonstrate that UCF often outperforms baseline methods and state-of-the-art algorithms tailored for MTSC, while achieving substantial gains in computational efficiency, being particularly effective in problems with high inter-channel correlation.",
+    "published": "2026-04-17",
+    "authors": [
+      "Fernando Moro",
+      "Vinicius M. A. Souza"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2604.16119v1",
+    "pdf_path": "data/pdfs/2604.16119v1.pdf"
+  },
+  {
+    "arxiv_id": "2503.05582v1",
+    "title": "MPTSNet: Integrating Multiscale Periodic Local Patterns and Global Dependencies for Multivariate Time Series Classification",
+    "abstract": "Multivariate Time Series Classification (MTSC) is crucial in extensive practical applications, such as environmental monitoring, medical EEG analysis, and action recognition. Real-world time series datasets typically exhibit complex dynamics. To capture this complexity, RNN-based, CNN-based, Transformer-based, and hybrid models have been proposed. Unfortunately, current deep learning-based methods often neglect the simultaneous construction of local features and global dependencies at different time scales, lacking sufficient feature extraction capabilities to achieve satisfactory classification accuracy. To address these challenges, we propose a novel Multiscale Periodic Time Series Network (MPTSNet), which integrates multiscale local patterns and global correlations to fully exploit the inherent information in time series. Recognizing the multi-periodicity and complex variable correlations in time series, we use the Fourier transform to extract primary periods, enabling us to decompose data into multiscale periodic segments. Leveraging the inherent strengths of CNN and attention mechanism, we introduce the PeriodicBlock, which adaptively captures local patterns and global dependencies while offering enhanced interpretability through attention integration across different periodic scales. The experiments on UEA benchmark datasets demonstrate that the proposed MPTSNet outperforms 21 existing advanced baselines in the MTSC tasks.",
+    "published": "2025-03-07",
+    "authors": [
+      "Yang Mu",
+      "Muhammad Shahzad",
+      "Xiao Xiang Zhu"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2503.05582v1",
+    "pdf_path": "data/pdfs/2503.05582v1.pdf"
+  },
+  {
+    "arxiv_id": "2610.23353v1",
+    "title": "RTSM: Adapting Recursive Models to Multivariate Time-Series Classification",
+    "abstract": "Accurate multivariate time-series classification requires extracting temporal features and integrating information across a sequence. Weight-tied refinement offers a way to repeatedly process these features without allocating new parameters at each stage. Applying this principle to time series requires choosing both a temporal representation and a latent-state organization suited to classification. We introduce the Recursive Time-Series Model (RTSM), which combines a learned convolutional temporal tokenizer, single-state weight-tied refinement, and a pooled classification readout. Across all 30 UEA datasets, RTSM achieves 72.81% mean accuracy under validation-based configuration and checkpoint selection, the highest observed mean among the 17 evaluated deep-learning models and 1.60 percentage points above MambaSL. Ablations on eight datasets favor the proposed tokenizer over a simple convolutional embedding and the single-state model over the tested two-state variants. The complete classifier reaches 86.10% mean accuracy versus 84.79% for a separately trained tokenizer-only classifier. These findings identify temporal encoding and state organization as key design choices for adapting recursive architectures to time series. The resulting classifier combines competitive accuracy with a shared refinement module whose parameter count is independent of computational depth.",
+    "published": "2026-10-16",
+    "authors": [
+      "Georg Tenzing",
+      "Anna Tegon",
+      "Luca Benini",
+      "Thorir Mar Ingolfsson"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2610.23353v1",
+    "pdf_path": "data/pdfs/2610.23353v1.pdf"
+  },
+  {
+    "arxiv_id": "2302.09818v1",
+    "title": "FormerTime: Hierarchical Multi-Scale Representations for Multivariate Time Series Classification",
+    "abstract": "Deep learning-based algorithms, e.g., convolutional networks, have significantly facilitated multivariate time series classification (MTSC) task. Nevertheless, they suffer from the limitation in modeling long-range dependence due to the nature of convolution operations. Recent advancements have shown the potential of transformers to capture long-range dependence. However, it would incur severe issues, such as fixed scale representations, temporal-invariant and quadratic time complexity, with transformers directly applicable to the MTSC task because of the distinct properties of time series data. To tackle these issues, we propose FormerTime, an hierarchical representation model for improving the classification capacity for the MTSC task. In the proposed FormerTime, we employ a hierarchical network architecture to perform multi-scale feature maps. Besides, a novel transformer encoder is further designed, in which an efficient temporal reduction attention layer and a well-informed contextual positional encoding generating strategy are developed. To sum up, FormerTime exhibits three aspects of merits: (1) learning hierarchical multi-scale representations from time series data, (2) inheriting the strength of both transformers and convolutional networks, and (3) tacking the efficiency challenges incurred by the self-attention mechanism. Extensive experiments performed on $10$ publicly available datasets from UEA archive verify the superiorities of the FormerTime compared to previous competitive baselines.",
+    "published": "2023-02-20",
+    "authors": [
+      "Mingyue Cheng",
+      "Qi Liu",
+      "Zhiding Liu",
+      "Zhi Li",
+      "Yucong Luo",
+      "Enhong Chen"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2302.09818v1",
+    "pdf_path": "data/pdfs/2302.09818v1.pdf"
+  },
+  {
+    "arxiv_id": "2508.08280v1",
+    "title": "MoSSDA: A Semi-Supervised Domain Adaptation Framework for Multivariate Time-Series Classification using Momentum Encoder",
+    "abstract": "Deep learning has emerged as the most promising approach in various fields; however, when the distributions of training and test data are different (domain shift), the performance of deep learning models can degrade. Semi-supervised domain adaptation (SSDA) is a major approach for addressing this issue, assuming that a fully labeled training set (source domain) is available, but the test set (target domain) provides labels only for a small subset. In this study, we propose a novel two-step momentum encoder-utilized SSDA framework, MoSSDA, for multivariate time-series classification. Time series data are highly sensitive to noise, and sequential dependencies cause domain shifts resulting in critical performance degradation. To obtain a robust, domain-invariant and class-discriminative representation, MoSSDA employs a domain-invariant encoder to learn features from both source and target domains. Subsequently, the learned features are fed to a mixup-enhanced positive contrastive module consisting of an online momentum encoder. The final classifier is trained with learned features that exhibit consistency and discriminability with limited labeled target domain data, without data augmentation. We applied a two-stage process by separating the gradient flow between the encoders and the classifier to obtain rich and complex representations. Through extensive experiments on six diverse datasets, MoSSDA achieved state-of-the-art performance for three different backbones and various unlabeled ratios in the target domain data. The Ablation study confirms that each module, including two-stage learning, is effective in improving the performance. Our code is available at https://github.com/seonyoungKimm/MoSSDA",
+    "published": "2025-08-01",
+    "authors": [
+      "Seonyoung Kim",
+      "Dongil Kim"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2508.08280v1",
+    "pdf_path": "data/pdfs/2508.08280v1.pdf"
+  },
+  {
+    "arxiv_id": "2010.05649v2",
+    "title": "Multivariate Time Series Classification with Hierarchical Variational Graph Pooling",
+    "abstract": "With the advancement of sensing technology, multivariate time series classification (MTSC) has recently received considerable attention. Existing deep learning-based MTSC techniques, which mostly rely on convolutional or recurrent neural networks, are primarily concerned with the temporal dependency of single time series. As a result, they struggle to express pairwise dependencies among multivariate variables directly. Furthermore, current spatial-temporal modeling (e.g., graph classification) methodologies based on Graph Neural Networks (GNNs) are inherently flat and cannot aggregate hub data in a hierarchical manner. To address these limitations, we propose a novel graph pooling-based framework MTPool to obtain the expressive global representation of MTS. We first convert MTS slices to graphs by utilizing interactions of variables via graph structure learning module and attain the spatial-temporal graph node features via temporal convolutional module. To get global graph-level representation, we design an \"encoder-decoder\" based variational graph pooling module for creating adaptive centroids for cluster assignments. Then we combine GNNs and our proposed variational graph pooling layers for joint graph representation learning and graph coarsening, after which the graph is progressively coarsened to one node. At last, a differentiable classifier takes this coarsened representation to get the final predicted class. Experiments on ten benchmark datasets exhibit MTPool outperforms state-of-the-art strategies in the MTSC task.",
+    "published": "2020-10-12",
+    "authors": [
+      "Ziheng Duan",
+      "Haoyan Xu",
+      "Yueyang Wang",
+      "Yida Huang",
+      "Anni Ren",
+      "Zhongbin Xu",
+      "Yizhou Sun",
+      "Wei Wang"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2010.05649v2",
+    "pdf_path": "data/pdfs/2010.05649v2.pdf"
+  },
+  {
+    "arxiv_id": "2305.16642v1",
+    "title": "Improving Position Encoding of Transformers for Multivariate Time Series Classification",
+    "abstract": "Transformers have demonstrated outstanding performance in many applications of deep learning. When applied to time series data, transformers require effective position encoding to capture the ordering of the time series data. The efficacy of position encoding in time series analysis is not well-studied and remains controversial, e.g., whether it is better to inject absolute position encoding or relative position encoding, or a combination of them. In order to clarify this, we first review existing absolute and relative position encoding methods when applied in time series classification. We then proposed a new absolute position encoding method dedicated to time series data called time Absolute Position Encoding (tAPE). Our new method incorporates the series length and input embedding dimension in absolute position encoding. Additionally, we propose computationally Efficient implementation of Relative Position Encoding (eRPE) to improve generalisability for time series. We then propose a novel multivariate time series classification (MTSC) model combining tAPE/eRPE and convolution-based input encoding named ConvTran to improve the position and data embedding of time series data. The proposed absolute and relative position encoding methods are simple and efficient. They can be easily integrated into transformer blocks and used for downstream tasks such as forecasting, extrinsic regression, and anomaly detection. Extensive experiments on 32 multivariate time-series datasets show that our model is significantly more accurate than state-of-the-art convolution and transformer-based models. Code and models are open-sourced at \\url{https://github.com/Navidfoumani/ConvTran}.",
+    "published": "2023-05-26",
+    "authors": [
+      "Navid Mohammadi Foumani",
+      "Chang Wei Tan",
+      "Geoffrey I. Webb",
+      "Mahsa Salehi"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2305.16642v1",
+    "pdf_path": "data/pdfs/2305.16642v1.pdf"
+  },
+  {
+    "arxiv_id": "2204.01379v3",
+    "title": "Taking ROCKET on an Efficiency Mission: Multivariate Time Series Classification with LightWaveS",
+    "abstract": "Nowadays, with the rising number of sensors in sectors such as healthcare and industry, the problem of multivariate time series classification (MTSC) is getting increasingly relevant and is a prime target for machine and deep learning approaches. Their expanding adoption in real-world environments is causing a shift in focus from the pursuit of ever-higher prediction accuracy with complex models towards practical, deployable solutions that balance accuracy and parameters such as prediction speed. An MTSC model that has attracted attention recently is ROCKET, based on random convolutional kernels, both because of its very fast training process and its state-of-the-art accuracy. However, the large number of features it utilizes may be detrimental to inference time. Examining its theoretical background and limitations enables us to address potential drawbacks and present LightWaveS: a framework for accurate MTSC, which is fast both during training and inference. Specifically, utilizing wavelet scattering transformation and distributed feature selection, we manage to create a solution that employs just 2.5% of the ROCKET features, while achieving accuracy comparable to recent MTSC models. LightWaveS also scales well across multiple compute nodes and with the number of input channels during training. In addition, it can significantly reduce the input size and provide insight to an MTSC problem by keeping only the most useful channels. We present three versions of our algorithm and their results on distributed training time and scalability, accuracy, and inference speedup. We show that we achieve speedup ranging from 9x to 53x compared to ROCKET during inference on an edge device, on datasets with comparable accuracy.",
+    "published": "2022-04-04",
+    "authors": [
+      "Leonardos Pantiskas",
+      "Kees Verstoep",
+      "Mark Hoogendoorn",
+      "Henri Bal"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2204.01379v3",
+    "pdf_path": "data/pdfs/2204.01379v3.pdf"
+  },
+  {
+    "arxiv_id": "2603.15939v1",
+    "title": "Data-Local Autonomous LLM-Guided Neural Architecture Search for Multiclass Multimodal Time-Series Classification",
+    "abstract": "Applying machine learning to sensitive time-series data is often bottlenecked by the iteration loop: Performance depends strongly on preprocessing and architecture, yet training often has to run on-premise under strict data-local constraints. This is a common problem in healthcare and other privacy-constrained domains (e.g., a hospital developing deep learning models on patient EEG). This bottleneck is particularly challenging in multimodal fusion, where sensor modalities must be individually preprocessed and then combined. LLM-guided neural architecture search (NAS) can automate this exploration, but most existing workflows assume cloud execution or access to data-derived artifacts that cannot be exposed. We present a novel data-local, LLM-guided search framework that handles candidate pipelines remotely while executing all training and evaluation locally under a fixed protocol. The controller observes only trial-level summaries, such as pipeline descriptors, metrics, learning-curve statistics, and failure logs, without ever accessing raw samples or intermediate feature representations. Our framework targets multiclass, multimodal learning via one-vs-rest binary experts per class and modality, a lightweight fusion MLP, and joint search over expert architectures and modality-specific preprocessing. We evaluate our method on two regimes: UEA30 (public multivariate time-series classification dataset) and SleepEDFx sleep staging (heterogeneous clinical modalities such as EEG, EOG, and EMG). The results show that the modular baseline model is strong, and the LLM-guided NAS further improves it. Notably, our method finds models that perform within published ranges across most benchmark datasets. Across both settings, our method reduces manual intervention by enabling unattended architecture search while keeping sensitive data on-premise.",
+    "published": "2026-03-16",
+    "authors": [
+      "Emil Hardarson",
+      "Luka Biedebach",
+      "\u00d3mar Bessi \u00d3marsson",
+      "Teitur Hr\u00f3lfsson",
+      "Anna Sigridur Islind",
+      "Mar\u00eda \u00d3skarsd\u00f3ttir"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2603.15939v1",
+    "pdf_path": "data/pdfs/2603.15939v1.pdf"
+  },
+  {
+    "arxiv_id": "2407.18439v1",
+    "title": "Impact of Recurrent Neural Networks and Deep Learning Frameworks on Real-time Lightweight Time Series Anomaly Detection",
+    "abstract": "Real-time lightweight time series anomaly detection has become increasingly crucial in cybersecurity and many other domains. Its ability to adapt to unforeseen pattern changes and swiftly identify anomalies enables prompt responses and critical decision-making. While several such anomaly detection approaches have been introduced in recent years, they primarily utilize a single type of recurrent neural networks (RNNs) and have been implemented in only one deep learning framework. It is unclear how the use of different types of RNNs available in various deep learning frameworks affects the performance of these anomaly detection approaches due to the absence of comprehensive evaluations. Arbitrarily choosing a RNN variant and a deep learning framework to implement an anomaly detection approach may not reflect its true performance and could potentially mislead users into favoring one approach over another. In this paper, we aim to study the influence of various types of RNNs available in popular deep learning frameworks on real-time lightweight time series anomaly detection. We reviewed several state-of-the-art approaches and implemented a representative anomaly detection approach using well-known RNN variants supported by three widely recognized deep learning frameworks. A comprehensive evaluation is then conducted to analyze the performance of each implementation across real-world, open-source time series datasets. The evaluation results provide valuable guidance for selecting the appropriate RNN variant and deep learning framework for real-time, lightweight time series anomaly detection.",
+    "published": "2024-07-26",
+    "authors": [
+      "Ming-Chang Lee",
+      "Jia-Chun Lin",
+      "Sokratis Katsikas"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2407.18439v1",
+    "pdf_path": "data/pdfs/2407.18439v1.pdf"
+  },
+  {
+    "arxiv_id": "2305.00595v2",
+    "title": "Impact of Deep Learning Libraries on Online Adaptive Lightweight Time Series Anomaly Detection",
+    "abstract": "Providing online adaptive lightweight time series anomaly detection without human intervention and domain knowledge is highly valuable. Several such anomaly detection approaches have been introduced in the past years, but all of them were only implemented in one deep learning library. With the development of deep learning libraries, it is unclear how different deep learning libraries impact these anomaly detection approaches since there is no such evaluation available. Randomly choosing a deep learning library to implement an anomaly detection approach might not be able to show the true performance of the approach. It might also mislead users in believing one approach is better than another. Therefore, in this paper, we investigate the impact of deep learning libraries on online adaptive lightweight time series anomaly detection by implementing two state-of-the-art anomaly detection approaches in three well-known deep learning libraries and evaluating how these two approaches are individually affected by the three deep learning libraries. A series of experiments based on four real-world open-source time series datasets were conducted. The results provide a good reference to select an appropriate deep learning library for online adaptive lightweight anomaly detection.",
+    "published": "2023-04-30",
+    "authors": [
+      "Ming-Chang Lee",
+      "Jia-Chun Lin"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2305.00595v2",
+    "pdf_path": "data/pdfs/2305.00595v2.pdf"
+  },
+  {
+    "arxiv_id": "2504.08827v2",
+    "title": "PatchTrAD: A Patch-Based Transformer focusing on Patch-Wise Reconstruction Error for Time Series Anomaly Detection",
+    "abstract": "Time series anomaly detection (TSAD) focuses on identifying whether observations in streaming data deviate significantly from normal patterns. With the prevalence of connected devices, anomaly detection on time series has become paramount, as it enables real-time monitoring and early detection of irregular behaviors across various application domains. In this work, we introduce PatchTrAD, a Patch-based Transformer model for time series anomaly detection. Our approach leverages a Transformer encoder along with the use of patches under a reconstructionbased framework for anomaly detection. Empirical evaluations on multiple benchmark datasets show that PatchTrAD is on par, in terms of detection performance, with state-of-the-art deep learning models for anomaly detection while being time efficient during inference.",
+    "published": "2025-04-10",
+    "authors": [
+      "Samy-Melwan Vilhes",
+      "Gilles Gasso",
+      "Mokhtar Z Alaya"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2504.08827v2",
+    "pdf_path": "data/pdfs/2504.08827v2.pdf"
+  },
+  {
+    "arxiv_id": "2211.05244v3",
+    "title": "Deep Learning for Time Series Anomaly Detection: A Survey",
+    "abstract": "Time series anomaly detection has applications in a wide range of research fields and applications, including manufacturing and healthcare. The presence of anomalies can indicate novel or unexpected events, such as production faults, system defects, or heart fluttering, and is therefore of particular interest. The large size and complex patterns of time series have led researchers to develop specialised deep learning models for detecting anomalous patterns. This survey focuses on providing structured and comprehensive state-of-the-art time series anomaly detection models through the use of deep learning. It providing a taxonomy based on the factors that divide anomaly detection models into different categories. Aside from describing the basic anomaly detection technique for each category, the advantages and limitations are also discussed. Furthermore, this study includes examples of deep anomaly detection in time series across various application domains in recent years. It finally summarises open issues in research and challenges faced while adopting deep anomaly detection models.",
+    "published": "2022-11-09",
+    "authors": [
+      "Zahra Zamanzadeh Darban",
+      "Geoffrey I. Webb",
+      "Shirui Pan",
+      "Charu C. Aggarwal",
+      "Mahsa Salehi"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2211.05244v3",
+    "pdf_path": "data/pdfs/2211.05244v3.pdf"
+  },
+  {
+    "arxiv_id": "2310.17748v3",
+    "title": "OrionBench: Benchmarking Time Series Generative Models in the Service of the End-User",
+    "abstract": "Time series anomaly detection is a vital task in many domains, including patient monitoring in healthcare, forecasting in finance, and predictive maintenance in energy industries. This has led to a proliferation of anomaly detection methods, including deep learning-based methods. Benchmarks are essential for comparing the performances of these models as they emerge, in a fair, rigorous, and reproducible approach. Although several benchmarks for comparing models have been proposed, these usually rely on a one-time execution over a limited set of datasets, with comparisons restricted to a few models. We propose OrionBench: an end-user centric, continuously maintained benchmarking framework for unsupervised time series anomaly detection models. Our framework provides universal abstractions to represent models, hyperparameter standardization, extensibility to add new pipelines and datasets, pipeline verification, and frequent releases with published updates of the benchmark. We demonstrate how to use OrionBench, and the performance of pipelines across 17 releases published over the course of four years. We also walk through two real scenarios we experienced with OrionBench that highlight the importance of continuous benchmarking for unsupervised time series anomaly detection.",
+    "published": "2023-10-26",
+    "authors": [
+      "Sarah Alnegheimish",
+      "Laure Berti-Equille",
+      "Kalyan Veeramachaneni"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2310.17748v3",
+    "pdf_path": "data/pdfs/2310.17748v3.pdf"
+  },
+  {
+    "arxiv_id": "1905.13628v1",
+    "title": "Time Series Anomaly Detection Using Convolutional Neural Networks and Transfer Learning",
+    "abstract": "Time series anomaly detection plays a critical role in automated monitoring systems. Most previous deep learning efforts related to time series anomaly detection were based on recurrent neural networks (RNN). In this paper, we propose a time series segmentation approach based on convolutional neural networks (CNN) for anomaly detection. Moreover, we propose a transfer learning framework that pretrains a model on a large-scale synthetic univariate time series data set and then fine-tunes its weights on small-scale, univariate or multivariate data sets with previously unseen classes of anomalies. For the multivariate case, we introduce a novel network architecture. The approach was tested on multiple synthetic and real data sets successfully.",
+    "published": "2019-05-31",
+    "authors": [
+      "Tailai Wen",
+      "Roy Keyes"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/1905.13628v1",
+    "pdf_path": "data/pdfs/1905.13628v1.pdf"
+  },
+  {
+    "arxiv_id": "2109.11428v1",
+    "title": "An Evaluation of Anomaly Detection and Diagnosis in Multivariate Time Series",
+    "abstract": "Several techniques for multivariate time series anomaly detection have been proposed recently, but a systematic comparison on a common set of datasets and metrics is lacking. This paper presents a systematic and comprehensive evaluation of unsupervised and semi-supervised deep-learning based methods for anomaly detection and diagnosis on multivariate time series data from cyberphysical systems. Unlike previous works, we vary the model and post-processing of model errors, i.e. the scoring functions independently of each other, through a grid of 10 models and 4 scoring functions, comparing these variants to state of the art methods. In time-series anomaly detection, detecting anomalous events is more important than detecting individual anomalous time-points. Through experiments, we find that the existing evaluation metrics either do not take events into account, or cannot distinguish between a good detector and trivial detectors, such as a random or an all-positive detector. We propose a new metric to overcome these drawbacks, namely, the composite F-score ($Fc_1$), for evaluating time-series anomaly detection. Our study highlights that dynamic scoring functions work much better than static ones for multivariate time series anomaly detection, and the choice of scoring functions often matters more than the choice of the underlying model. We also find that a simple, channel-wise model - the Univariate Fully-Connected Auto-Encoder, with the dynamic Gaussian scoring function emerges as a winning candidate for both anomaly detection and diagnosis, beating state of the art algorithms.",
+    "published": "2021-09-23",
+    "authors": [
+      "Astha Garg",
+      "Wenyu Zhang",
+      "Jules Samaran",
+      "Savitha Ramasamy",
+      "Chuan-Sheng Foo"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2109.11428v1",
+    "pdf_path": "data/pdfs/2109.11428v1.pdf"
+  },
+  {
+    "arxiv_id": "2408.14756v1",
+    "title": "Training-Free Time-Series Anomaly Detection: Leveraging Image Foundation Models",
+    "abstract": "Recent advancements in time-series anomaly detection have relied on deep learning models to handle the diverse behaviors of time-series data. However, these models often suffer from unstable training and require extensive hyperparameter tuning, leading to practical limitations. Although foundation models present a potential solution, their use in time series is limited. To overcome these issues, we propose an innovative image-based, training-free time-series anomaly detection (ITF-TAD) approach. ITF-TAD converts time-series data into images using wavelet transform and compresses them into a single representation, leveraging image foundation models for anomaly detection. This approach achieves high-performance anomaly detection without unstable neural network training or hyperparameter tuning. Furthermore, ITF-TAD identifies anomalies across different frequencies, providing users with a detailed visualization of anomalies and their corresponding frequencies. Comprehensive experiments on five benchmark datasets, including univariate and multivariate time series, demonstrate that ITF-TAD offers a practical and effective solution with performance exceeding or comparable to that of deep models.",
+    "published": "2024-08-27",
+    "authors": [
+      "Nobuo Namura",
+      "Yuma Ichikawa"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2408.14756v1",
+    "pdf_path": "data/pdfs/2408.14756v1.pdf"
+  },
+  {
+    "arxiv_id": "2508.00909v2",
+    "title": "NeuCoReClass AD: Redefining Self-Supervised Time Series Anomaly Detection",
+    "abstract": "Time series anomaly detection plays a critical role in a wide range of real-world applications. Among unsupervised approaches, self-supervised learning has gained traction for modeling normal behavior without the need of labeled data. However, many existing methods rely on a single proxy task, limiting their ability to capture meaningful patterns in normal data. Moreover, they often depend on handcrafted transformations tailored specific domains, hindering their generalization accross diverse problems. To address these limitations, we introduce NeuCoReClass AD, a self-supervised multi-task time series anomaly detection framework that combines contrastive, reconstruction, and classification proxy tasks. Our method employs neural transformation learning to generate augmented views that are informative, diverse, and coherent, without requiring domain-specific knowledge. We evaluate NeuCoReClass AD across a wide range of benchmarks, demonstrating that it consistently outperforms both classical baselines and most deep-learning alternatives. Furthermore, it enables the characterization of distinct anomaly profiles in a fully unsupervised manner.",
+    "published": "2025-07-29",
+    "authors": [
+      "Aitor S\u00e1nchez-Ferrera",
+      "Usue Mori",
+      "Borja Calvo",
+      "Jose A. Lozano"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2508.00909v2",
+    "pdf_path": "data/pdfs/2508.00909v2.pdf"
+  },
+  {
+    "arxiv_id": "2202.07586v2",
+    "title": "Deep Generative model with Hierarchical Latent Factors for Time Series Anomaly Detection",
+    "abstract": "Multivariate time series anomaly detection has become an active area of research in recent years, with Deep Learning models outperforming previous approaches on benchmark datasets. Among reconstruction-based models, most previous work has focused on Variational Autoencoders and Generative Adversarial Networks. This work presents DGHL, a new family of generative models for time series anomaly detection, trained by maximizing the observed likelihood by posterior sampling and alternating back-propagation. A top-down Convolution Network maps a novel hierarchical latent space to time series windows, exploiting temporal dynamics to encode information efficiently. Despite relying on posterior sampling, it is computationally more efficient than current approaches, with up to 10x shorter training times than RNN based models. Our method outperformed current state-of-the-art models on four popular benchmark datasets. Finally, DGHL is robust to variable features between entities and accurate even with large proportions of missing values, settings with increasing relevance with the advent of IoT. We demonstrate the superior robustness of DGHL with novel occlusion experiments in this literature. Our code is available at https://github.com/cchallu/dghl.",
+    "published": "2022-02-15",
+    "authors": [
+      "Cristian Challu",
+      "Peihong Jiang",
+      "Ying Nian Wu",
+      "Laurent Callot"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2202.07586v2",
+    "pdf_path": "data/pdfs/2202.07586v2.pdf"
+  },
+  {
+    "arxiv_id": "2412.02474v1",
+    "title": "F-SE-LSTM: A Time Series Anomaly Detection Method with Frequency Domain Information",
+    "abstract": "With the development of society, time series anomaly detection plays an important role in network and IoT services. However, most existing anomaly detection methods directly analyze time series in the time domain and cannot distinguish some relatively hidden anomaly sequences. We attempt to analyze the impact of frequency on time series from a frequency domain perspective, thus proposing a new time series anomaly detection method called F-SE-LSTM. This method utilizes two sliding windows and fast Fourier transform (FFT) to construct a frequency matrix. Simultaneously, Squeeze-and-Excitation Networks (SENet) and Long Short-Term Memory (LSTM) are employed to extract frequency-related features within and between periods. Through comparative experiments on multiple datasets such as Yahoo Webscope S5 and Numenta Anomaly Benchmark, the results demonstrate that the frequency matrix constructed by F-SE-LSTM exhibits better discriminative ability than ordinary time domain and frequency domain data. Furthermore, F-SE-LSTM outperforms existing state-of-the-art deep learning anomaly detection methods in terms of anomaly detection capability and execution efficiency.",
+    "published": "2024-12-03",
+    "authors": [
+      "Yi-Xiang Lu",
+      "Xiao-Bo Jin",
+      "Jian Chen",
+      "Dong-Jie Liu",
+      "Guang-Gang Geng"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2412.02474v1",
+    "pdf_path": "data/pdfs/2412.02474v1.pdf"
+  },
+  {
+    "arxiv_id": "2405.14755v3",
+    "title": "Large language models can be zero-shot anomaly detectors for time series?",
+    "abstract": "Recent studies have shown the ability of large language models to perform a variety of tasks, including time series forecasting. The flexible nature of these models allows them to be used for many applications. In this paper, we present a novel study of large language models used for the challenging task of time series anomaly detection. This problem entails two aspects novel for LLMs: the need for the model to identify part of the input sequence (or multiple parts) as anomalous; and the need for it to work with time series data rather than the traditional text input. We introduce sigllm, a framework for time series anomaly detection using large language models. Our framework includes a time-series-to-text conversion module, as well as end-to-end pipelines that prompt language models to perform time series anomaly detection. We investigate two paradigms for testing the abilities of large language models to perform the detection task. First, we present a prompt-based detection method that directly asks a language model to indicate which elements of the input are anomalies. Second, we leverage the forecasting capability of a large language model to guide the anomaly detection process. We evaluated our framework on 11 datasets spanning various sources and 10 pipelines. We show that the forecasting method significantly outperformed the prompting method in all 11 datasets with respect to the F1 score. Moreover, while large language models are capable of finding anomalies, state-of-the-art deep learning models are still superior in performance, achieving results 30% better than large language models.",
+    "published": "2024-05-23",
+    "authors": [
+      "Sarah Alnegheimish",
+      "Linh Nguyen",
+      "Laure Berti-Equille",
+      "Kalyan Veeramachaneni"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2405.14755v3",
+    "pdf_path": "data/pdfs/2405.14755v3.pdf"
+  },
+  {
+    "arxiv_id": "2506.18046v2",
+    "title": "TAB: Unified Benchmarking of Time Series Anomaly Detection Methods",
+    "abstract": "Time series anomaly detection (TSAD) plays an important role in many domains such as finance, transportation, and healthcare. With the ongoing instrumentation of reality, more time series data will be available, leading also to growing demands for TSAD. While many TSAD methods already exist, new and better methods are still desirable. However, effective progress hinges on the availability of reliable means of evaluating new methods and comparing them with existing methods. We address deficiencies in current evaluation procedures related to datasets and experimental settings and protocols. Specifically, we propose a new time series anomaly detection benchmark, called TAB. First, TAB encompasses 29 public multivariate datasets and 1,635 univariate time series from different domains to facilitate more comprehensive evaluations on diverse datasets. Second, TAB covers a variety of TSAD methods, including Non-learning, Machine learning, Deep learning, LLM-based, and Time-series pre-trained methods. Third, TAB features a unified and automated evaluation pipeline that enables fair and easy evaluation of TSAD methods. Finally, we employ TAB to evaluate existing TSAD methods and report on the outcomes, thereby offering a deeper insight into the performance of these methods. Besides, all datasets and code are available at https://github.com/decisionintelligence/TAB.",
+    "published": "2025-06-22",
+    "authors": [
+      "Xiangfei Qiu",
+      "Zhe Li",
+      "Wanghui Qiu",
+      "Shiyan Hu",
+      "Lekui Zhou",
+      "Xingjian Wu",
+      "Zhengyu Li",
+      "Chenjuan Guo",
+      "Aoying Zhou",
+      "Zhenli Sheng",
+      "Jilin Hu",
+      "Christian S. Jensen",
+      "Bin Yang"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2506.18046v2",
+    "pdf_path": "data/pdfs/2506.18046v2.pdf"
+  },
+  {
+    "arxiv_id": "2502.05679v2",
+    "title": "Federated Learning with Reservoir State Analysis for Time Series Anomaly Detection",
+    "abstract": "With a growing data privacy concern, federated learning has emerged as a promising framework to train machine learning models without sharing locally distributed data. In federated learning, local model training by multiple clients and model integration by a server are repeated only through model parameter sharing. Most existing federated learning methods assume training deep learning models, which are often computationally demanding. To deal with this issue, we propose federated learning methods with reservoir state analysis to seek computational efficiency and data privacy protection simultaneously. Specifically, our method relies on Mahalanobis Distance of Reservoir States (MD-RS) method targeting time series anomaly detection, which learns a distribution of reservoir states for normal inputs and detects anomalies based on a deviation from the learned distribution. Iterative updating of statistical parameters in the MD-RS enables incremental federated learning (IncFed MD-RS). We evaluate the performance of IncFed MD-RS using benchmark datasets for time series anomaly detection. The results show that IncFed MD-RS outperforms other federated learning methods with deep learning and reservoir computing models particularly when clients' data are relatively short and heterogeneous. We demonstrate that IncFed MD-RS is robust against reduced sample data compared to other methods. We also show that the computational cost of IncFed MD-RS can be reduced by subsampling from the reservoir states without performance degradation. The proposed method is beneficial especially in anomaly detection applications where computational efficiency, algorithm simplicity, and low communication cost are required.",
+    "published": "2025-02-08",
+    "authors": [
+      "Keigo Nogami",
+      "Hiroto Tamura",
+      "Gouhei Tanaka"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2502.05679v2",
+    "pdf_path": "data/pdfs/2502.05679v2.pdf"
+  },
+  {
+    "arxiv_id": "2209.04635v1",
+    "title": "A Comparative Study on Unsupervised Anomaly Detection for Time Series: Experiments and Analysis",
+    "abstract": "The continued digitization of societal processes translates into a proliferation of time series data that cover applications such as fraud detection, intrusion detection, and energy management, where anomaly detection is often essential to enable reliability and safety. Many recent studies target anomaly detection for time series data. Indeed, area of time series anomaly detection is characterized by diverse data, methods, and evaluation strategies, and comparisons in existing studies consider only part of this diversity, which makes it difficult to select the best method for a particular problem setting. To address this shortcoming, we introduce taxonomies for data, methods, and evaluation strategies, provide a comprehensive overview of unsupervised time series anomaly detection using the taxonomies, and systematically evaluate and compare state-of-the-art traditional as well as deep learning techniques. In the empirical study using nine publicly available datasets, we apply the most commonly-used performance evaluation metrics to typical methods under a fair implementation standard. Based on the structuring offered by the taxonomies, we report on empirical studies and provide guidelines, in the form of comparative tables, for choosing the methods most suitable for particular application settings. Finally, we propose research directions for this dynamic field.",
+    "published": "2022-09-10",
+    "authors": [
+      "Yan Zhao",
+      "Liwei Deng",
+      "Xuanhao Chen",
+      "Chenjuan Guo",
+      "Bin Yang",
+      "Tung Kieu",
+      "Feiteng Huang",
+      "Torben Bach Pedersen",
+      "Kai Zheng",
+      "Christian S. Jensen"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2209.04635v1",
+    "pdf_path": "data/pdfs/2209.04635v1.pdf"
+  },
+  {
+    "arxiv_id": "2503.20264v1",
+    "title": "Revisit Time Series Classification Benchmark: The Impact of Temporal Information for Classification",
+    "abstract": "Time series classification is usually regarded as a distinct task from tabular data classification due to the importance of temporal information. However, in this paper, by performing permutation tests that disrupt temporal information on the UCR time series classification archive, the most widely used benchmark for time series classification, we identify a significant proportion of datasets where temporal information has little to no impact on classification. Many of these datasets are tabular in nature or rely mainly on tabular features, leading to potentially biased evaluations of time series classifiers focused on temporal information. To address this, we propose UCR Augmented, a benchmark based on the UCR time series classification archive designed to evaluate classifiers' ability to extract and utilize temporal information. Testing classifiers from seven categories on this benchmark revealed notable shifts in performance rankings. Some previously overlooked approaches perform well, while others see their performance decline significantly when temporal information is crucial. UCR Augmented provides a more robust framework for assessing time series classifiers, ensuring fairer evaluations. Our code is available at https://github.com/YunruiZhang/Revisit-Time-Series-Classification-Benchmark.",
+    "published": "2025-03-26",
+    "authors": [
+      "Yunrui Zhang",
+      "Gustavo Batista",
+      "Salil S. Kanhere"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2503.20264v1",
+    "pdf_path": "data/pdfs/2503.20264v1.pdf"
+  },
+  {
+    "arxiv_id": "2502.15122v1",
+    "title": "MONSTER: Monash Scalable Time Series Evaluation Repository",
+    "abstract": "We introduce MONSTER-the MONash Scalable Time Series Evaluation Repository-a collection of large datasets for time series classification. The field of time series classification has benefitted from common benchmarks set by the UCR and UEA time series classification repositories. However, the datasets in these benchmarks are small, with median sizes of 217 and 255 examples, respectively. In consequence they favour a narrow subspace of models that are optimised to achieve low classification error on a wide variety of smaller datasets, that is, models that minimise variance, and give little weight to computational issues such as scalability. Our hope is to diversify the field by introducing benchmarks using larger datasets. We believe that there is enormous potential for new progress in the field by engaging with the theoretical and practical challenges of learning effectively from larger quantities of data.",
+    "published": "2025-02-21",
+    "authors": [
+      "Angus Dempster",
+      "Navid Mohammadi Foumani",
+      "Chang Wei Tan",
+      "Lynn Miller",
+      "Amish Mishra",
+      "Mahsa Salehi",
+      "Charlotte Pelletier",
+      "Daniel F. Schmidt",
+      "Geoffrey I. Webb"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2502.15122v1",
+    "pdf_path": "data/pdfs/2502.15122v1.pdf"
+  },
+  {
+    "arxiv_id": "1712.06428v1",
+    "title": "A Shapelet Transform for Multivariate Time Series Classification",
+    "abstract": "Shapelets are phase independent subsequences designed for time series classification. We propose three adaptations to the Shapelet Transform (ST) to capture multivariate features in multivariate time series classification. We create a unified set of data to benchmark our work on, and compare with three other algorithms. We demonstrate that multivariate shapelets are not significantly worse than other state-of-the-art algorithms.",
+    "published": "2017-12-18",
+    "authors": [
+      "Aaron Bostrom",
+      "Anthony Bagnall"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/1712.06428v1",
+    "pdf_path": "data/pdfs/1712.06428v1.pdf"
+  },
+  {
+    "arxiv_id": "2406.14456v1",
+    "title": "Capturing Temporal Components for Time Series Classification",
+    "abstract": "Analyzing sequential data is crucial in many domains, particularly due to the abundance of data collected from the Internet of Things paradigm. Time series classification, the task of categorizing sequential data, has gained prominence, with machine learning approaches demonstrating remarkable performance on public benchmark datasets. However, progress has primarily been in designing architectures for learning representations from raw data at fixed (or ideal) time scales, which can fail to generalize to longer sequences. This work introduces a \\textit{compositional representation learning} approach trained on statistically coherent components extracted from sequential data. Based on a multi-scale change space, an unsupervised approach is proposed to segment the sequential data into chunks with similar statistical properties. A sequence-based encoder model is trained in a multi-task setting to learn compositional representations from these temporal components for time series classification. We demonstrate its effectiveness through extensive experiments on publicly available time series classification benchmarks. Evaluating the coherence of segmented components shows its competitive performance on the unsupervised segmentation task.",
+    "published": "2024-06-20",
+    "authors": [
+      "Venkata Ragavendra Vavilthota",
+      "Ranjith Ramanathan",
+      "Sathyanarayanan N. Aakur"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2406.14456v1",
+    "pdf_path": "data/pdfs/2406.14456v1.pdf"
+  },
+  {
+    "arxiv_id": "2604.25499v2",
+    "title": "EvoTSC: Evolving Feature Learning Models for Time Series Classification via Genetic Programming",
+    "abstract": "Time series classification is an important analytical task across diverse domains. However, its practical application is often hindered by the scarcity of labeled data and the requirement for substantial computational resources. To address these challenges, this paper proposes EvoTSC, a novel genetic programming approach designed to automatically evolve lightweight feature learning models for time series classification. The core of EvoTSC is a carefully designed multi-layer program structure that strategically embeds diverse forms of prior expert knowledge into the evolutionary process, effectively guiding the search toward operations known to be highly effective for time series analysis. To mitigate the common overfitting problem in time series classification, a tailored Pareto tournament selection strategy is proposed to favor models that perform consistently well across varying training data subsets, promoting the discovery of highly generalizable models. Extensive experiments conducted on univariate time series classification datasets demonstrate that EvoTSC significantly outperforms eleven benchmark methods in most comparisons. Further analyses verify the contribution of each component and the resource efficiency of the evolved models.",
+    "published": "2026-04-28",
+    "authors": [
+      "Xuanhao Yang",
+      "Bing Xue",
+      "Mengjie Zhang"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2604.25499v2",
+    "pdf_path": "data/pdfs/2604.25499v2.pdf"
+  },
+  {
+    "arxiv_id": "2511.21514v1",
+    "title": "Mechanistic Interpretability for Transformer-based Time Series Classification",
+    "abstract": "Transformer-based models have become state-of-the-art tools in various machine learning tasks, including time series classification, yet their complexity makes understanding their internal decision-making challenging. Existing explainability methods often focus on input-output attributions, leaving the internal mechanisms largely opaque. This paper addresses this gap by adapting various Mechanistic Interpretability techniques; activation patching, attention saliency, and sparse autoencoders, from NLP to transformer architectures designed explicitly for time series classification. We systematically probe the internal causal roles of individual attention heads and timesteps, revealing causal structures within these models. Through experimentation on a benchmark time series dataset, we construct causal graphs illustrating how information propagates internally, highlighting key attention heads and temporal positions driving correct classifications. Additionally, we demonstrate the potential of sparse autoencoders for uncovering interpretable latent features. Our findings provide both methodological contributions to transformer interpretability and novel insights into the functional mechanics underlying transformer performance in time series classification tasks.",
+    "published": "2025-11-26",
+    "authors": [
+      "Mat\u012bss Kaln\u0101re",
+      "Sofoklis Kitharidis",
+      "Thomas B\u00e4ck",
+      "Niki van Stein"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2511.21514v1",
+    "pdf_path": "data/pdfs/2511.21514v1.pdf"
+  },
+  {
+    "arxiv_id": "2308.00928v1",
+    "title": "QUANT: A Minimalist Interval Method for Time Series Classification",
+    "abstract": "We show that it is possible to achieve the same accuracy, on average, as the most accurate existing interval methods for time series classification on a standard set of benchmark datasets using a single type of feature (quantiles), fixed intervals, and an 'off the shelf' classifier. This distillation of interval-based approaches represents a fast and accurate method for time series classification, achieving state-of-the-art accuracy on the expanded set of 142 datasets in the UCR archive with a total compute time (training and inference) of less than 15 minutes using a single CPU core.",
+    "published": "2023-08-02",
+    "authors": [
+      "Angus Dempster",
+      "Daniel F. Schmidt",
+      "Geoffrey I. Webb"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2308.00928v1",
+    "pdf_path": "data/pdfs/2308.00928v1.pdf"
+  },
+  {
+    "arxiv_id": "2410.18686v2",
+    "title": "Hierarchical Multimodal LLMs with Semantic Space Alignment for Enhanced Time Series Classification",
+    "abstract": "Time series classification plays a fundamental role in a wide range of real-world applications. Recently, large language models (LLMs) have demonstrated strong generalization and reasoning capacities, but directly applying them to time series classification remains non-trivial due to the representation gap between numerical sequences and linguistic semantics. In this paper, we propose HiTime, a hierarchical LLM-based framework for multimodal time series classification that bridges structured temporal representations with semantic reasoning in a generative paradigm. Specifically, we design a hierarchical sequence feature encoding module composed of a data-specific encoder and a task-specific encoder to extract complementary temporal features. To mitigate the embedding gap between time series representations and textual semantics, we further introduce a semantic space alignment module that jointly performs coarse-grained global modeling and fine-grained cross-modal correspondence. Building upon the above representations, we employ a parameter-efficient supervised fine-tuning strategy to activate the generative classification capability of the algined LLMs, thereby transforming conventional discriminative time series classification into a generative task. Extensive experiments on multiple benchmarks demonstrate that the proposed framework consistently outperforms state-of-the-art baselines. The code is publicly available at https://github.com/Xiaoyu-Tao/HiTime.",
+    "published": "2024-10-24",
+    "authors": [
+      "Xiaoyu Tao",
+      "Tingyue Pan",
+      "Mingyue Cheng",
+      "Yucong Luo",
+      "Qi Liu",
+      "Enhong Chen"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2410.18686v2",
+    "pdf_path": "data/pdfs/2410.18686v2.pdf"
+  },
+  {
+    "arxiv_id": "2310.18384v2",
+    "title": "MicroNAS: Memory and Latency Constrained Hardware-Aware Neural Architecture Search for Time Series Classification on Microcontrollers",
+    "abstract": "Designing domain specific neural networks is a time-consuming, error-prone, and expensive task. Neural Architecture Search (NAS) exists to simplify domain-specific model development but there is a gap in the literature for time series classification on microcontrollers. Therefore, we adapt the concept of differentiable neural architecture search (DNAS) to solve the time-series classification problem on resource-constrained microcontrollers (MCUs). We introduce MicroNAS, a domain-specific HW-NAS system integration of DNAS, Latency Lookup Tables, dynamic convolutions and a novel search space specifically designed for time-series classification on MCUs. The resulting system is hardware-aware and can generate neural network architectures that satisfy user-defined limits on the execution latency and peak memory consumption. Our extensive studies on different MCUs and standard benchmark datasets demonstrate that MicroNAS finds MCU-tailored architectures that achieve performance (F1-score) near to state-of-the-art desktop models. We also show that our approach is superior in adhering to memory and latency constraints compared to domain-independent NAS baselines such as DARTS.",
+    "published": "2023-10-27",
+    "authors": [
+      "Tobias King",
+      "Yexu Zhou",
+      "Tobias R\u00f6ddiger",
+      "Michael Beigl"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2310.18384v2",
+    "pdf_path": "data/pdfs/2310.18384v2.pdf"
+  },
+  {
+    "arxiv_id": "2109.13696v1",
+    "title": "Improving Time Series Classification Algorithms Using Octave-Convolutional Layers",
+    "abstract": "Deep learning models utilizing convolution layers have achieved state-of-the-art performance on univariate time series classification tasks. In this work, we propose improving CNN based time series classifiers by utilizing Octave Convolutions (OctConv) to outperform themselves. These network architectures include Fully Convolutional Networks (FCN), Residual Neural Networks (ResNets), LSTM-Fully Convolutional Networks (LSTM-FCN), and Attention LSTM-Fully Convolutional Networks (ALSTM-FCN). The proposed layers significantly improve each of these models with minimally increased network parameters. In this paper, we experimentally show that by substituting convolutions with OctConv, we significantly improve accuracy for time series classification tasks for most of the benchmark datasets. In addition, the updated ALSTM-OctFCN performs statistically the same as the top two time series classifers, TS-CHIEF and HIVE-COTE (both ensemble models). To further explore the impact of the OctConv layers, we perform ablation tests of the augmented model compared to their base model.",
+    "published": "2021-09-28",
+    "authors": [
+      "Samuel Harford",
+      "Fazle Karim",
+      "Houshang Darabi"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2109.13696v1",
+    "pdf_path": "data/pdfs/2109.13696v1.pdf"
+  },
+  {
+    "arxiv_id": "2407.06533v2",
+    "title": "LETS-C: Leveraging Text Embedding for Time Series Classification",
+    "abstract": "Recent advancements in language modeling have shown promising results when applied to time series data. In particular, fine-tuning pre-trained large language models (LLMs) for time series classification tasks has achieved state-of-the-art (SOTA) performance on standard benchmarks. However, these LLM-based models have a significant drawback due to the large model size, with the number of trainable parameters in the millions. In this paper, we propose an alternative approach to leveraging the success of language modeling in the time series domain. Instead of fine-tuning LLMs, we utilize a text embedding model to embed time series and then pair the embeddings with a simple classification head composed of convolutional neural networks (CNN) and multilayer perceptron (MLP). We conducted extensive experiments on a well-established time series classification benchmark. We demonstrated LETS-C not only outperforms the current SOTA in classification accuracy but also offers a lightweight solution, using only 14.5% of the trainable parameters on average compared to the SOTA model. Our findings suggest that leveraging text embedding models to encode time series data, combined with a simple yet effective classification head, offers a promising direction for achieving high-performance time series classification while maintaining a lightweight model architecture.",
+    "published": "2024-07-09",
+    "authors": [
+      "Rachneet Kaur",
+      "Zhen Zeng",
+      "Tucker Balch",
+      "Manuela Veloso"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2407.06533v2",
+    "pdf_path": "data/pdfs/2407.06533v2.pdf"
+  },
+  {
+    "arxiv_id": "2611.09843v1",
+    "title": "Fifty-Two Shades of Pig: What the UCR Archive Really Asks Classifiers to Do",
+    "abstract": "The pigs were bleeding. That was the point of the experiment: could airway pressure reveal hemorrhage before it became critical? In the UCR Time Series Classification Archive, the de facto benchmark for Time Series Classification (TSC), the same recordings ask a different question: \"which of 52 pigs produced this trace?\". The dataset PigAirwayPressure is not an outlier. Although the archive is the standard benchmark, whether its tasks resemble the problems TSC is meant to solve has rarely been examined. We find that several datasets are repurposed from their original task, built from toy setups, or have flawed test splits. We further question how representative the archive's ordered non-temporal sequences (e.g. spectra, shape outlines) are of real TSC, and the potential downsides from the decomposition of multivariate problems. Our findings call for more careful interpretation of archive-wide scores and greater attention to deployment-relevant evaluation. The audit is at https://github.com/automl/ucr-provenance-audit.",
+    "published": "2026-11-06",
+    "authors": [
+      "Omar Swelam",
+      "Jaris K\u00fcken",
+      "Shi Bin Hoo",
+      "Frank Hutter",
+      "Lennart Purucker"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2611.09843v1",
+    "pdf_path": "data/pdfs/2611.09843v1.pdf"
+  },
+  {
+    "arxiv_id": "2409.08636v2",
+    "title": "Utilizing Data Fingerprints for Privacy-Preserving Algorithm Selection in Time Series Classification: Performance and Uncertainty Estimation on Unseen Datasets",
+    "abstract": "The selection of algorithms is a crucial step in designing AI services for real-world time series classification use cases. Traditional methods such as neural architecture search, automated machine learning, combined algorithm selection, and hyperparameter optimizations are effective but require considerable computational resources and necessitate access to all data points to run their optimizations. In this work, we introduce a novel data fingerprint that describes any time series classification dataset in a privacy-preserving manner and provides insight into the algorithm selection problem without requiring training on the (unseen) dataset. By decomposing the multi-target regression problem, only our data fingerprints are used to estimate algorithm performance and uncertainty in a scalable and adaptable manner. Our approach is evaluated on the 112 University of California riverside benchmark datasets, demonstrating its effectiveness in predicting the performance of 35 state-of-the-art algorithms and providing valuable insights for effective algorithm selection in time series classification service systems, improving a naive baseline by 7.32% on average in estimating the mean performance and 15.81% in estimating the uncertainty.",
+    "published": "2024-09-13",
+    "authors": [
+      "Lars B\u00f6cking",
+      "Leopold M\u00fcller",
+      "Niklas K\u00fchl"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2409.08636v2",
+    "pdf_path": "data/pdfs/2409.08636v2.pdf"
+  },
+  {
+    "arxiv_id": "1909.09149v1",
+    "title": "Timage -- A Robust Time Series Classification Pipeline",
+    "abstract": "Time series are series of values ordered by time. This kind of data can be found in many real world settings. Classifying time series is a difficult task and an active area of research. This paper investigates the use of transfer learning in Deep Neural Networks and a 2D representation of time series known as Recurrence Plots. In order to utilize the research done in the area of image classification, where Deep Neural Networks have achieved very good results, we use a Residual Neural Networks architecture known as ResNet. As preprocessing of time series is a major part of every time series classification pipeline, the method proposed simplifies this step and requires only few parameters. For the first time we propose a method for multi time series classification: Training a single network to classify all datasets in the archive with one network. We are among the first to evaluate the method on the latest 2018 release of the UCR archive, a well established time series classification benchmarking dataset.",
+    "published": "2019-09-19",
+    "authors": [
+      "Marc Wenninger",
+      "Sebastian P. Bayerl",
+      "Jochen Schmidt",
+      "Korbinian Riedhammer"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/1909.09149v1",
+    "pdf_path": "data/pdfs/1909.09149v1.pdf"
+  },
+  {
+    "arxiv_id": "2409.01115v5",
+    "title": "Time series classification with random convolution kernels: pooling operators and input representations matter",
+    "abstract": "This article presents a new approach based on MiniRocket, called SelF-Rocket, for fast time series classification (TSC). Unlike existing approaches based on random convolution kernels, it dynamically selects the best couple of input representations and pooling operator during the training process. SelF-Rocket achieves state-of-the-art accuracy on the University of California Riverside (UCR) TSC benchmark datasets.",
+    "published": "2024-09-02",
+    "authors": [
+      "Mouhamadou Mansour Lo",
+      "Gildas Morvan",
+      "Mathieu Rossi",
+      "Fabrice Morganti",
+      "David Mercier"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2409.01115v5",
+    "pdf_path": "data/pdfs/2409.01115v5.pdf"
+  },
+  {
+    "arxiv_id": "2506.12042v1",
+    "title": "CRITS: Convolutional Rectifier for Interpretable Time Series Classification",
+    "abstract": "Several interpretability methods for convolutional network-based classifiers exist. Most of these methods focus on extracting saliency maps for a given sample, providing a local explanation that highlights the main regions for the classification. However, some of these methods lack detailed explanations in the input space due to upscaling issues or may require random perturbations to extract the explanations. We propose Convolutional Rectifier for Interpretable Time Series Classification, or CRITS, as an interpretable model for time series classification that is designed to intrinsically extract local explanations. The proposed method uses a layer of convolutional kernels, a max-pooling layer and a fully-connected rectifier network (a network with only rectified linear unit activations). The rectified linear unit activation allows the extraction of the feature weights for the given sample, eliminating the need to calculate gradients, use random perturbations and the upscale of the saliency maps to the initial input space. We evaluate CRITS on a set of datasets, and study its classification performance and its explanation alignment, sensitivity and understandability.",
+    "published": "2025-05-24",
+    "authors": [
+      "Alejandro Kuratomi",
+      "Zed Lee",
+      "Guilherme Dinis Chaliane Junior",
+      "Tony Lindgren",
+      "Diego Garc\u00eda P\u00e9rez"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2506.12042v1",
+    "pdf_path": "data/pdfs/2506.12042v1.pdf"
+  },
+  {
+    "arxiv_id": "2610.17939v1",
+    "title": "Sea-Net: A Small and Inherently Interpretable Neural Network for Time Series Classification",
+    "abstract": "Traditional time-series classification methods often operate as black boxes, providing a class prediction without indicating which time point or time interval within the series led to that prediction. To improve temporal interpretability, MILLET (Multiple Instance Learning with Temporal Explanation), which combines an InceptionTime encoder with Conjunctive Pooling, provides both classification and temporal explanations. However, MILLET contains approximately 424 K parameters, making it unsuitable for deployment on resource-constrained micro-controllers, and it achieves an overall time-series accuracy of 0.888 and an explanation score of 0.681 NDCG@n. We therefore propose SEA-Net, a lightweight architecture using small multi-scale depthwise-separable convolutional TSC encoders and improved Multiple Instance Learning (MIL) pooling heads. Our SEA-Net bottleneck encoder with Top-k pooling achieves 0.931 accuracy and 0.765 NDCG@n with only 41 K parameters. Another variant, using a gated encoder with Top-k pooling, achieves 0.955 accuracy and 0.750 NDCG@n with 62 K parameters. These results demonstrate that lightweight architectures can maintain strong classification performance and temporal explanations while substantially reducing model size. The proposed variants address specific limitations of the pooling strategy used by MILLET, providing a practical direction for interpretable time-series classification on resource-constrained edge devices.",
+    "published": "2026-10-13",
+    "authors": [
+      "Ubaid Ur Rehman",
+      "Tanmoy Mondal"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2610.17939v1",
+    "pdf_path": "data/pdfs/2610.17939v1.pdf"
+  }
+]
