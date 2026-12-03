@@ -1,0 +1,23 @@
+{
+  "collected_at": "2026-12-03T11:49:16.611557+00:00",
+  "queries": [
+    "abs:\"multivariate time series classification\" AND abs:\"deep learning\"",
+    "abs:\"time series anomaly detection\" AND abs:\"deep learning\"",
+    "abs:\"time series classification\" AND abs:\"benchmark\"",
+    "abs:\"time series classification\" AND (abs:\"interpretable\" OR abs:\"explainable\")",
+    "abs:\"UEA archive\" OR abs:\"UCR archive\"",
+    "abs:\"UEA\" AND abs:\"multivariate time series\""
+  ],
+  "per_query": 15,
+  "hits_per_query": {
+    "abs:\"multivariate time series classification\" AND abs:\"deep learning\"": 15,
+    "abs:\"time series anomaly detection\" AND abs:\"deep learning\"": 15,
+    "abs:\"time series classification\" AND abs:\"benchmark\"": 15,
+    "abs:\"time series classification\" AND (abs:\"interpretable\" OR abs:\"explainable\")": 15,
+    "abs:\"UEA archive\" OR abs:\"UCR archive\"": 15,
+    "abs:\"UEA\" AND abs:\"multivariate time series\"": 15
+  },
+  "unique_after_dedup": 88,
+  "downloaded": 88,
+  "arxiv_api": "https://export.arxiv.org/api/query"
+}

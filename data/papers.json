@@ -14,6 +14,9 @@
       "Wei Song"
     ],
     "pdf_url": "https://arxiv.org/pdf/2103.14438v1",
+    "found_by": [
+      "abs:\"multivariate time series classification\" AND abs:\"deep learning\""
+    ],
     "pdf_path": "data/pdfs/2103.14438v1.pdf"
   },
   {
@@ -30,6 +33,9 @@
       "Chetan Gupta"
     ],
     "pdf_url": "https://arxiv.org/pdf/2305.05532v1",
+    "found_by": [
+      "abs:\"multivariate time series classification\" AND abs:\"deep learning\""
+    ],
     "pdf_path": "data/pdfs/2305.05532v1.pdf"
   },
   {
@@ -47,6 +53,9 @@
       "Jun Gu"
     ],
     "pdf_url": "https://arxiv.org/pdf/2304.05078v1",
+    "found_by": [
+      "abs:\"multivariate time series classification\" AND abs:\"deep learning\""
+    ],
     "pdf_path": "data/pdfs/2304.05078v1.pdf"
   },
   {
@@ -62,6 +71,9 @@
       "Reza Abbasi-Asl"
     ],
     "pdf_url": "https://arxiv.org/pdf/2106.09636v2",
+    "found_by": [
+      "abs:\"multivariate time series classification\" AND abs:\"deep learning\""
+    ],
     "pdf_path": "data/pdfs/2106.09636v2.pdf"
   },
   {
@@ -74,6 +86,9 @@
       "Parvaneh Saeedi"
     ],
     "pdf_url": "https://arxiv.org/pdf/2302.06683v2",
+    "found_by": [
+      "abs:\"multivariate time series classification\" AND abs:\"deep learning\""
+    ],
     "pdf_path": "data/pdfs/2302.06683v2.pdf"
   },
   {
@@ -87,6 +102,9 @@
       "Zonghua Zhang"
     ],
     "pdf_url": "https://arxiv.org/pdf/2406.06518v1",
+    "found_by": [
+      "abs:\"multivariate time series classification\" AND abs:\"deep learning\""
+    ],
     "pdf_path": "data/pdfs/2406.06518v1.pdf"
   },
   {
@@ -99,6 +117,9 @@
       "Vinicius M. A. Souza"
     ],
     "pdf_url": "https://arxiv.org/pdf/2604.16119v1",
+    "found_by": [
+      "abs:\"multivariate time series classification\" AND abs:\"deep learning\""
+    ],
     "pdf_path": "data/pdfs/2604.16119v1.pdf"
   },
   {
@@ -112,6 +133,9 @@
       "Xiao Xiang Zhu"
     ],
     "pdf_url": "https://arxiv.org/pdf/2503.05582v1",
+    "found_by": [
+      "abs:\"multivariate time series classification\" AND abs:\"deep learning\""
+    ],
     "pdf_path": "data/pdfs/2503.05582v1.pdf"
   },
   {
@@ -126,6 +150,9 @@
       "Thorir Mar Ingolfsson"
     ],
     "pdf_url": "https://arxiv.org/pdf/2610.23353v1",
+    "found_by": [
+      "abs:\"multivariate time series classification\" AND abs:\"deep learning\""
+    ],
     "pdf_path": "data/pdfs/2610.23353v1.pdf"
   },
   {
@@ -142,6 +169,9 @@
       "Enhong Chen"
     ],
     "pdf_url": "https://arxiv.org/pdf/2302.09818v1",
+    "found_by": [
+      "abs:\"multivariate time series classification\" AND abs:\"deep learning\""
+    ],
     "pdf_path": "data/pdfs/2302.09818v1.pdf"
   },
   {
@@ -154,6 +184,9 @@
       "Dongil Kim"
     ],
     "pdf_url": "https://arxiv.org/pdf/2508.08280v1",
+    "found_by": [
+      "abs:\"multivariate time series classification\" AND abs:\"deep learning\""
+    ],
     "pdf_path": "data/pdfs/2508.08280v1.pdf"
   },
   {
@@ -172,6 +205,9 @@
       "Wei Wang"
     ],
     "pdf_url": "https://arxiv.org/pdf/2010.05649v2",
+    "found_by": [
+      "abs:\"multivariate time series classification\" AND abs:\"deep learning\""
+    ],
     "pdf_path": "data/pdfs/2010.05649v2.pdf"
   },
   {
@@ -186,6 +222,9 @@
       "Mahsa Salehi"
     ],
     "pdf_url": "https://arxiv.org/pdf/2305.16642v1",
+    "found_by": [
+      "abs:\"multivariate time series classification\" AND abs:\"deep learning\""
+    ],
     "pdf_path": "data/pdfs/2305.16642v1.pdf"
   },
   {
@@ -200,6 +239,9 @@
       "Henri Bal"
     ],
     "pdf_url": "https://arxiv.org/pdf/2204.01379v3",
+    "found_by": [
+      "abs:\"multivariate time series classification\" AND abs:\"deep learning\""
+    ],
     "pdf_path": "data/pdfs/2204.01379v3.pdf"
   },
   {
@@ -216,6 +258,9 @@
       "Mar\u00eda \u00d3skarsd\u00f3ttir"
     ],
     "pdf_url": "https://arxiv.org/pdf/2603.15939v1",
+    "found_by": [
+      "abs:\"multivariate time series classification\" AND abs:\"deep learning\""
+    ],
     "pdf_path": "data/pdfs/2603.15939v1.pdf"
   },
   {
@@ -229,6 +274,9 @@
       "Sokratis Katsikas"
     ],
     "pdf_url": "https://arxiv.org/pdf/2407.18439v1",
+    "found_by": [
+      "abs:\"time series anomaly detection\" AND abs:\"deep learning\""
+    ],
     "pdf_path": "data/pdfs/2407.18439v1.pdf"
   },
   {
@@ -241,6 +289,9 @@
       "Jia-Chun Lin"
     ],
     "pdf_url": "https://arxiv.org/pdf/2305.00595v2",
+    "found_by": [
+      "abs:\"time series anomaly detection\" AND abs:\"deep learning\""
+    ],
     "pdf_path": "data/pdfs/2305.00595v2.pdf"
   },
   {
@@ -254,6 +305,9 @@
       "Mokhtar Z Alaya"
     ],
     "pdf_url": "https://arxiv.org/pdf/2504.08827v2",
+    "found_by": [
+      "abs:\"time series anomaly detection\" AND abs:\"deep learning\""
+    ],
     "pdf_path": "data/pdfs/2504.08827v2.pdf"
   },
   {
@@ -269,6 +323,9 @@
       "Mahsa Salehi"
     ],
     "pdf_url": "https://arxiv.org/pdf/2211.05244v3",
+    "found_by": [
+      "abs:\"time series anomaly detection\" AND abs:\"deep learning\""
+    ],
     "pdf_path": "data/pdfs/2211.05244v3.pdf"
   },
   {
@@ -282,6 +339,9 @@
       "Kalyan Veeramachaneni"
     ],
     "pdf_url": "https://arxiv.org/pdf/2310.17748v3",
+    "found_by": [
+      "abs:\"time series anomaly detection\" AND abs:\"deep learning\""
+    ],
     "pdf_path": "data/pdfs/2310.17748v3.pdf"
   },
   {
@@ -294,6 +354,9 @@
       "Roy Keyes"
     ],
     "pdf_url": "https://arxiv.org/pdf/1905.13628v1",
+    "found_by": [
+      "abs:\"time series anomaly detection\" AND abs:\"deep learning\""
+    ],
     "pdf_path": "data/pdfs/1905.13628v1.pdf"
   },
   {
@@ -309,6 +372,9 @@
       "Chuan-Sheng Foo"
     ],
     "pdf_url": "https://arxiv.org/pdf/2109.11428v1",
+    "found_by": [
+      "abs:\"time series anomaly detection\" AND abs:\"deep learning\""
+    ],
     "pdf_path": "data/pdfs/2109.11428v1.pdf"
   },
   {
@@ -321,6 +387,9 @@
       "Yuma Ichikawa"
     ],
     "pdf_url": "https://arxiv.org/pdf/2408.14756v1",
+    "found_by": [
+      "abs:\"time series anomaly detection\" AND abs:\"deep learning\""
+    ],
     "pdf_path": "data/pdfs/2408.14756v1.pdf"
   },
   {
@@ -335,6 +404,9 @@
       "Jose A. Lozano"
     ],
     "pdf_url": "https://arxiv.org/pdf/2508.00909v2",
+    "found_by": [
+      "abs:\"time series anomaly detection\" AND abs:\"deep learning\""
+    ],
     "pdf_path": "data/pdfs/2508.00909v2.pdf"
   },
   {
@@ -349,6 +421,9 @@
       "Laurent Callot"
     ],
     "pdf_url": "https://arxiv.org/pdf/2202.07586v2",
+    "found_by": [
+      "abs:\"time series anomaly detection\" AND abs:\"deep learning\""
+    ],
     "pdf_path": "data/pdfs/2202.07586v2.pdf"
   },
   {
@@ -364,6 +439,9 @@
       "Guang-Gang Geng"
     ],
     "pdf_url": "https://arxiv.org/pdf/2412.02474v1",
+    "found_by": [
+      "abs:\"time series anomaly detection\" AND abs:\"deep learning\""
+    ],
     "pdf_path": "data/pdfs/2412.02474v1.pdf"
   },
   {
@@ -378,6 +456,9 @@
       "Kalyan Veeramachaneni"
     ],
     "pdf_url": "https://arxiv.org/pdf/2405.14755v3",
+    "found_by": [
+      "abs:\"time series anomaly detection\" AND abs:\"deep learning\""
+    ],
     "pdf_path": "data/pdfs/2405.14755v3.pdf"
   },
   {
@@ -401,6 +482,9 @@
       "Bin Yang"
     ],
     "pdf_url": "https://arxiv.org/pdf/2506.18046v2",
+    "found_by": [
+      "abs:\"time series anomaly detection\" AND abs:\"deep learning\""
+    ],
     "pdf_path": "data/pdfs/2506.18046v2.pdf"
   },
   {
@@ -414,6 +498,9 @@
       "Gouhei Tanaka"
     ],
     "pdf_url": "https://arxiv.org/pdf/2502.05679v2",
+    "found_by": [
+      "abs:\"time series anomaly detection\" AND abs:\"deep learning\""
+    ],
     "pdf_path": "data/pdfs/2502.05679v2.pdf"
   },
   {
@@ -434,6 +521,9 @@
       "Christian S. Jensen"
     ],
     "pdf_url": "https://arxiv.org/pdf/2209.04635v1",
+    "found_by": [
+      "abs:\"time series anomaly detection\" AND abs:\"deep learning\""
+    ],
     "pdf_path": "data/pdfs/2209.04635v1.pdf"
   },
   {
@@ -447,6 +537,9 @@
       "Salil S. Kanhere"
     ],
     "pdf_url": "https://arxiv.org/pdf/2503.20264v1",
+    "found_by": [
+      "abs:\"time series classification\" AND abs:\"benchmark\""
+    ],
     "pdf_path": "data/pdfs/2503.20264v1.pdf"
   },
   {
@@ -466,6 +559,9 @@
       "Geoffrey I. Webb"
     ],
     "pdf_url": "https://arxiv.org/pdf/2502.15122v1",
+    "found_by": [
+      "abs:\"time series classification\" AND abs:\"benchmark\""
+    ],
     "pdf_path": "data/pdfs/2502.15122v1.pdf"
   },
   {
@@ -478,6 +574,9 @@
       "Anthony Bagnall"
     ],
     "pdf_url": "https://arxiv.org/pdf/1712.06428v1",
+    "found_by": [
+      "abs:\"time series classification\" AND abs:\"benchmark\""
+    ],
     "pdf_path": "data/pdfs/1712.06428v1.pdf"
   },
   {
@@ -491,6 +590,9 @@
       "Sathyanarayanan N. Aakur"
     ],
     "pdf_url": "https://arxiv.org/pdf/2406.14456v1",
+    "found_by": [
+      "abs:\"time series classification\" AND abs:\"benchmark\""
+    ],
     "pdf_path": "data/pdfs/2406.14456v1.pdf"
   },
   {
@@ -504,6 +606,9 @@
       "Mengjie Zhang"
     ],
     "pdf_url": "https://arxiv.org/pdf/2604.25499v2",
+    "found_by": [
+      "abs:\"time series classification\" AND abs:\"benchmark\""
+    ],
     "pdf_path": "data/pdfs/2604.25499v2.pdf"
   },
   {
@@ -518,6 +623,10 @@
       "Niki van Stein"
     ],
     "pdf_url": "https://arxiv.org/pdf/2511.21514v1",
+    "found_by": [
+      "abs:\"time series classification\" AND abs:\"benchmark\"",
+      "abs:\"time series classification\" AND (abs:\"interpretable\" OR abs:\"explainable\")"
+    ],
     "pdf_path": "data/pdfs/2511.21514v1.pdf"
   },
   {
@@ -531,6 +640,10 @@
       "Geoffrey I. Webb"
     ],
     "pdf_url": "https://arxiv.org/pdf/2308.00928v1",
+    "found_by": [
+      "abs:\"time series classification\" AND abs:\"benchmark\"",
+      "abs:\"UEA archive\" OR abs:\"UCR archive\""
+    ],
     "pdf_path": "data/pdfs/2308.00928v1.pdf"
   },
   {
@@ -547,6 +660,9 @@
       "Enhong Chen"
     ],
     "pdf_url": "https://arxiv.org/pdf/2410.18686v2",
+    "found_by": [
+      "abs:\"time series classification\" AND abs:\"benchmark\""
+    ],
     "pdf_path": "data/pdfs/2410.18686v2.pdf"
   },
   {
@@ -561,6 +677,9 @@
       "Michael Beigl"
     ],
     "pdf_url": "https://arxiv.org/pdf/2310.18384v2",
+    "found_by": [
+      "abs:\"time series classification\" AND abs:\"benchmark\""
+    ],
     "pdf_path": "data/pdfs/2310.18384v2.pdf"
   },
   {
@@ -574,6 +693,9 @@
       "Houshang Darabi"
     ],
     "pdf_url": "https://arxiv.org/pdf/2109.13696v1",
+    "found_by": [
+      "abs:\"time series classification\" AND abs:\"benchmark\""
+    ],
     "pdf_path": "data/pdfs/2109.13696v1.pdf"
   },
   {
@@ -588,6 +710,9 @@
       "Manuela Veloso"
     ],
     "pdf_url": "https://arxiv.org/pdf/2407.06533v2",
+    "found_by": [
+      "abs:\"time series classification\" AND abs:\"benchmark\""
+    ],
     "pdf_path": "data/pdfs/2407.06533v2.pdf"
   },
   {
@@ -603,6 +728,9 @@
       "Lennart Purucker"
     ],
     "pdf_url": "https://arxiv.org/pdf/2611.09843v1",
+    "found_by": [
+      "abs:\"time series classification\" AND abs:\"benchmark\""
+    ],
     "pdf_path": "data/pdfs/2611.09843v1.pdf"
   },
   {
@@ -616,6 +744,9 @@
       "Niklas K\u00fchl"
     ],
     "pdf_url": "https://arxiv.org/pdf/2409.08636v2",
+    "found_by": [
+      "abs:\"time series classification\" AND abs:\"benchmark\""
+    ],
     "pdf_path": "data/pdfs/2409.08636v2.pdf"
   },
   {
@@ -630,6 +761,9 @@
       "Korbinian Riedhammer"
     ],
     "pdf_url": "https://arxiv.org/pdf/1909.09149v1",
+    "found_by": [
+      "abs:\"time series classification\" AND abs:\"benchmark\""
+    ],
     "pdf_path": "data/pdfs/1909.09149v1.pdf"
   },
   {
@@ -645,33 +779,736 @@
       "David Mercier"
     ],
     "pdf_url": "https://arxiv.org/pdf/2409.01115v5",
+    "found_by": [
+      "abs:\"time series classification\" AND abs:\"benchmark\""
+    ],
     "pdf_path": "data/pdfs/2409.01115v5.pdf"
   },
   {
-    "arxiv_id": "2506.12042v1",
-    "title": "CRITS: Convolutional Rectifier for Interpretable Time Series Classification",
-    "abstract": "Several interpretability methods for convolutional network-based classifiers exist. Most of these methods focus on extracting saliency maps for a given sample, providing a local explanation that highlights the main regions for the classification. However, some of these methods lack detailed explanations in the input space due to upscaling issues or may require random perturbations to extract the explanations. We propose Convolutional Rectifier for Interpretable Time Series Classification, or CRITS, as an interpretable model for time series classification that is designed to intrinsically extract local explanations. The proposed method uses a layer of convolutional kernels, a max-pooling layer and a fully-connected rectifier network (a network with only rectified linear unit activations). The rectified linear unit activation allows the extraction of the feature weights for the given sample, eliminating the need to calculate gradients, use random perturbations and the upscale of the saliency maps to the initial input space. We evaluate CRITS on a set of datasets, and study its classification performance and its explanation alignment, sensitivity and understandability.",
-    "published": "2025-05-24",
+    "arxiv_id": "2601.21289v2",
+    "title": "TimeSliver : Symbolic-Linear Decomposition for Explainable Time Series Classification",
+    "abstract": "Identifying the extent to which every temporal segment influences a model's predictions is essential for explaining model decisions and increasing transparency. While post-hoc explainable methods based on gradients and feature-based attributions have been popular, they suffer from reference state sensitivity and struggle to generalize across time-series datasets, as they treat time points independently and ignore sequential dependencies. Another perspective on explainable time-series classification is through interpretable components of the model, for instance, leveraging self-attention mechanisms to estimate temporal attribution; however, recent findings indicate that these attention weights often fail to provide faithful measures of temporal importance. In this work, we advance this perspective and present a novel explainability-driven deep learning framework, TimeSliver, which jointly utilizes raw time-series data and its symbolic abstraction to construct a representation that maintains the original temporal structure. Each element in this representation linearly encodes the contribution of each temporal segment to the final prediction, allowing us to assign a meaningful importance score to every time point. For time-series classification, TimeSliver outperforms other temporal attribution methods by 11% on 7 distinct synthetic and real-world multivariate time-series datasets. TimeSliver also achieves predictive performance within 2% of state-of-the-art baselines across 26 UEA benchmark datasets, positioning it as a strong and explainable framework for general time-series classification.",
+    "published": "2026-01-29",
     "authors": [
-      "Alejandro Kuratomi",
-      "Zed Lee",
-      "Guilherme Dinis Chaliane Junior",
-      "Tony Lindgren",
-      "Diego Garc\u00eda P\u00e9rez"
+      "Akash Pandey",
+      "Payal Mohapatra",
+      "Wei Chen",
+      "Qi Zhu",
+      "Sinan Keten"
     ],
-    "pdf_url": "https://arxiv.org/pdf/2506.12042v1",
-    "pdf_path": "data/pdfs/2506.12042v1.pdf"
+    "pdf_url": "https://arxiv.org/pdf/2601.21289v2",
+    "found_by": [
+      "abs:\"time series classification\" AND (abs:\"interpretable\" OR abs:\"explainable\")"
+    ],
+    "pdf_path": "data/pdfs/2601.21289v2.pdf"
   },
   {
-    "arxiv_id": "2610.17939v1",
-    "title": "Sea-Net: A Small and Inherently Interpretable Neural Network for Time Series Classification",
-    "abstract": "Traditional time-series classification methods often operate as black boxes, providing a class prediction without indicating which time point or time interval within the series led to that prediction. To improve temporal interpretability, MILLET (Multiple Instance Learning with Temporal Explanation), which combines an InceptionTime encoder with Conjunctive Pooling, provides both classification and temporal explanations. However, MILLET contains approximately 424 K parameters, making it unsuitable for deployment on resource-constrained micro-controllers, and it achieves an overall time-series accuracy of 0.888 and an explanation score of 0.681 NDCG@n. We therefore propose SEA-Net, a lightweight architecture using small multi-scale depthwise-separable convolutional TSC encoders and improved Multiple Instance Learning (MIL) pooling heads. Our SEA-Net bottleneck encoder with Top-k pooling achieves 0.931 accuracy and 0.765 NDCG@n with only 41 K parameters. Another variant, using a gated encoder with Top-k pooling, achieves 0.955 accuracy and 0.750 NDCG@n with 62 K parameters. These results demonstrate that lightweight architectures can maintain strong classification performance and temporal explanations while substantially reducing model size. The proposed variants address specific limitations of the pooling strategy used by MILLET, providing a practical direction for interpretable time-series classification on resource-constrained edge devices.",
-    "published": "2026-10-13",
+    "arxiv_id": "2202.07952v2",
+    "title": "TimeREISE: Time-series Randomized Evolving Input Sample Explanation",
+    "abstract": "Deep neural networks are one of the most successful classifiers across different domains. However, due to their limitations concerning interpretability their use is limited in safety critical context. The research field of explainable artificial intelligence addresses this problem. However, most of the interpretability methods are aligned to the image modality by design. The paper introduces TimeREISE a model agnostic attribution method specifically aligned to success in the context of time series classification. The method shows superior performance compared to existing approaches concerning different well-established measurements. TimeREISE is applicable to any time series classification network, its runtime does not scale in a linear manner concerning the input shape and it does not rely on prior data knowledge.",
+    "published": "2022-02-16",
     "authors": [
-      "Ubaid Ur Rehman",
-      "Tanmoy Mondal"
+      "Dominique Mercier",
+      "Andreas Dengel",
+      "Sheraz Ahmed"
     ],
-    "pdf_url": "https://arxiv.org/pdf/2610.17939v1",
-    "pdf_path": "data/pdfs/2610.17939v1.pdf"
+    "pdf_url": "https://arxiv.org/pdf/2202.07952v2",
+    "found_by": [
+      "abs:\"time series classification\" AND (abs:\"interpretable\" OR abs:\"explainable\")"
+    ],
+    "pdf_path": "data/pdfs/2202.07952v2.pdf"
+  },
+  {
+    "arxiv_id": "2311.10049v3",
+    "title": "Inherently Interpretable Time Series Classification via Multiple Instance Learning",
+    "abstract": "Conventional Time Series Classification (TSC) methods are often black boxes that obscure inherent interpretation of their decision-making processes. In this work, we leverage Multiple Instance Learning (MIL) to overcome this issue, and propose a new framework called MILLET: Multiple Instance Learning for Locally Explainable Time series classification. We apply MILLET to existing deep learning TSC models and show how they become inherently interpretable without compromising (and in some cases, even improving) predictive performance. We evaluate MILLET on 85 UCR TSC datasets and also present a novel synthetic dataset that is specially designed to facilitate interpretability evaluation. On these datasets, we show MILLET produces sparse explanations quickly that are of higher quality than other well-known interpretability methods. To the best of our knowledge, our work with MILLET, which is available on GitHub (https://github.com/JAEarly/MILTimeSeriesClassification), is the first to develop general MIL methods for TSC and apply them to an extensive variety of domains",
+    "published": "2023-11-16",
+    "authors": [
+      "Joseph Early",
+      "Gavin KC Cheung",
+      "Kurt Cutajar",
+      "Hanting Xie",
+      "Jas Kandola",
+      "Niall Twomey"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2311.10049v3",
+    "found_by": [
+      "abs:\"time series classification\" AND (abs:\"interpretable\" OR abs:\"explainable\")"
+    ],
+    "pdf_path": "data/pdfs/2311.10049v3.pdf"
+  },
+  {
+    "arxiv_id": "2309.01457v1",
+    "title": "On the Consistency and Robustness of Saliency Explanations for Time Series Classification",
+    "abstract": "Interpretable machine learning and explainable artificial intelligence have become essential in many applications. The trade-off between interpretability and model performance is the traitor to developing intrinsic and model-agnostic interpretation methods. Although model explanation approaches have achieved significant success in vision and natural language domains, explaining time series remains challenging. The complex pattern in the feature domain, coupled with the additional temporal dimension, hinders efficient interpretation. Saliency maps have been applied to interpret time series windows as images. However, they are not naturally designed for sequential data, thus suffering various issues. This paper extensively analyzes the consistency and robustness of saliency maps for time series features and temporal attribution. Specifically, we examine saliency explanations from both perturbation-based and gradient-based explanation models in a time series classification task. Our experimental results on five real-world datasets show that they all lack consistent and robust performances to some extent. By drawing attention to the flawed saliency explanation models, we motivate to develop consistent and robust explanations for time series classification.",
+    "published": "2023-09-04",
+    "authors": [
+      "Chiara Balestra",
+      "Bin Li",
+      "Emmanuel M\u00fcller"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2309.01457v1",
+    "found_by": [
+      "abs:\"time series classification\" AND (abs:\"interpretable\" OR abs:\"explainable\")"
+    ],
+    "pdf_path": "data/pdfs/2309.01457v1.pdf"
+  },
+  {
+    "arxiv_id": "2007.07606v2",
+    "title": "timeXplain -- A Framework for Explaining the Predictions of Time Series Classifiers",
+    "abstract": "Modern time series classifiers display impressive predictive capabilities, yet their decision-making processes mostly remain black boxes to the user. At the same time, model-agnostic explainers, such as the recently proposed SHAP, promise to make the predictions of machine learning models interpretable, provided there are well-designed domain mappings. We bring both worlds together in our timeXplain framework, extending the reach of explainable artificial intelligence to time series classification and value prediction. We present novel domain mappings for the time domain, frequency domain, and time series statistics and analyze their explicative power as well as their limits. We employ a novel evaluation metric to experimentally compare timeXplain to several model-specific explanation approaches for state-of-the-art time series classifiers.",
+    "published": "2020-07-15",
+    "authors": [
+      "Felix Mujkanovic",
+      "Vanja Dosko\u010d",
+      "Martin Schirneck",
+      "Patrick Sch\u00e4fer",
+      "Tobias Friedrich"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2007.07606v2",
+    "found_by": [
+      "abs:\"time series classification\" AND (abs:\"interpretable\" OR abs:\"explainable\")"
+    ],
+    "pdf_path": "data/pdfs/2007.07606v2.pdf"
+  },
+  {
+    "arxiv_id": "2303.06365v1",
+    "title": "Explainable AI for Time Series via Virtual Inspection Layers",
+    "abstract": "The field of eXplainable Artificial Intelligence (XAI) has greatly advanced in recent years, but progress has mainly been made in computer vision and natural language processing. For time series, where the input is often not interpretable, only limited research on XAI is available. In this work, we put forward a virtual inspection layer, that transforms the time series to an interpretable representation and allows to propagate relevance attributions to this representation via local XAI methods like layer-wise relevance propagation (LRP). In this way, we extend the applicability of a family of XAI methods to domains (e.g. speech) where the input is only interpretable after a transformation. Here, we focus on the Fourier transformation which is prominently applied in the interpretation of time series and LRP and refer to our method as DFT-LRP. We demonstrate the usefulness of DFT-LRP in various time series classification settings like audio and electronic health records. We showcase how DFT-LRP reveals differences in the classification strategies of models trained in different domains (e.g., time vs. frequency domain) or helps to discover how models act on spurious correlations in the data.",
+    "published": "2023-03-11",
+    "authors": [
+      "Johanna Vielhaben",
+      "Sebastian Lapuschkin",
+      "Gr\u00e9goire Montavon",
+      "Wojciech Samek"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2303.06365v1",
+    "found_by": [
+      "abs:\"time series classification\" AND (abs:\"interpretable\" OR abs:\"explainable\")"
+    ],
+    "pdf_path": "data/pdfs/2303.06365v1.pdf"
+  },
+  {
+    "arxiv_id": "1808.04022v1",
+    "title": "Interpretable Time Series Classification using All-Subsequence Learning and Symbolic Representations in Time and Frequency Domains",
+    "abstract": "The time series classification literature has expanded rapidly over the last decade, with many new classification approaches published each year. The research focus has mostly been on improving the accuracy and efficiency of classifiers, while their interpretability has been somewhat neglected. Classifier interpretability has become a critical constraint for many application domains and the introduction of the 'right to explanation' GDPR EU legislation in May 2018 is likely to further emphasize the importance of explainable learning algorithms. In this work we analyse the state-of-the-art for time series classification, and propose new algorithms that aim to maintain the classifier accuracy and efficiency, but keep interpretability as a key design constraint. We present new time series classification algorithms that advance the state-of-the-art by implementing the following three key ideas: (1) Multiple resolutions of symbolic approximations: we combine symbolic representations obtained using different parameters; (2) Multiple domain representations: we combine symbolic approximations in time (e.g., SAX) and frequency (e.g., SFA) domains; (3) Efficient navigation of a huge symbolic-words space: we adapt a symbolic sequence classifier named SEQL, to make it work with multiple domain representations (e.g., SAX-SEQL, SFA-SEQL), and use its greedy feature selection strategy to effectively filter the best features for each representation. We show that a multi-resolution multi-domain linear classifier, SAX-SFA-SEQL, achieves a similar accuracy to the state-of-the-art COTE ensemble, and to a recent deep learning method (FCN), but uses a fraction of the time required by either COTE or FCN. We discuss the accuracy, efficiency and interpretability of our proposed algorithms. To further analyse the interpretability aspect of our classifiers, we present a case study on an ecology benchmark.",
+    "published": "2018-08-12",
+    "authors": [
+      "Thach Le Nguyen",
+      "Severin Gsponer",
+      "Iulia Ilie",
+      "Georgiana Ifrim"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/1808.04022v1",
+    "found_by": [
+      "abs:\"time series classification\" AND (abs:\"interpretable\" OR abs:\"explainable\")"
+    ],
+    "pdf_path": "data/pdfs/1808.04022v1.pdf"
+  },
+  {
+    "arxiv_id": "2505.23624v1",
+    "title": "Towards Explainable Sequential Learning",
+    "abstract": "This paper offers a hybrid explainable temporal data processing pipeline, DataFul Explainable MultivariatE coRrelatIonal Temporal Artificial inTElligence (EMeriTAte+DF), bridging numerical-driven temporal data classification with an event-based one through verified artificial intelligence principles, enabling human-explainable results. This was possible through a preliminary a posteriori explainable phase describing the numerical input data in terms of concurrent constituents with numerical payloads. This further required extending the event-based literature to design specification mining algorithms supporting concurrent constituents. Our previous and current solutions outperform state-of-the-art solutions for multivariate time series classifications, thus showcasing the effectiveness of the proposed methodology.",
+    "published": "2025-05-29",
+    "authors": [
+      "Giacomo Bergami",
+      "Emma Packer",
+      "Kirsty Scott",
+      "Silvia Del Din"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2505.23624v1",
+    "found_by": [
+      "abs:\"time series classification\" AND (abs:\"interpretable\" OR abs:\"explainable\")"
+    ],
+    "pdf_path": "data/pdfs/2505.23624v1.pdf"
+  },
+  {
+    "arxiv_id": "2311.17110v1",
+    "title": "XAI for time-series classification leveraging image highlight methods",
+    "abstract": "Although much work has been done on explainability in the computer vision and natural language processing (NLP) fields, there is still much work to be done to explain methods applied to time series as time series by nature can not be understood at first sight. In this paper, we present a Deep Neural Network (DNN) in a teacher-student architecture (distillation model) that offers interpretability in time-series classification tasks. The explainability of our approach is based on transforming the time series to 2D plots and applying image highlight methods (such as LIME and GradCam), making the predictions interpretable. At the same time, the proposed approach offers increased accuracy competing with the baseline model with the trade-off of increasing the training time.",
+    "published": "2023-11-28",
+    "authors": [
+      "Georgios Makridis",
+      "Georgios Fatouros",
+      "Vasileios Koukos",
+      "Dimitrios Kotios",
+      "Dimosthenis Kyriazis",
+      "Ioannis Soldatos"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2311.17110v1",
+    "found_by": [
+      "abs:\"time series classification\" AND (abs:\"interpretable\" OR abs:\"explainable\")"
+    ],
+    "pdf_path": "data/pdfs/2311.17110v1.pdf"
+  },
+  {
+    "arxiv_id": "2505.08748v1",
+    "title": "Implet: A Post-hoc Subsequence Explainer for Time Series Models",
+    "abstract": "Explainability in time series models is crucial for fostering trust, facilitating debugging, and ensuring interpretability in real-world applications. In this work, we introduce Implet, a novel post-hoc explainer that generates accurate and concise subsequence-level explanations for time series models. Our approach identifies critical temporal segments that significantly contribute to the model's predictions, providing enhanced interpretability beyond traditional feature-attribution methods. Based on it, we propose a cohort-based (group-level) explanation framework designed to further improve the conciseness and interpretability of our explanations. We evaluate Implet on several standard time-series classification benchmarks, demonstrating its effectiveness in improving interpretability. The code is available at https://github.com/LbzSteven/implet",
+    "published": "2025-05-13",
+    "authors": [
+      "Fanyu Meng",
+      "Ziwen Kan",
+      "Shahbaz Rezaei",
+      "Zhaodan Kong",
+      "Xin Chen",
+      "Xin Liu"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2505.08748v1",
+    "found_by": [
+      "abs:\"time series classification\" AND (abs:\"interpretable\" OR abs:\"explainable\")"
+    ],
+    "pdf_path": "data/pdfs/2505.08748v1.pdf"
+  },
+  {
+    "arxiv_id": "2002.12036v3",
+    "title": "Complexity Measures and Features for Times Series classification",
+    "abstract": "Classification of time series is a growing problem in different disciplines due to the progressive digitalization of the world. Currently, the state-of-the-art in time series classification is dominated by The Hierarchical Vote Collective of Transformation-based Ensembles. This algorithm is composed of several classifiers of different domains distributed in five large modules. The combination of the results obtained by each module weighed based on an internal evaluation process allows this algorithm to obtain the best results in state-of-the-art. One Nearest Neighbour with Dynamic Time Warping remains the base classifier in any time series classification problem for its simplicity and good results. Despite their performance, they share a weakness, which is that they are not interpretable. In the field of time series classification, there is a tradeoff between accuracy and interpretability. In this work, we propose a set of characteristics capable of extracting information on the structure of the time series to face time series classification problems. The use of these characteristics allows the use of traditional classification algorithms in time series problems. The experimental results of our proposal show no statistically significant differences from the second and third best models of the state-of-the-art. Apart from competitive results in accuracy, our proposal is able to offer interpretable results based on the set of characteristics proposed",
+    "published": "2020-02-27",
+    "authors": [
+      "Francisco J. Bald\u00e1n",
+      "Jos\u00e9 M. Ben\u00edtez"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2002.12036v3",
+    "found_by": [
+      "abs:\"time series classification\" AND (abs:\"interpretable\" OR abs:\"explainable\")"
+    ],
+    "pdf_path": "data/pdfs/2002.12036v3.pdf"
+  },
+  {
+    "arxiv_id": "2102.05917v1",
+    "title": "PatchX: Explaining Deep Models by Intelligible Pattern Patches for Time-series Classification",
+    "abstract": "The classification of time-series data is pivotal for streaming data and comes with many challenges. Although the amount of publicly available datasets increases rapidly, deep neural models are only exploited in a few areas. Traditional methods are still used very often compared to deep neural models. These methods get preferred in safety-critical, financial, or medical fields because of their interpretable results. However, their performance and scale-ability are limited, and finding suitable explanations for time-series classification tasks is challenging due to the concepts hidden in the numerical time-series data. Visualizing complete time-series results in a cognitive overload concerning our perception and leads to confusion. Therefore, we believe that patch-wise processing of the data results in a more interpretable representation. We propose a novel hybrid approach that utilizes deep neural networks and traditional machine learning algorithms to introduce an interpretable and scale-able time-series classification approach. Our method first performs a fine-grained classification for the patches followed by sample level classification.",
+    "published": "2021-02-11",
+    "authors": [
+      "Dominique Mercier",
+      "Andreas Dengel",
+      "Sheraz Ahmed"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2102.05917v1",
+    "found_by": [
+      "abs:\"time series classification\" AND (abs:\"interpretable\" OR abs:\"explainable\")"
+    ],
+    "pdf_path": "data/pdfs/2102.05917v1.pdf"
+  },
+  {
+    "arxiv_id": "2307.05104v1",
+    "title": "A Deep Dive into Perturbations as Evaluation Technique for Time Series XAI",
+    "abstract": "Explainable Artificial Intelligence (XAI) has gained significant attention recently as the demand for transparency and interpretability of machine learning models has increased. In particular, XAI for time series data has become increasingly important in finance, healthcare, and climate science. However, evaluating the quality of explanations, such as attributions provided by XAI techniques, remains challenging. This paper provides an in-depth analysis of using perturbations to evaluate attributions extracted from time series models. A perturbation analysis involves systematically modifying the input data and evaluating the impact on the attributions generated by the XAI method. We apply this approach to several state-of-the-art XAI techniques and evaluate their performance on three time series classification datasets. Our results demonstrate that the perturbation analysis approach can effectively evaluate the quality of attributions and provide insights into the strengths and limitations of XAI techniques. Such an approach can guide the selection of XAI methods for time series data, e.g., focusing on return time rather than precision, and facilitate the development of more reliable and interpretable machine learning models for time series analysis.",
+    "published": "2023-07-11",
+    "authors": [
+      "Udo Schlegel",
+      "Daniel A. Keim"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2307.05104v1",
+    "found_by": [
+      "abs:\"time series classification\" AND (abs:\"interpretable\" OR abs:\"explainable\")"
+    ],
+    "pdf_path": "data/pdfs/2307.05104v1.pdf"
+  },
+  {
+    "arxiv_id": "2510.01271v1",
+    "title": "Identifying Information-Transfer Nodes in a Recurrent Neural Network Reveals Dynamic Representations",
+    "abstract": "Understanding the internal dynamics of Recurrent Neural Networks (RNNs) is crucial for advancing their interpretability and improving their design. This study introduces an innovative information-theoretic method to identify and analyze information-transfer nodes within RNNs, which we refer to as \\textit{information relays}. By quantifying the mutual information between input and output vectors across nodes, our approach pinpoints critical pathways through which information flows during network operations. We apply this methodology to both synthetic and real-world time series classification tasks, employing various RNN architectures, including Long Short-Term Memory (LSTM) networks and Gated Recurrent Units (GRUs). Our results reveal distinct patterns of information relay across different architectures, offering insights into how information is processed and maintained over time. Additionally, we conduct node knockout experiments to assess the functional importance of identified nodes, significantly contributing to explainable artificial intelligence by elucidating how specific nodes influence overall network behavior. This study not only enhances our understanding of the complex mechanisms driving RNNs but also provides a valuable tool for designing more robust and interpretable neural networks.",
+    "published": "2025-09-29",
+    "authors": [
+      "Arend Hintze",
+      "Asadullah Najam",
+      "Jory Schossau"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2510.01271v1",
+    "found_by": [
+      "abs:\"time series classification\" AND (abs:\"interpretable\" OR abs:\"explainable\")"
+    ],
+    "pdf_path": "data/pdfs/2510.01271v1.pdf"
+  },
+  {
+    "arxiv_id": "2104.07551v1",
+    "title": "HIVE-COTE 2.0: a new meta ensemble for time series classification",
+    "abstract": "The Hierarchical Vote Collective of Transformation-based Ensembles (HIVE-COTE) is a heterogeneous meta ensemble for time series classification. HIVE-COTE forms its ensemble from classifiers of multiple domains, including phase-independent shapelets, bag-of-words based dictionaries and phase-dependent intervals. Since it was first proposed in 2016, the algorithm has remained state of the art for accuracy on the UCR time series classification archive. Over time it has been incrementally updated, culminating in its current state, HIVE-COTE 1.0. During this time a number of algorithms have been proposed which match the accuracy of HIVE-COTE. We propose comprehensive changes to the HIVE-COTE algorithm which significantly improve its accuracy and usability, presenting this upgrade as HIVE-COTE 2.0. We introduce two novel classifiers, the Temporal Dictionary Ensemble (TDE) and Diverse Representation Canonical Interval Forest (DrCIF), which replace existing ensemble members. Additionally, we introduce the Arsenal, an ensemble of ROCKET classifiers as a new HIVE-COTE 2.0 constituent. We demonstrate that HIVE-COTE 2.0 is significantly more accurate than the current state of the art on 112 univariate UCR archive datasets and 26 multivariate UEA archive datasets.",
+    "published": "2021-04-15",
+    "authors": [
+      "Matthew Middlehurst",
+      "James Large",
+      "Michael Flynn",
+      "Jason Lines",
+      "Aaron Bostrom",
+      "Anthony Bagnall"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2104.07551v1",
+    "found_by": [
+      "abs:\"UEA archive\" OR abs:\"UCR archive\""
+    ],
+    "pdf_path": "data/pdfs/2104.07551v1.pdf"
+  },
+  {
+    "arxiv_id": "2208.04313v2",
+    "title": "AUTOSHAPE: An Autoencoder-Shapelet Approach for Time Series Clustering",
+    "abstract": "Time series shapelets are discriminative subsequences that have been recently found effective for time series clustering (TSC). The shapelets are convenient for interpreting the clusters. Thus, the main challenge for TSC is to discover high-quality variable-length shapelets to discriminate different clusters. In this paper, we propose a novel autoencoder-shapelet approach (AUTOSHAPE), which is the first study to take the advantage of both autoencoder and shapelet for determining shapelets in an unsupervised manner. An autoencoder is specially designed to learn high-quality shapelets. More specifically, for guiding the latent representation learning, we employ the latest self-supervised loss to learn the unified embeddings for variable-length shapelet candidates (time series subsequences) of different variables, and propose the diversity loss to select the discriminating embeddings in the unified space. We introduce the reconstruction loss to recover shapelets in the original time series space for clustering. Finally, we adopt Davies Bouldin index (DBI) to inform AUTOSHAPE of the clustering performance during learning. We present extensive experiments on AUTOSHAPE. To evaluate the clustering performance on univariate time series (UTS), we compare AUTOSHAPE with 15 representative methods using UCR archive datasets. To study the performance of multivariate time series (MTS), we evaluate AUTOSHAPE on 30 UEA archive datasets with 5 competitive methods. The results validate that AUTOSHAPE is the best among all the methods compared. We interpret clusters with shapelets, and can obtain interesting intuitions about clusters in two UTS case studies and one MTS case study, respectively.",
+    "published": "2022-08-06",
+    "authors": [
+      "Guozhong Li",
+      "Byron Choi",
+      "Jianliang Xu",
+      "Sourav S Bhowmick",
+      "Daphne Ngar-yin Mah",
+      "Grace Lai-Hung Wong"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2208.04313v2",
+    "found_by": [
+      "abs:\"UEA archive\" OR abs:\"UCR archive\""
+    ],
+    "pdf_path": "data/pdfs/2208.04313v2.pdf"
+  },
+  {
+    "arxiv_id": "2207.07897v1",
+    "title": "Transfer learning for time series classification using synthetic data generation",
+    "abstract": "In this paper, we propose an innovative Transfer learning for Time series classification method. Instead of using an existing dataset from the UCR archive as the source dataset, we generated a 15,000,000 synthetic univariate time series dataset that was created using our unique synthetic time series generator algorithm which can generate data with diverse patterns and angles and different sequence lengths. Furthermore, instead of using classification tasks provided by the UCR archive as the source task as previous studies did,we used our own 55 regression tasks as the source tasks, which produced better results than selecting classification tasks from the UCR archive",
+    "published": "2022-07-16",
+    "authors": [
+      "Yarden Rotem",
+      "Nathaniel Shimoni",
+      "Lior Rokach",
+      "Bracha Shapira"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2207.07897v1",
+    "found_by": [
+      "abs:\"UEA archive\" OR abs:\"UCR archive\""
+    ],
+    "pdf_path": "data/pdfs/2207.07897v1.pdf"
+  },
+  {
+    "arxiv_id": "2304.13029v3",
+    "title": "Bake off redux: a review and experimental evaluation of recent time series classification algorithms",
+    "abstract": "In 2017, a research paper compared 18 Time Series Classification (TSC) algorithms on 85 datasets from the University of California, Riverside (UCR) archive. This study, commonly referred to as a `bake off', identified that only nine algorithms performed significantly better than the Dynamic Time Warping (DTW) and Rotation Forest benchmarks that were used. The study categorised each algorithm by the type of feature they extract from time series data, forming a taxonomy of five main algorithm types. This categorisation of algorithms alongside the provision of code and accessible results for reproducibility has helped fuel an increase in popularity of the TSC field. Over six years have passed since this bake off, the UCR archive has expanded to 112 datasets and there have been a large number of new algorithms proposed. We revisit the bake off, seeing how each of the proposed categories have advanced since the original publication, and evaluate the performance of newer algorithms against the previous best-of-category using an expanded UCR archive. We extend the taxonomy to include three new categories to reflect recent developments. Alongside the originally proposed distance, interval, shapelet, dictionary and hybrid based algorithms, we compare newer convolution and feature based algorithms as well as deep learning approaches. We introduce 30 classification datasets either recently donated to the archive or reformatted to the TSC format, and use these to further evaluate the best performing algorithm from each category. Overall, we find that two recently proposed algorithms, Hydra+MultiROCKET and HIVE-COTEv2, perform significantly better than other approaches on both the current and new TSC problems.",
+    "published": "2023-04-25",
+    "authors": [
+      "Matthew Middlehurst",
+      "Patrick Sch\u00e4fer",
+      "Anthony Bagnall"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2304.13029v3",
+    "found_by": [
+      "abs:\"UEA archive\" OR abs:\"UCR archive\""
+    ],
+    "pdf_path": "data/pdfs/2304.13029v3.pdf"
+  },
+  {
+    "arxiv_id": "2403.15875v1",
+    "title": "LAMPER: LanguAge Model and Prompt EngineeRing for zero-shot time series classification",
+    "abstract": "This study constructs the LanguAge Model with Prompt EngineeRing (LAMPER) framework, designed to systematically evaluate the adaptability of pre-trained language models (PLMs) in accommodating diverse prompts and their integration in zero-shot time series (TS) classification. We deploy LAMPER in experimental assessments using 128 univariate TS datasets sourced from the UCR archive. Our findings indicate that the feature representation capacity of LAMPER is influenced by the maximum input token threshold imposed by PLMs.",
+    "published": "2024-03-23",
+    "authors": [
+      "Zhicheng Du",
+      "Zhaotian Xie",
+      "Yan Tong",
+      "Peiwu Qin"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2403.15875v1",
+    "found_by": [
+      "abs:\"UEA archive\" OR abs:\"UCR archive\""
+    ],
+    "pdf_path": "data/pdfs/2403.15875v1.pdf"
+  },
+  {
+    "arxiv_id": "2311.14549v1",
+    "title": "FRUITS: Feature Extraction Using Iterated Sums for Time Series Classification",
+    "abstract": "We introduce a pipeline for time series classification that extracts features based on the iterated-sums signature (ISS) and then applies a linear classifier. These features are intrinsically nonlinear, capture chronological information, and, under certain settings, are invariant to time-warping. We are competitive with state-of-the-art methods on the UCR archive, both in terms of accuracy and speed. We make our code available at \\url{https://github.com/irkri/fruits}.",
+    "published": "2023-11-24",
+    "authors": [
+      "Joscha Diehl",
+      "Richard Krieg"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2311.14549v1",
+    "found_by": [
+      "abs:\"UEA archive\" OR abs:\"UCR archive\""
+    ],
+    "pdf_path": "data/pdfs/2311.14549v1.pdf"
+  },
+  {
+    "arxiv_id": "2311.14534v2",
+    "title": "Finding Foundation Models for Time Series Classification with a PreText Task",
+    "abstract": "Over the past decade, Time Series Classification (TSC) has gained an increasing attention. While various methods were explored, deep learning - particularly through Convolutional Neural Networks (CNNs)-stands out as an effective approach. However, due to the limited availability of training data, defining a foundation model for TSC that overcomes the overfitting problem is still a challenging task. The UCR archive, encompassing a wide spectrum of datasets ranging from motion recognition to ECG-based heart disease detection, serves as a prime example for exploring this issue in diverse TSC scenarios. In this paper, we address the overfitting challenge by introducing pre-trained domain foundation models. A key aspect of our methodology is a novel pretext task that spans multiple datasets. This task is designed to identify the originating dataset of each time series sample, with the goal of creating flexible convolution filters that can be applied across different datasets. The research process consists of two phases: a pre-training phase where the model acquires general features through the pretext task, and a subsequent fine-tuning phase for specific dataset classifications. Our extensive experiments on the UCR archive demonstrate that this pre-training strategy significantly outperforms the conventional training approach without pre-training. This strategy effectively reduces overfitting in small datasets and provides an efficient route for adapting these models to new datasets, thus advancing the capabilities of deep learning in TSC.",
+    "published": "2023-11-24",
+    "authors": [
+      "Ali Ismail-Fawaz",
+      "Maxime Devanne",
+      "Stefano Berretti",
+      "Jonathan Weber",
+      "Germain Forestier"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2311.14534v2",
+    "found_by": [
+      "abs:\"UEA archive\" OR abs:\"UCR archive\""
+    ],
+    "pdf_path": "data/pdfs/2311.14534v2.pdf"
+  },
+  {
+    "arxiv_id": "1808.10594v2",
+    "title": "Proximity Forest: An effective and scalable distance-based classifier for time series",
+    "abstract": "Research into the classification of time series has made enormous progress in the last decade. The UCR time series archive has played a significant role in challenging and guiding the development of new learners for time series classification. The largest dataset in the UCR archive holds 10 thousand time series only; which may explain why the primary research focus has been in creating algorithms that have high accuracy on relatively small datasets. This paper introduces Proximity Forest, an algorithm that learns accurate models from datasets with millions of time series, and classifies a time series in milliseconds. The models are ensembles of highly randomized Proximity Trees. Whereas conventional decision trees branch on attribute values (and usually perform poorly on time series), Proximity Trees branch on the proximity of time series to one exemplar time series or another; allowing us to leverage the decades of work into developing relevant measures for time series. Proximity Forest gains both efficiency and accuracy by stochastic selection of both exemplars and similarity measures. Our work is motivated by recent time series applications that provide orders of magnitude more time series than the UCR benchmarks. Our experiments demonstrate that Proximity Forest is highly competitive on the UCR archive: it ranks among the most accurate classifiers while being significantly faster. We demonstrate on a 1M time series Earth observation dataset that Proximity Forest retains this accuracy on datasets that are many orders of magnitude greater than those in the UCR repository, while learning its models at least 100,000 times faster than current state of the art models Elastic Ensemble and COTE.",
+    "published": "2018-08-31",
+    "authors": [
+      "Benjamin Lucas",
+      "Ahmed Shifaz",
+      "Charlotte Pelletier",
+      "Lachlan O'Neill",
+      "Nayyar Zaidi",
+      "Bart Goethals",
+      "Francois Petitjean",
+      "Geoffrey I. Webb"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/1808.10594v2",
+    "found_by": [
+      "abs:\"UEA archive\" OR abs:\"UCR archive\""
+    ],
+    "pdf_path": "data/pdfs/1808.10594v2.pdf"
+  },
+  {
+    "arxiv_id": "2004.09546v2",
+    "title": "A Benchmark Study on Time Series Clustering",
+    "abstract": "This paper presents the first time series clustering benchmark utilizing all time series datasets currently available in the University of California Riverside (UCR) archive -- the state of the art repository of time series data. Specifically, the benchmark examines eight popular clustering methods representing three categories of clustering algorithms (partitional, hierarchical and density-based) and three types of distance measures (Euclidean, dynamic time warping, and shape-based). We lay out six restrictions with special attention to making the benchmark as unbiased as possible. A phased evaluation approach was then designed for summarizing dataset-level assessment metrics and discussing the results. The benchmark study presented can be a useful reference for the research community on its own; and the dataset-level assessment metrics reported may be used for designing evaluation frameworks to answer different research questions.",
+    "published": "2020-04-20",
+    "authors": [
+      "Ali Javed",
+      "Byung Suk Lee",
+      "Dona M. Rizzo"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2004.09546v2",
+    "found_by": [
+      "abs:\"UEA archive\" OR abs:\"UCR archive\""
+    ],
+    "pdf_path": "data/pdfs/2004.09546v2.pdf"
+  },
+  {
+    "arxiv_id": "1903.06602v2",
+    "title": "Deep Neural Network Ensembles for Time Series Classification",
+    "abstract": "Deep neural networks have revolutionized many fields such as computer vision and natural language processing. Inspired by this recent success, deep learning started to show promising results for Time Series Classification (TSC). However, neural networks are still behind the state-of-the-art TSC algorithms, that are currently composed of ensembles of 37 non deep learning based classifiers. We attribute this gap in performance due to the lack of neural network ensembles for TSC. Therefore in this paper, we show how an ensemble of 60 deep learning models can significantly improve upon the current state-of-the-art performance of neural networks for TSC, when evaluated over the UCR/UEA archive: the largest publicly available benchmark for time series analysis. Finally, we show how our proposed Neural Network Ensemble (NNE) is the first time series classifier to outperform COTE while reaching similar performance to the current state-of-the-art ensemble HIVE-COTE.",
+    "published": "2019-03-15",
+    "authors": [
+      "Hassan Ismail Fawaz",
+      "Germain Forestier",
+      "Jonathan Weber",
+      "Lhassane Idoumghar",
+      "Pierre-Alain Muller"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/1903.06602v2",
+    "found_by": [
+      "abs:\"UEA archive\" OR abs:\"UCR archive\""
+    ],
+    "pdf_path": "data/pdfs/1903.06602v2.pdf"
+  },
+  {
+    "arxiv_id": "2510.21824v1",
+    "title": "Beyond Point Matching: Evaluating Multiscale Dubuc Distance for Time Series Similarity",
+    "abstract": "Time series are high-dimensional and complex data objects, making their efficient search and indexing a longstanding challenge in data mining. Building on a recently introduced similarity measure, namely Multiscale Dubuc Distance (MDD), this paper investigates its comparative strengths and limitations relative to the widely used Dynamic Time Warping (DTW). MDD is novel in two key ways: it evaluates time series similarity across multiple temporal scales and avoids point-to-point alignment. We demonstrate that in many scenarios where MDD outperforms DTW, the gains are substantial, and we provide a detailed analysis of the specific performance gaps it addresses. We provide simulations, in addition to the 95 datasets from the UCR archive, to test our hypotheses. Finally, we apply both methods to a challenging real-world classification task and show that MDD yields a significant improvement over DTW, underscoring its practical utility.",
+    "published": "2025-10-21",
+    "authors": [
+      "Azim Ahmadzadeh",
+      "Mahsa Khazaei",
+      "Elaina Rohlfing"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2510.21824v1",
+    "found_by": [
+      "abs:\"UEA archive\" OR abs:\"UCR archive\""
+    ],
+    "pdf_path": "data/pdfs/2510.21824v1.pdf"
+  },
+  {
+    "arxiv_id": "2504.18329v1",
+    "title": "PHEATPRUNER: Interpretable Data-centric Feature Selection for Multivariate Time Series Classification through Persistent Homology",
+    "abstract": "Balancing performance and interpretability in multivariate time series classification is a significant challenge due to data complexity and high dimensionality. This paper introduces PHeatPruner, a method integrating persistent homology and sheaf theory to address these challenges. Persistent homology facilitates the pruning of up to 45% of the applied variables while maintaining or enhancing the accuracy of models such as Random Forest, CatBoost, XGBoost, and LightGBM, all without depending on posterior probabilities or supervised optimization algorithms. Concurrently, sheaf theory contributes explanatory vectors that provide deeper insights into the data's structural nuances. The approach was validated using the UEA Archive and a mastitis detection dataset for dairy cows. The results demonstrate that PHeatPruner effectively preserves model accuracy. Furthermore, our results highlight PHeatPruner's key features, i.e. simplifying complex data and offering actionable insights without increasing processing time or complexity. This method bridges the gap between complexity reduction and interpretability, suggesting promising applications in various fields.",
+    "published": "2025-04-25",
+    "authors": [
+      "Anh-Duy Pham",
+      "Olivier Basole Kashongwe",
+      "Martin Atzmueller",
+      "Tim R\u00f6mer"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2504.18329v1",
+    "found_by": [
+      "abs:\"UEA archive\" OR abs:\"UCR archive\""
+    ],
+    "pdf_path": "data/pdfs/2504.18329v1.pdf"
+  },
+  {
+    "arxiv_id": "2305.10457v2",
+    "title": "Time Series Clustering With Random Convolutional Kernels",
+    "abstract": "Time series data, spanning applications ranging from climatology to finance to healthcare, presents significant challenges in data mining due to its size and complexity. One open issue lies in time series clustering, which is crucial for processing large volumes of unlabeled time series data and unlocking valuable insights. Traditional and modern analysis methods, however, often struggle with these complexities. To address these limitations, we introduce R-Clustering, a novel method that utilizes convolutional architectures with randomly selected parameters. Through extensive evaluations, R-Clustering demonstrates superior performance over existing methods in terms of clustering accuracy, computational efficiency and scalability. Empirical results obtained using the UCR archive demonstrate the effectiveness of our approach across diverse time series datasets. The findings highlight the significance of R-Clustering in various domains and applications, contributing to the advancement of time series data mining.",
+    "published": "2023-05-17",
+    "authors": [
+      "Jorge Marco-Blanco",
+      "Rub\u00e9n Cuevas"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2305.10457v2",
+    "found_by": [
+      "abs:\"UEA archive\" OR abs:\"UCR archive\""
+    ],
+    "pdf_path": "data/pdfs/2305.10457v2.pdf"
+  },
+  {
+    "arxiv_id": "2507.21357v1",
+    "title": "A Contrastive Diffusion-based Network (CDNet) for Time Series Classification",
+    "abstract": "Deep learning models are widely used for time series classification (TSC) due to their scalability and efficiency. However, their performance degrades under challenging data conditions such as class similarity, multimodal distributions, and noise. To address these limitations, we propose CDNet, a Contrastive Diffusion-based Network that enhances existing classifiers by generating informative positive and negative samples via a learned diffusion process. Unlike traditional diffusion models that denoise individual samples, CDNet learns transitions between samples--both within and across classes--through convolutional approximations of reverse diffusion steps. We introduce a theoretically grounded CNN-based mechanism to enable both denoising and mode coverage, and incorporate an uncertainty-weighted composite loss for robust training. Extensive experiments on the UCR Archive and simulated datasets demonstrate that CDNet significantly improves state-of-the-art (SOTA) deep learning classifiers, particularly under noisy, similar, and multimodal conditions.",
+    "published": "2025-07-28",
+    "authors": [
+      "Yaoyu Zhang",
+      "Chi-Guhn Lee"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2507.21357v1",
+    "found_by": [
+      "abs:\"UEA archive\" OR abs:\"UCR archive\""
+    ],
+    "pdf_path": "data/pdfs/2507.21357v1.pdf"
+  },
+  {
+    "arxiv_id": "2411.02649v1",
+    "title": "M-CELS: Counterfactual Explanation for Multivariate Time Series Data Guided by Learned Saliency Maps",
+    "abstract": "Over the past decade, multivariate time series classification has received great attention. Machine learning (ML) models for multivariate time series classification have made significant strides and achieved impressive success in a wide range of applications and tasks. The challenge of many state-of-the-art ML models is a lack of transparency and interpretability. In this work, we introduce M-CELS, a counterfactual explanation model designed to enhance interpretability in multidimensional time series classification tasks. Our experimental validation involves comparing M-CELS with leading state-of-the-art baselines, utilizing seven real-world time-series datasets from the UEA repository. The results demonstrate the superior performance of M-CELS in terms of validity, proximity, and sparsity, reinforcing its effectiveness in providing transparent insights into the decisions of machine learning models applied to multivariate time series data.",
+    "published": "2024-11-04",
+    "authors": [
+      "Peiyu Li",
+      "Omar Bahri",
+      "Soukaina Filali Boubrahimi",
+      "Shah Muhammad Hamdi"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2411.02649v1",
+    "found_by": [
+      "abs:\"UEA\" AND abs:\"multivariate time series\""
+    ],
+    "pdf_path": "data/pdfs/2411.02649v1.pdf"
+  },
+  {
+    "arxiv_id": "2411.11620v1",
+    "title": "ST-Tree with Interpretability for Multivariate Time Series Classification",
+    "abstract": "Multivariate time series classification is of great importance in practical applications and is a challenging task. However, deep neural network models such as Transformers exhibit high accuracy in multivariate time series classification but lack interpretability and fail to provide insights into the decision-making process. On the other hand, traditional approaches based on decision tree classifiers offer clear decision processes but relatively lower accuracy. Swin Transformer (ST) addresses these issues by leveraging self-attention mechanisms to capture both fine-grained local patterns and global patterns. It can also model multi-scale feature representation learning, thereby providing a more comprehensive representation of time series features. To tackle the aforementioned challenges, we propose ST-Tree with interpretability for multivariate time series classification. Specifically, the ST-Tree model combines ST as the backbone network with an additional neural tree model. This integration allows us to fully leverage the advantages of ST in learning time series context while providing interpretable decision processes through the neural tree. This enables researchers to gain clear insights into the model's decision-making process and extract meaningful interpretations. Through experimental evaluations on 10 UEA datasets, we demonstrate that the ST-Tree model improves accuracy in multivariate time series classification tasks and provides interpretability through visualizing the decision-making process across different datasets.",
+    "published": "2024-11-18",
+    "authors": [
+      "Mingsen Du",
+      "Yanxuan Wei",
+      "Yingxia Tang",
+      "Xiangwei Zheng",
+      "Shoushui Wei",
+      "Cun Ji"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2411.11620v1",
+    "found_by": [
+      "abs:\"UEA\" AND abs:\"multivariate time series\""
+    ],
+    "pdf_path": "data/pdfs/2411.11620v1.pdf"
+  },
+  {
+    "arxiv_id": "2004.00410v1",
+    "title": "Adversarial Attacks on Multivariate Time Series",
+    "abstract": "Classification models for the multivariate time series have gained significant importance in the research community, but not much research has been done on generating adversarial samples for these models. Such samples of adversaries could become a security concern. In this paper, we propose transforming the existing adversarial transformation network (ATN) on a distilled model to attack various multivariate time series classification models. The proposed attack on the classification model utilizes a distilled model as a surrogate that mimics the behavior of the attacked classical multivariate time series classification models. The proposed methodology is tested onto 1-Nearest Neighbor Dynamic Time Warping (1-NN DTW) and a Fully Convolutional Network (FCN), all of which are trained on 18 University of East Anglia (UEA) and University of California Riverside (UCR) datasets. We show both models were susceptible to attacks on all 18 datasets. To the best of our knowledge, adversarial attacks have only been conducted in the domain of univariate time series and have not been conducted on multivariate time series. such an attack on time series classification models has never been done before. Additionally, we recommend future researchers that develop time series classification models to incorporating adversarial data samples into their training data sets to improve resilience on adversarial samples and to consider model robustness as an evaluative metric.",
+    "published": "2020-03-31",
+    "authors": [
+      "Samuel Harford",
+      "Fazle Karim",
+      "Houshang Darabi"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2004.00410v1",
+    "found_by": [
+      "abs:\"UEA\" AND abs:\"multivariate time series\""
+    ],
+    "pdf_path": "data/pdfs/2004.00410v1.pdf"
+  },
+  {
+    "arxiv_id": "2508.04503v3",
+    "title": "PRISM: Lightweight Multivariate Time-Series Classification through Symmetric Multi-Resolution Convolutional Layers",
+    "abstract": "Multivariate time series classification supports applications from wearable sensing to biomedical monitoring and demands models that can capture both short-term patterns and multi-scale temporal dependencies. Despite recent advances, Transformer and CNN models often remain computationally heavy and rely on many parameters. This work presents PRISM(Per-channel Resolution Informed Symmetric Module), a lightweight fully convolutional classifier. Operating in a channel-independent manner, in its early stage it applies a set of multi-resolution symmetric convolutional filters. This symmetry enforces structural constraints inspired by linear-phase FIR filters from classical signal processing, effectively halving the number of learnable parameters within the initial layers while preserving the full receptive field. Across the diverse UEA multivariate time-series archive as well as specific benchmarks in human activity recognition, sleep staging, and biomedical signals, PRISM matches or outperforms state-of-the-art CNN and Transformer models while using significantly fewer parameters and markedly lower computational cost. By bringing a principled signal processing prior into a modern neural architecture, PRISM offers an effective and computationally economical solution for multivariate time series classification. Code and data are available at https://github.com/fedezuc/PRISM",
+    "published": "2025-08-06",
+    "authors": [
+      "Federico Zucchi",
+      "Thomas Lampert"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2508.04503v3",
+    "found_by": [
+      "abs:\"UEA\" AND abs:\"multivariate time series\""
+    ],
+    "pdf_path": "data/pdfs/2508.04503v3.pdf"
+  },
+  {
+    "arxiv_id": "2112.03705v1",
+    "title": "Correlation Based Feature Subset Selection for Multivariate Time-Series Data",
+    "abstract": "Correlations in streams of multivariate time series data means that typically, only a small subset of the features are required for a given data mining task. In this paper, we propose a technique which we call Merit Score for Time-Series data (MSTS) that does feature subset selection based on the correlation patterns of single feature classifier outputs. We assign a Merit Score to the feature subsets which is used as the basis for selecting 'good' feature subsets. The proposed technique is evaluated on datasets from the UEA multivariate time series archive and is compared against a Wrapper approach for feature subset selection. MSTS is shown to be effective for feature subset selection and is in particular effective as a data reduction technique. MSTS is shown here to be computationally more efficient than the Wrapper strategy in selecting a suitable feature subset, being more than 100 times faster for some larger datasets while also maintaining a good classification accuracy.",
+    "published": "2021-11-26",
+    "authors": [
+      "Bahavathy Kathirgamanathan",
+      "Padraig Cunningham"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2112.03705v1",
+    "found_by": [
+      "abs:\"UEA\" AND abs:\"multivariate time series\""
+    ],
+    "pdf_path": "data/pdfs/2112.03705v1.pdf"
+  },
+  {
+    "arxiv_id": "2611.31525v1",
+    "title": "SOTS: Signature-based Optimal Transport Selection",
+    "abstract": "Training data selection for machine learning models is a critical bottleneck in industrial applications where expert annotation is costly and time-consuming. Existing coreset selection methods for time series either ignore temporal structure entirely or cannot handle variable-length, irregularly sampled, multi-channel signals, the setting most common in industrial monitoring and testing. We introduce SOTS (Signature-based Optimal Transport Selection), an unsupervised coreset selection framework for irregular multivariate time series (IMTS) classification. Each sample is mapped to a truncated path signature, capturing the joint geometric structure of its channels, and the coreset is selected by greedily minimizing the Sliced Wasserstein distance between the empirical signature distributions of the candidate subset and the full dataset, a criterion for which we establish a convergence guarantee for random coresets. We validate SOTS on a real-world, highly imbalanced industrial I&C testing dataset, where SOTS-Greedy exceeds 95% of full-dataset accuracy using only 30% of the training data, outperforming standard coreset baselines at most budgets. This advantage generalizes to public UEA regular multivariate time series benchmarks specifically when class-discriminative information is purely geometric.",
+    "published": "2026-11-23",
+    "authors": [
+      "Khalid Akhmouch",
+      "Eric Jauer"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2611.31525v1",
+    "found_by": [
+      "abs:\"UEA\" AND abs:\"multivariate time series\""
+    ],
+    "pdf_path": "data/pdfs/2611.31525v1.pdf"
+  },
+  {
+    "arxiv_id": "2005.03645v5",
+    "title": "XEM: An Explainable-by-Design Ensemble Method for Multivariate Time Series Classification",
+    "abstract": "We present XEM, an eXplainable-by-design Ensemble method for Multivariate time series classification. XEM relies on a new hybrid ensemble method that combines an explicit boosting-bagging approach to handle the bias-variance trade-off faced by machine learning models and an implicit divide-and-conquer approach to individualize classifier errors on different parts of the training data. Our evaluation shows that XEM outperforms the state-of-the-art MTS classifiers on the public UEA datasets. Furthermore, XEM provides faithful explainability-by-design and manifests robust performance when faced with challenges arising from continuous data collection (different MTS length, missing data and noise).",
+    "published": "2020-05-07",
+    "authors": [
+      "Kevin Fauvel",
+      "\u00c9lisa Fromont",
+      "V\u00e9ronique Masson",
+      "Philippe Faverdin",
+      "Alexandre Termier"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2005.03645v5",
+    "found_by": [
+      "abs:\"UEA\" AND abs:\"multivariate time series\""
+    ],
+    "pdf_path": "data/pdfs/2005.03645v5.pdf"
+  },
+  {
+    "arxiv_id": "2411.15737v4",
+    "title": "TableTime: Reformulating Time Series Classification as Training-Free Table Understanding with Large Language Models",
+    "abstract": "Large language models (LLMs) have demonstrated their effectiveness in multivariate time series classification (MTSC). Effective adaptation of LLMs for MTSC necessitates informative data representations. Existing LLM-based methods directly encode embeddings for time series within the latent space of LLMs from scratch to align with semantic space of LLMs. Despite their effectiveness, we reveal that these methods conceal three inherent bottlenecks: (1) they struggle to encode temporal and channel-specific information in a lossless manner, both of which are critical components of multivariate time series; (2) it is much difficult to align the learned representation space with the semantic space of the LLMs; (3) they require task-specific retraining, which is both computationally expensive and labor-intensive. To bridge these gaps, we propose TableTime, which reformulates MTSC as a table understanding task. Specifically, TableTime introduces the following strategies: (1) convert multivariate time series into a tabular form, thus minimizing information loss to the greatest extent; (2) represent tabular time series in text format to achieve natural alignment with the semantic space of LLMs; (3) design a reasoning framework that integrates contextual text information, neighborhood assistance, multi-path inference and problem decomposition to enhance the reasoning ability of LLMs and realize zero-shot classification. Extensive experiments performed on 10 publicly representative datasets from UEA archive verify the superiorities of the TableTime.",
+    "published": "2024-11-24",
+    "authors": [
+      "Jiahao Wang",
+      "Mingyue Cheng",
+      "Qingyang Mao",
+      "Yitong Zhou",
+      "Daoyu Wang",
+      "Qi Liu",
+      "Feiyang Xu",
+      "Xin Li"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2411.15737v4",
+    "found_by": [
+      "abs:\"UEA\" AND abs:\"multivariate time series\""
+    ],
+    "pdf_path": "data/pdfs/2411.15737v4.pdf"
+  },
+  {
+    "arxiv_id": "2110.00578v2",
+    "title": "SMATE: Semi-Supervised Spatio-Temporal Representation Learning on Multivariate Time Series",
+    "abstract": "Learning from Multivariate Time Series (MTS) has attracted widespread attention in recent years. In particular, label shortage is a real challenge for the classification task on MTS, considering its complex dimensional and sequential data structure. Unlike self-training and positive unlabeled learning that rely on distance-based classifiers, in this paper, we propose SMATE, a novel semi-supervised model for learning the interpretable Spatio-Temporal representation from weakly labeled MTS. We validate empirically the learned representation on 30 public datasets from the UEA MTS archive. We compare it with 13 state-of-the-art baseline methods for fully supervised tasks and four baselines for semi-supervised tasks. The results show the reliability and efficiency of our proposed method.",
+    "published": "2021-10-01",
+    "authors": [
+      "Jingwei Zuo",
+      "Karine Zeitouni",
+      "Yehia Taher"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2110.00578v2",
+    "found_by": [
+      "abs:\"UEA\" AND abs:\"multivariate time series\""
+    ],
+    "pdf_path": "data/pdfs/2110.00578v2.pdf"
+  },
+  {
+    "arxiv_id": "2511.02152v2",
+    "title": "ProtoTSNet: Interpretable Multivariate Time Series Classification With Prototypical Parts",
+    "abstract": "Time series data is one of the most popular data modalities in critical domains such as industry and medicine. The demand for algorithms that not only exhibit high accuracy but also offer interpretability is crucial in such fields, as decisions made there bear significant consequences. In this paper, we present ProtoTSNet, a novel approach to interpretable classification of multivariate time series data, through substantial enhancements to the ProtoPNet architecture. Our method is tailored to overcome the unique challenges of time series analysis, including capturing dynamic patterns and handling varying feature significance. Central to our innovation is a modified convolutional encoder utilizing group convolutions, pre-trainable as part of an autoencoder and designed to preserve and quantify feature importance. We evaluated our model on 30 multivariate time series datasets from the UEA archive, comparing our approach with existing explainable methods as well as non-explainable baselines. Through comprehensive evaluation and ablation studies, we demonstrate that our approach achieves the best performance among ante-hoc explainable methods while maintaining competitive performance with non-explainable and post-hoc explainable approaches, providing interpretable results accessible to domain experts.",
+    "published": "2025-11-04",
+    "authors": [
+      "Bart\u0142omiej Ma\u0142kus",
+      "Szymon Bobek",
+      "Grzegorz J. Nalepa"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2511.02152v2",
+    "found_by": [
+      "abs:\"UEA\" AND abs:\"multivariate time series\""
+    ],
+    "pdf_path": "data/pdfs/2511.02152v2.pdf"
+  },
+  {
+    "arxiv_id": "2409.02869v2",
+    "title": "Look Into the LITE in Deep Learning for Time Series Classification",
+    "abstract": "Deep learning models have been shown to be a powerful solution for Time Series Classification (TSC). State-of-the-art architectures, while producing promising results on the UCR and the UEA archives , present a high number of trainable parameters. This can lead to long training with high CO2 emission, power consumption and possible increase in the number of FLoating-point Operation Per Second (FLOPS). In this paper, we present a new architecture for TSC, the Light Inception with boosTing tEchnique (LITE) with only 2.34% of the number of parameters of the state-of-the-art InceptionTime model, while preserving performance. This architecture, with only 9, 814 trainable parameters due to the usage of DepthWise Separable Convolutions (DWSC), is boosted by three techniques: multiplexing, custom filters, and dilated convolution. The LITE architecture, trained on the UCR, is 2.78 times faster than InceptionTime and consumes 2.79 times less CO2 and power. To evaluate the performance of the proposed architecture on multivariate time series data, we adapt LITE to handle multivariate time series, we call this version LITEMV. To bring theory into application, we also conducted experiments using LITEMV on multivariate time series representing human rehabilitation movements, showing that LITEMV not only is the most efficient model but also the best performing for this application on the Kimore dataset, a skeleton based human rehabilitation exercises dataset. Moreover, to address the interpretability of LITEMV, we present a study using Class Activation Maps to understand the classification decision taken by the model during evaluation.",
+    "published": "2024-09-04",
+    "authors": [
+      "Ali Ismail-Fawaz",
+      "Maxime Devanne",
+      "Stefano Berretti",
+      "Jonathan Weber",
+      "Germain Forestier"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2409.02869v2",
+    "found_by": [
+      "abs:\"UEA\" AND abs:\"multivariate time series\""
+    ],
+    "pdf_path": "data/pdfs/2409.02869v2.pdf"
+  },
+  {
+    "arxiv_id": "2411.18008v1",
+    "title": "Causal and Local Correlations Based Network for Multivariate Time Series Classification",
+    "abstract": "Recently, time series classification has attracted the attention of a large number of researchers, and hundreds of methods have been proposed. However, these methods often ignore the spatial correlations among dimensions and the local correlations among features. To address this issue, the causal and local correlations based network (CaLoNet) is proposed in this study for multivariate time series classification. First, pairwise spatial correlations between dimensions are modeled using causality modeling to obtain the graph structure. Then, a relationship extraction network is used to fuse local correlations to obtain long-term dependency features. Finally, the graph structure and long-term dependency features are integrated into the graph neural network. Experiments on the UEA datasets show that CaLoNet can obtain competitive performance compared with state-of-the-art methods.",
+    "published": "2024-11-27",
+    "authors": [
+      "Mingsen Du",
+      "Yanxuan Wei",
+      "Xiangwei Zheng",
+      "Cun Ji"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2411.18008v1",
+    "found_by": [
+      "abs:\"UEA\" AND abs:\"multivariate time series\""
+    ],
+    "pdf_path": "data/pdfs/2411.18008v1.pdf"
+  },
+  {
+    "arxiv_id": "2206.09274v2",
+    "title": "Scalable Classifier-Agnostic Channel Selection for Multivariate Time Series Classification",
+    "abstract": "Accuracy is a key focus of current work in time series classification. However, speed and data reduction in many applications is equally important, especially when the data scale and storage requirements increase rapidly. Current MTSC algorithms need hundreds of compute hours to complete training and prediction. This is due to the nature of multivariate time series data, which grows with the number of time series, their length and the number of channels. In many applications, not all the channels are useful for the classification task; hence we require methods that can efficiently select useful channels and thus save computational resources. We propose and evaluate two methods for channel selection. Our techniques work by representing each class by a prototype time series and performing channel selection based on the prototype distance between classes. The main hypothesis is that useful channels enable better separation between classes; hence, channels with the higher distance between class prototypes are more useful. On the UEA Multivariate Time Series Classification (MTSC) benchmark, we show that these techniques achieve significant data reduction and classifier speedup for similar levels of classification accuracy. Channel selection is applied as a pre-processing step before training state-of-the-art MTSC algorithms and saves about 70\\% of computation time and data storage, with preserved accuracy. Furthermore, our methods enable even efficient classifiers, such as ROCKET, to achieve better accuracy than using no channel selection or forward channel selection. To further study the impact of our techniques, we present experiments on classifying synthetic multivariate time series datasets with more than 100 channels, as well as a real-world case study on a dataset with 50 channels. Our channel selection methods lead to significant data reduction with preserved or improved accuracy.",
+    "published": "2022-06-18",
+    "authors": [
+      "Bhaskar Dhariyal",
+      "Thach Le Nguyen",
+      "Georgiana Ifrim"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2206.09274v2",
+    "found_by": [
+      "abs:\"UEA\" AND abs:\"multivariate time series\""
+    ],
+    "pdf_path": "data/pdfs/2206.09274v2.pdf"
+  },
+  {
+    "arxiv_id": "2201.11739v1",
+    "title": "Robust Augmentation for Multivariate Time Series Classification",
+    "abstract": "Neural networks are capable of learning powerful representations of data, but they are susceptible to overfitting due to the number of parameters. This is particularly challenging in the domain of time series classification, where datasets may contain fewer than 100 training examples. In this paper, we show that the simple methods of cutout, cutmix, mixup, and window warp improve the robustness and overall performance in a statistically significant way for convolutional, recurrent, and self-attention based architectures for time series classification. We evaluate these methods on 26 datasets from the University of East Anglia Multivariate Time Series Classification (UEA MTSC) archive and analyze how these methods perform on different types of time series data.. We show that the InceptionTime network with augmentation improves accuracy by 1% to 45% in 18 different datasets compared to without augmentation. We also show that augmentation improves accuracy for recurrent and self attention based architectures.",
+    "published": "2022-01-27",
+    "authors": [
+      "Hong Yang",
+      "Travis Desell"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2201.11739v1",
+    "found_by": [
+      "abs:\"UEA\" AND abs:\"multivariate time series\""
+    ],
+    "pdf_path": "data/pdfs/2201.11739v1.pdf"
+  },
+  {
+    "arxiv_id": "2606.21776v1",
+    "title": "A Causal DAG Prior for Synthetic Time-Series Classification Datasets",
+    "abstract": "A Prior-data fitted Network learns the posterior predictive induced by its training prior; bringing this paradigm to multivariate time-series classification therefore calls for a synthetic generator that produces complete labelled datasets with temporal structure. We introduce a causal prior that synthesizes each dataset from a randomly sampled DAG over typed nodes across two modalities (tabular attributes and time series), natively producing multivariate, multi-class TSC datasets with cross-modal causal structure across channels, timesteps and labels, a regime not addressed by existing synthetic priors. To validate the prior, we finetune TabPFN v2.5 with minimal adaptations and evaluate on 75 UCR/UEA datasets within TabPFN's operating regime. Finetuning on our generator significantly outperforms both the unmodified upstream model and a tabular-only ablation of the same prior (Wilcoxon signed-rank $p=3.0\\times 10^{-8}$ on ROC-AUC), isolating the contribution of the cross-modal temporal structure.",
+    "published": "2026-06-19",
+    "authors": [
+      "Franco Martino O'Rourke",
+      "Ana Trisovic",
+      "Dimitris Bertsimas"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2606.21776v1",
+    "found_by": [
+      "abs:\"UEA\" AND abs:\"multivariate time series\""
+    ],
+    "pdf_path": "data/pdfs/2606.21776v1.pdf"
   }
 ]
