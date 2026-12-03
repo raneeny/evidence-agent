@@ -106,8 +106,7 @@ however relevant it is.
 
 ### Structured claims
 
-Results tables are read into (method, dataset, metric, value) records — the
-same shape the ORKG leaderboard work uses for empirical AI papers. Once
+Results tables are read into (method, dataset, metric, value) records. Once
 numbers are structured, "do these papers agree?" is a query rather than a
 reading task.
 
