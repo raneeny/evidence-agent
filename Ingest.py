@@ -20,7 +20,6 @@ import re
 
 import pdfplumber
 import pypdfium2
-from PIL import Image
 
 # Headings we care about, in the many ways papers write them.
 KNOWN_SECTIONS = [
@@ -445,7 +444,10 @@ def ingest_paper(paper, out_dir):
                         }
                     )
 
-            for grid in extract_tables(page):
+            # upright_only here too: a rotated table would otherwise
+            # yield a grid of reversed cells, which is worse than no
+            # table at all once it reaches claim extraction.
+            for grid in extract_tables(upright_only(page)):
                 tables.append(
                     {
                         "table_id": f"{paper_id}-p{page_number}-t{len(tables)}",
