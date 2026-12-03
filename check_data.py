@@ -75,9 +75,62 @@ def check_collection(data_dir):
         print(f"  {p['published'][:4]}  {p['title'][:70]}")
 
 
+def check_ingestion(data_dir):
+    """Did ingest.py recover enough text, tables and figures to work with?"""
+    papers = load(data_dir, "papers.json")
+    chunks = load(data_dir, "chunks.json")
+    tables = load(data_dir, "tables.json")
+    figures = load(data_dir, "figures.json")
+
+    if chunks is None:
+        print("chunks.json missing -- run ingest.py first")
+        return
+
+    n_papers = len(papers) if papers else 0
+    print(f"chunks  : {len(chunks)}  ({len(chunks)/max(n_papers,1):.0f} per paper)")
+    print(f"tables  : {len(tables)}  ({len(tables)/max(n_papers,1):.1f} per paper)")
+    print(f"figures : {len(figures)}")
+
+    # A paper with no chunks was not parsed at all -- scanned, or an
+    # unusual layout. Those papers are invisible to retrieval.
+    with_chunks = {c["paper_id"] for c in chunks}
+    silent = [p["arxiv_id"] for p in (papers or []) if p["arxiv_id"] not in with_chunks]
+    print(f"papers with no chunks : {len(silent)}")
+    if silent:
+        print("   ", silent[:8])
+
+    # Section labels are what let a citation say "Section 4.2, p.6".
+    # Mostly "unknown" means the heading regex is not matching this layout.
+    sections = collections.Counter(c["section"] for c in chunks)
+    unknown = sections.get("unknown", 0)
+    print(f"chunks labelled unknown: {unknown} ({100*unknown/len(chunks):.0f}%)")
+    print(f"most common sections   : {[s for s, _ in sections.most_common(6)]}")
+
+    # Results tables are what the claim extraction reads. No tables means
+    # no claims, which means no conflicts to detect.
+    papers_with_tables = len({t["paper_id"] for t in (tables or [])})
+    print(f"papers with >=1 table  : {papers_with_tables}/{n_papers}")
+
+    # Empty or near-empty chunks waste retrieval slots.
+    short = [c for c in chunks if len(c["text"].split()) < 20]
+    print(f"chunks under 20 words  : {len(short)}")
+
+    missing_images = [f for f in (figures or []) if not f.get("image_path")]
+    print(f"figures with no image  : {len(missing_images)}")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--data", default="data")
+    parser.add_argument(
+        "--stage",
+        default="collection",
+        choices=["collection", "ingestion"],
+        help="which stage's output to check",
+    )
     args = parser.parse_args()
 
-    check_collection(args.data)
+    if args.stage == "collection":
+        check_collection(args.data)
+    else:
+        check_ingestion(args.data)
