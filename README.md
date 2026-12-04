@@ -280,32 +280,6 @@ not answered.
 
 (produced under hold-out, with the gold papers hidden from every tool)
 
-## Reproducibility
-
-- **Python 3.14.** `requirements.txt` holds minimum version bounds rather
-  than exact pins, so pip can pick releases that have Python 3.14 wheels;
-  pinning the exact versions first caused source builds to fail. Running
-  `pip freeze > requirements.txt` after a successful install locks the
-  verified set.
-- **Every model call is cached on disk**, keyed by a hash of the complete
-  prompt. A long extraction run is therefore restartable, and changing a
-  prompt invalidates its cache entries automatically — stale replies from an
-  earlier prompt version cannot be reused.
-- **The agent runs at temperature 0**; `candidates.py` samples with a fixed
-  seed; `GroupKFold` is deterministic. Re-running the evaluation or the
-  analysis on the same data gives the same numbers.
-- **What is committed:** `data/papers.json` (which query found each paper),
-  `data/collection_meta.json` (the queries, the date, the per-query hit
-  counts), `data/claims.db` (so the agent can be run without a one-hour
-  extraction), `questions.yaml`, and the evaluation and analysis outputs.
-  PDFs, chunks, figure crops and the index are not committed; they rebuild
-  from `papers.json`.
-- **What is not reproducible:** arXiv search results change over time, so
-  re-running `collect.py` will not return the same 88 papers.
-  `data/papers.json` is the record of the corpus actually used, and the
-  pipeline can be rebuilt from it; the search itself cannot be replayed.
-- **Each stage has a check** (`sanity_check.py`), including 21 cases for the
-  citation verifier that run without a model or an index.
 
 ## Limitations
 
