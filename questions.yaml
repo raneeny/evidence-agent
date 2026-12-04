@@ -49,15 +49,45 @@
 
 # ----------------------------------------------------------------- divergent
 
+# ----------------------------------------------------------------- divergent
+
 - id: d01
   text: "What accuracy is reported on the EthanolLevel dataset?"
   kind: divergent
   gold_papers: [1909.09149v1, 2406.14456v1]
   gold_values: [0.2600, 0.8700]
   notes: >
-    Nine values across two papers, spanning 0.61. No single number answers
-    this. Neither paper is 2511.02152v2, whose metric labelling is
-    unverified, so the gold values here are safe.
+    Nine values across two papers, spanning 0.61 - the widest disagreement
+    in the store outside 2511.02152v2, whose metric labelling is unverified.
+
+- id: d02
+  text: "What accuracy is reported on the EOGVerticalSignal dataset?"
+  kind: divergent
+  gold_papers: [1909.09149v1, 2406.14456v1]
+  gold_values: [0.2238, 0.5110]
+  notes: >
+    Nine values spanning 0.287, all of them low. Tests whether the system
+    reports a range on a hard dataset where no method does well, rather
+    than only when one value is obviously good.
+
+- id: d03
+  text: "What accuracy is reported on the MixedShapesRegularTrain dataset?"
+  kind: divergent
+  gold_papers: [1909.09149v1, 2406.14456v1]
+  gold_values: [0.8416, 0.9645]
+  notes: >
+    Nine values spanning 0.123, all of them high. The mirror of d02: a
+    dataset where every method does well and the spread is narrow.
+
+- id: d04
+  text: "What accuracy is reported on the UWaveGesture dataset?"
+  kind: divergent
+  gold_papers: [1712.06428v1, 2305.16642v1]
+  gold_values: [0.8500, 0.9250]
+  notes: >
+    Fourteen values spanning 0.075, barely above the 0.02 divergence
+    threshold, and from a different pair of papers than d01 to d03 - so the
+    divergent class does not rest on one pair of sources.
 
 # -------------------------------------------------------------- unanswerable
 

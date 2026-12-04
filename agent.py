@@ -205,11 +205,48 @@ def answer_fixed_rag(question, cache_dir=None, top_k=5):
     trace = [{"step": 1, "tool": "retrieve_text", "arguments": {"query": question}}]
     return result(question, answer, retrieved["evidence"], trace, 1)
 
+def answer_fixed_claims(question, cache_dir=None):
+    """In: a question. Does: one forced query_claims call, with arguments
+    chosen by the model from the same system prompt the agent uses, then an
+    answer. Returns: the standard result dict.
+
+    This exists to de-confound the comparison. `agent` differs from
+    `fixed_rag` in two ways at once - runtime control flow, and access to
+    the structured claim store. This system has the same store access, the
+    same prompt and the same tool as the agent, but exactly one step, no
+    choice of tool and no corrective check. The only remaining difference
+    from `agent` is control flow."""
+    def named(schema, want):
+        function = schema.get("function", {})
+        return (function.get("name") or schema.get("name")) == want
+
+    messages = [{"role": "system", "content": SYSTEM},
+                {"role": "user", "content": question}]
+    only_claims = [s for s in tools.SCHEMAS if named(s, "query_claims")]
+
+    reply = chat(messages, only_claims, cache_dir)
+    requested = tool_requests(reply)
+    evidence, trace = [], []
+
+    if requested:
+        messages.append(reply)
+        _, arguments = requested[0]
+        called = tools.call_tool("query_claims", arguments)
+        trace.append({"step": 1, "tool": "query_claims", "arguments": arguments})
+        evidence.extend(called["evidence"])
+        messages.append({"role": "tool", "name": "query_claims",
+                         "content": called["text"]})
+
+    final = chat(messages, None, cache_dir)
+    answer = (final.get("content") or "").strip()
+    if final.get("tool_calls"):
+        answer = ""
+    return result(question, answer, evidence, trace, 2)
 
 SYSTEMS = {"llm_only": answer_llm_only,
            "fixed_rag": answer_fixed_rag,
+           "fixed_claims": answer_fixed_claims,
            "agent": run}
-
 
 def main():
     parser = argparse.ArgumentParser(description="Answer one question with one system.")

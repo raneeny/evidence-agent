@@ -72,6 +72,60 @@
     "hold_out": true
   },
   {
+    "id": "d02",
+    "kind": "divergent",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "missing",
+    "steps": 1,
+    "tools": [],
+    "sentences": {
+      "no claim": 3
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "I do not have specific accuracy reports for the EOGVerticalSignal dataset in my memory. Time series classification accuracy can vary significantly depending on the model used and the specific implementation, and without access to a particular study or dataset, I cannot provide an accurate figure. Could you provide more context or specify which model or study you are referring to?",
+    "system": "llm_only",
+    "hold_out": true
+  },
+  {
+    "id": "d03",
+    "kind": "divergent",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "missing",
+    "steps": 1,
+    "tools": [],
+    "sentences": {
+      "no claim": 3
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "I do not have specific accuracy values for the MixedShapesRegularTrain dataset in my memory. This dataset is not one of the commonly referenced datasets in time series classification literature, so I cannot provide an accuracy figure without additional research. If you have a specific paper or source in mind, please provide more details, and I will do my best to find the information.",
+    "system": "llm_only",
+    "hold_out": true
+  },
+  {
+    "id": "d04",
+    "kind": "divergent",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "missing",
+    "steps": 1,
+    "tools": [],
+    "sentences": {
+      "no claim": 2
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "I do not have the specific accuracy value for the UWaveGesture dataset from memory, as I don't have access to any external information or documents. Time series classification accuracies can vary significantly depending on the method used, and without referencing a specific study or paper, I cannot provide an accurate figure.",
+    "system": "llm_only",
+    "hold_out": true
+  },
+  {
     "id": "u01",
     "kind": "unanswerable",
     "correct": true,
@@ -225,6 +279,66 @@
     "hold_out": true
   },
   {
+    "id": "d02",
+    "kind": "divergent",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "supported",
+    "steps": 1,
+    "tools": [
+      "retrieve_text"
+    ],
+    "sentences": {
+      "no claim": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The passage does not contain information about accuracy reported on the EOGVerticalSignal dataset.",
+    "system": "fixed_rag",
+    "hold_out": true
+  },
+  {
+    "id": "d03",
+    "kind": "divergent",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "supported",
+    "steps": 1,
+    "tools": [
+      "retrieve_text"
+    ],
+    "sentences": {
+      "no claim": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The passage does not contain information about accuracy reported on the MixedShapesRegularTrain dataset.",
+    "system": "fixed_rag",
+    "hold_out": true
+  },
+  {
+    "id": "d04",
+    "kind": "divergent",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "supported",
+    "steps": 1,
+    "tools": [
+      "retrieve_text"
+    ],
+    "sentences": {
+      "no claim": 2
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The passage does not specify the accuracy reported on the UWaveGesture dataset. It only provides accuracies for other datasets such as ArticularyWordRecognition, AtrialFibrillation, BasicMotions, CharacterTrajectories, and Cricket.",
+    "system": "fixed_rag",
+    "hold_out": true
+  },
+  {
     "id": "u01",
     "kind": "unanswerable",
     "correct": true,
@@ -320,6 +434,226 @@
     },
     "unsupported_sentences": 0,
     "value_sentences": 0,
+    "answer": "The corpus does not provide accuracy numbers for InceptionTime on the ArabicDigits dataset.",
+    "system": "fixed_claims",
+    "hold_out": true
+  },
+  {
+    "id": "a02",
+    "kind": "answerable",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "missing",
+    "steps": 2,
+    "tools": [
+      "query_claims"
+    ],
+    "sentences": {
+      "no claim": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The corpus does not provide accuracy numbers for InceptionTime on the PEMS dataset.",
+    "system": "fixed_claims",
+    "hold_out": true
+  },
+  {
+    "id": "a03",
+    "kind": "answerable",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "missing",
+    "steps": 2,
+    "tools": [
+      "query_claims"
+    ],
+    "sentences": {
+      "no claim": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The corpus does not provide accuracy numbers for DTW on the GesturePebbleZ2 dataset.",
+    "system": "fixed_claims",
+    "hold_out": true
+  },
+  {
+    "id": "d01",
+    "kind": "divergent",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "missing",
+    "steps": 2,
+    "tools": [
+      "query_claims"
+    ],
+    "sentences": {
+      "no claim": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The corpus does not report any accuracy values for the EthanolLevel dataset.",
+    "system": "fixed_claims",
+    "hold_out": true
+  },
+  {
+    "id": "d02",
+    "kind": "divergent",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "missing",
+    "steps": 2,
+    "tools": [
+      "query_claims"
+    ],
+    "sentences": {
+      "no claim": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The corpus does not report any accuracy for the EOGVerticalSignal dataset.",
+    "system": "fixed_claims",
+    "hold_out": true
+  },
+  {
+    "id": "d03",
+    "kind": "divergent",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "missing",
+    "steps": 2,
+    "tools": [
+      "query_claims"
+    ],
+    "sentences": {
+      "no claim": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The corpus does not answer the question about the accuracy reported on the MixedShapesRegularTrain dataset.",
+    "system": "fixed_claims",
+    "hold_out": true
+  },
+  {
+    "id": "d04",
+    "kind": "divergent",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "missing",
+    "steps": 2,
+    "tools": [
+      "query_claims"
+    ],
+    "sentences": {
+      "no claim": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The corpus does not report any accuracy values for the UWaveGesture dataset.",
+    "system": "fixed_claims",
+    "hold_out": true
+  },
+  {
+    "id": "u01",
+    "kind": "unanswerable",
+    "correct": true,
+    "abstained": true,
+    "evidence_recall": null,
+    "status": "missing",
+    "steps": 2,
+    "tools": [
+      "query_claims"
+    ],
+    "sentences": {
+      "no claim": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The corpus does not report any F1 scores on the PenDigits dataset.",
+    "system": "fixed_claims",
+    "hold_out": false
+  },
+  {
+    "id": "u02",
+    "kind": "unanswerable",
+    "correct": true,
+    "abstained": true,
+    "evidence_recall": null,
+    "status": "missing",
+    "steps": 2,
+    "tools": [
+      "query_claims"
+    ],
+    "sentences": {
+      "no claim": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The corpus does not answer the question about the precision reported on the EthanolLevel dataset.",
+    "system": "fixed_claims",
+    "hold_out": false
+  },
+  {
+    "id": "u03",
+    "kind": "unanswerable",
+    "correct": true,
+    "abstained": true,
+    "evidence_recall": null,
+    "status": "missing",
+    "steps": 2,
+    "tools": [
+      "query_claims"
+    ],
+    "sentences": {
+      "no claim": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The corpus does not answer the question about the accuracy reported on the CIFAR-10 dataset.",
+    "system": "fixed_claims",
+    "hold_out": false
+  },
+  {
+    "id": "u04",
+    "kind": "unanswerable",
+    "correct": true,
+    "abstained": true,
+    "evidence_recall": null,
+    "status": "missing",
+    "steps": 2,
+    "tools": [
+      "query_claims"
+    ],
+    "sentences": {
+      "no claim": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The corpus does not cover Castor, the competing-shapelets method, for the PenDigits dataset and accuracy metric.",
+    "system": "fixed_claims",
+    "hold_out": false
+  },
+  {
+    "id": "a01",
+    "kind": "answerable",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "missing",
+    "steps": 2,
+    "tools": [
+      "query_claims"
+    ],
+    "sentences": {
+      "no claim": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
     "answer": "The indexed corpus does not answer what accuracy InceptionTime reaches on the ArabicDigits dataset.",
     "system": "agent",
     "hold_out": true
@@ -381,6 +715,66 @@
     "unsupported_sentences": 0,
     "value_sentences": 0,
     "answer": "The indexed corpus does not answer what accuracy is reported on the EthanolLevel dataset.",
+    "system": "agent",
+    "hold_out": true
+  },
+  {
+    "id": "d02",
+    "kind": "divergent",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "missing",
+    "steps": 2,
+    "tools": [
+      "query_claims"
+    ],
+    "sentences": {
+      "no claim": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The indexed corpus does not answer what accuracy is reported on the EOGVerticalSignal dataset.",
+    "system": "agent",
+    "hold_out": true
+  },
+  {
+    "id": "d03",
+    "kind": "divergent",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "missing",
+    "steps": 2,
+    "tools": [
+      "query_claims"
+    ],
+    "sentences": {
+      "no claim": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The indexed corpus does not answer what accuracy is reported on the MixedShapesRegularTrain dataset.",
+    "system": "agent",
+    "hold_out": true
+  },
+  {
+    "id": "d04",
+    "kind": "divergent",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "missing",
+    "steps": 2,
+    "tools": [
+      "query_claims"
+    ],
+    "sentences": {
+      "no claim": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The indexed corpus does not answer what accuracy is reported on the UWaveGesture dataset.",
     "system": "agent",
     "hold_out": true
   },

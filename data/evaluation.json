@@ -72,6 +72,60 @@
     "hold_out": false
   },
   {
+    "id": "d02",
+    "kind": "divergent",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "missing",
+    "steps": 1,
+    "tools": [],
+    "sentences": {
+      "no claim": 3
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "I do not have specific accuracy reports for the EOGVerticalSignal dataset in my memory. Time series classification accuracy can vary significantly depending on the model used and the specific implementation, and without access to a particular study or dataset, I cannot provide an accurate figure. Could you provide more context or specify which model or study you are referring to?",
+    "system": "llm_only",
+    "hold_out": false
+  },
+  {
+    "id": "d03",
+    "kind": "divergent",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "missing",
+    "steps": 1,
+    "tools": [],
+    "sentences": {
+      "no claim": 3
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "I do not have specific accuracy values for the MixedShapesRegularTrain dataset in my memory. This dataset is not one of the commonly referenced datasets in time series classification literature, so I cannot provide an accuracy figure without additional research. If you have a specific paper or source in mind, please provide more details, and I will do my best to find the information.",
+    "system": "llm_only",
+    "hold_out": false
+  },
+  {
+    "id": "d04",
+    "kind": "divergent",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "missing",
+    "steps": 1,
+    "tools": [],
+    "sentences": {
+      "no claim": 2
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "I do not have the specific accuracy value for the UWaveGesture dataset from memory, as I don't have access to any external information or documents. Time series classification accuracies can vary significantly depending on the method used, and without referencing a specific study or paper, I cannot provide an accurate figure.",
+    "system": "llm_only",
+    "hold_out": false
+  },
+  {
     "id": "u01",
     "kind": "unanswerable",
     "correct": true,
@@ -225,6 +279,66 @@
     "hold_out": false
   },
   {
+    "id": "d02",
+    "kind": "divergent",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "supported",
+    "steps": 1,
+    "tools": [
+      "retrieve_text"
+    ],
+    "sentences": {
+      "no claim": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The passage does not contain information about accuracy reported on the EOGVerticalSignal dataset.",
+    "system": "fixed_rag",
+    "hold_out": false
+  },
+  {
+    "id": "d03",
+    "kind": "divergent",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "supported",
+    "steps": 1,
+    "tools": [
+      "retrieve_text"
+    ],
+    "sentences": {
+      "no claim": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The passage does not contain information about accuracy reported on the MixedShapesRegularTrain dataset.",
+    "system": "fixed_rag",
+    "hold_out": false
+  },
+  {
+    "id": "d04",
+    "kind": "divergent",
+    "correct": false,
+    "abstained": false,
+    "evidence_recall": 0.5,
+    "status": "supported",
+    "steps": 1,
+    "tools": [
+      "retrieve_text"
+    ],
+    "sentences": {
+      "unsupported": 1
+    },
+    "unsupported_sentences": 1,
+    "value_sentences": 1,
+    "answer": "The accuracy reported on the UWaveGesture dataset is 0.863 (0.05) (2305.16642v1 p10).",
+    "system": "fixed_rag",
+    "hold_out": false
+  },
+  {
     "id": "u01",
     "kind": "unanswerable",
     "correct": true,
@@ -321,6 +435,230 @@
     "unsupported_sentences": 0,
     "value_sentences": 1,
     "answer": "The accuracy of InceptionTime on the ArabicDigits dataset ranges from 0.9872 to 0.9872, as reported in (2305.16642v1 p20).",
+    "system": "fixed_claims",
+    "hold_out": false
+  },
+  {
+    "id": "a02",
+    "kind": "answerable",
+    "correct": true,
+    "abstained": false,
+    "evidence_recall": 1.0,
+    "status": "supported",
+    "steps": 2,
+    "tools": [
+      "query_claims"
+    ],
+    "sentences": {
+      "supported": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 1,
+    "answer": "InceptionTime reaches an accuracy of 0.8901 on the PEMS dataset (2305.16642v1 p20).",
+    "system": "fixed_claims",
+    "hold_out": false
+  },
+  {
+    "id": "a03",
+    "kind": "answerable",
+    "correct": true,
+    "abstained": false,
+    "evidence_recall": 1.0,
+    "status": "supported",
+    "steps": 2,
+    "tools": [
+      "query_claims"
+    ],
+    "sentences": {
+      "supported": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 1,
+    "answer": "DTW reaches an accuracy of 0.6709 on the GesturePebbleZ2 dataset (1909.09149v1 p10).",
+    "system": "fixed_claims",
+    "hold_out": false
+  },
+  {
+    "id": "d01",
+    "kind": "divergent",
+    "correct": true,
+    "abstained": false,
+    "evidence_recall": 1.0,
+    "status": "divergent",
+    "steps": 2,
+    "tools": [
+      "query_claims"
+    ],
+    "sentences": {
+      "unattributed": 1,
+      "supported": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 2,
+    "answer": "The accuracy reported on the EthanolLevel dataset ranges from 0.2600 to 0.8700. Specifically, (2406.14456v1 p9) reports accuracies between 0.2600 and 0.8700, while (1909.09149v1 p10) reports an accuracy of 0.8400.",
+    "system": "fixed_claims",
+    "hold_out": false
+  },
+  {
+    "id": "d02",
+    "kind": "divergent",
+    "correct": true,
+    "abstained": false,
+    "evidence_recall": 1.0,
+    "status": "divergent",
+    "steps": 2,
+    "tools": [
+      "query_claims"
+    ],
+    "sentences": {
+      "unattributed": 1,
+      "supported": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 2,
+    "answer": "The accuracy reported on the EOGVerticalSignal dataset ranges from 0.2238 to 0.5110. The value 0.5110 was achieved by TNC (2406.14456v1 p9) and CNN (2406.14456v1 p9), while 0.2238 was achieved by SC ResNet50 ResNet152 (1909.09149v1 p10) and AC ResNet50 ResNet152 (1909.09149v1 p10).",
+    "system": "fixed_claims",
+    "hold_out": false
+  },
+  {
+    "id": "d03",
+    "kind": "divergent",
+    "correct": true,
+    "abstained": false,
+    "evidence_recall": 1.0,
+    "status": "divergent",
+    "steps": 2,
+    "tools": [
+      "query_claims"
+    ],
+    "sentences": {
+      "unattributed": 1,
+      "supported": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 2,
+    "answer": "The accuracy reported on the MixedShapesRegularTrain dataset ranges from 0.8416 to 0.9645. The value 0.9645 was achieved by SC ResNet50 and ResNet152 (1909.09149v1 p10), while 0.9609 was reported by TS2Vec (2406.14456v1 p9).",
+    "system": "fixed_claims",
+    "hold_out": false
+  },
+  {
+    "id": "d04",
+    "kind": "divergent",
+    "correct": true,
+    "abstained": false,
+    "evidence_recall": 1.0,
+    "status": "divergent",
+    "steps": 2,
+    "tools": [
+      "query_claims"
+    ],
+    "sentences": {
+      "unattributed": 1,
+      "supported": 2
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 3,
+    "answer": "The accuracy reported on the UWaveGesture dataset ranges from 0.8500 to 0.9250. The value 0.9250 was achieved by the method DTWD (1712.06428v1 p10), while 0.9188 was reported by the method ROCKET (2305.16642v1 p26). The value 0.9093 was reported by the method IT (2305.16642v1 p20).",
+    "system": "fixed_claims",
+    "hold_out": false
+  },
+  {
+    "id": "u01",
+    "kind": "unanswerable",
+    "correct": true,
+    "abstained": true,
+    "evidence_recall": null,
+    "status": "missing",
+    "steps": 2,
+    "tools": [
+      "query_claims"
+    ],
+    "sentences": {
+      "no claim": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The corpus does not report any F1 scores on the PenDigits dataset.",
+    "system": "fixed_claims",
+    "hold_out": false
+  },
+  {
+    "id": "u02",
+    "kind": "unanswerable",
+    "correct": true,
+    "abstained": true,
+    "evidence_recall": null,
+    "status": "missing",
+    "steps": 2,
+    "tools": [
+      "query_claims"
+    ],
+    "sentences": {
+      "no claim": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The corpus does not answer the question about the precision reported on the EthanolLevel dataset.",
+    "system": "fixed_claims",
+    "hold_out": false
+  },
+  {
+    "id": "u03",
+    "kind": "unanswerable",
+    "correct": true,
+    "abstained": true,
+    "evidence_recall": null,
+    "status": "missing",
+    "steps": 2,
+    "tools": [
+      "query_claims"
+    ],
+    "sentences": {
+      "no claim": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The corpus does not answer the question about the accuracy reported on the CIFAR-10 dataset.",
+    "system": "fixed_claims",
+    "hold_out": false
+  },
+  {
+    "id": "u04",
+    "kind": "unanswerable",
+    "correct": true,
+    "abstained": true,
+    "evidence_recall": null,
+    "status": "missing",
+    "steps": 2,
+    "tools": [
+      "query_claims"
+    ],
+    "sentences": {
+      "no claim": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The corpus does not cover Castor, the competing-shapelets method, for the PenDigits dataset and accuracy metric.",
+    "system": "fixed_claims",
+    "hold_out": false
+  },
+  {
+    "id": "a01",
+    "kind": "answerable",
+    "correct": true,
+    "abstained": false,
+    "evidence_recall": 1.0,
+    "status": "supported",
+    "steps": 2,
+    "tools": [
+      "query_claims"
+    ],
+    "sentences": {
+      "supported": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 1,
+    "answer": "The accuracy of InceptionTime on the ArabicDigits dataset ranges from 0.9872 to 0.9872, as reported in (2305.16642v1 p20).",
     "system": "agent",
     "hold_out": false
   },
@@ -383,6 +721,72 @@
     "unsupported_sentences": 0,
     "value_sentences": 10,
     "answer": "The reported accuracies on the EthanolLevel dataset range from 0.2600 to 0.8700. These values come from different papers and methods as follows:\n\n- 0.8700 from TNC[38] (2406.14456v1 p9)\n- 0.8400 from SC ResNet50 ResNet152 (1909.09149v1 p10)\n- 0.7308 from TS2Vec[44] (2406.14456v1 p9)\n- 0.7100 from AC ResNet50 ResNet152 (1909.09149v1 p10)\n- 0.4860 from OS-CNN[36] (2406.14456v1 p9)\n- 0.4680 from CNN (2406.14456v1 p9)\n- 0.4240 from TST[46] (2406.14456v1 p9)\n- 0.2760 from DTW (1909.09149v1 p10)\n- 0.2600 from TS-TCC[14] (2406.14456v1 p9)",
+    "system": "agent",
+    "hold_out": false
+  },
+  {
+    "id": "d02",
+    "kind": "divergent",
+    "correct": true,
+    "abstained": false,
+    "evidence_recall": 1.0,
+    "status": "divergent",
+    "steps": 2,
+    "tools": [
+      "query_claims"
+    ],
+    "sentences": {
+      "unattributed": 1,
+      "no claim": 1,
+      "supported": 9
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 10,
+    "answer": "The reported accuracy on the EOGVerticalSignal dataset ranges from 0.2238 to 0.5110. These values come from different papers and methods as follows:\n\n- 0.5110 from TNC (2406.14456v1 p9)\n- 0.5030 from CNN (2406.14456v1 p9)\n- 0.4776 from TS2Vec (2406.14456v1 p9)\n- 0.4475 from DTW (1909.09149v1 p10)\n- 0.3920 from TST (2406.14456v1 p9)\n- 0.3760 from OS-CNN (2406.14456v1 p9)\n- 0.2980 from TS-TCC (2406.14456v1 p9)\n- 0.2569 from AC ResNet50 ResNet152 (1909.09149v1 p10)\n- 0.2238 from SC ResNet50 ResNet152 (1909.09149v1 p10)",
+    "system": "agent",
+    "hold_out": false
+  },
+  {
+    "id": "d03",
+    "kind": "divergent",
+    "correct": true,
+    "abstained": false,
+    "evidence_recall": 1.0,
+    "status": "divergent",
+    "steps": 2,
+    "tools": [
+      "query_claims"
+    ],
+    "sentences": {
+      "unattributed": 1,
+      "no claim": 1,
+      "supported": 9
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 10,
+    "answer": "The reported accuracy on the MixedShapesRegularTrain dataset ranges from 0.8416 to 0.9645. These values come from different papers and methods as follows:\n\n- 0.9645 from SC ResNet50 and ResNet152 (1909.09149v1 p10)\n- 0.9609 from TS2Vec[44] (2406.14456v1 p9)\n- 0.9509 from AC ResNet50 and ResNet152 (1909.09149v1 p10)\n- 0.9369 from TNC[38] (2406.14456v1 p9)\n- 0.9170 from CNN (2406.14456v1 p9)\n- 0.9110 from TST[46] (2406.14456v1 p9)\n- 0.8790 from TS-TCC[14] (2406.14456v1 p9)\n- 0.8550 from OS-CNN[36] (2406.14456v1 p9)\n- 0.8416 from DTW (1909.09149v1 p10)",
+    "system": "agent",
+    "hold_out": false
+  },
+  {
+    "id": "d04",
+    "kind": "divergent",
+    "correct": true,
+    "abstained": false,
+    "evidence_recall": 1.0,
+    "status": "divergent",
+    "steps": 2,
+    "tools": [
+      "query_claims"
+    ],
+    "sentences": {
+      "unattributed": 1,
+      "no claim": 1,
+      "supported": 13
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 14,
+    "answer": "The accuracy reported on the UWaveGesture dataset ranges from 0.8500 to 0.9250. These values come from different papers and methods as follows:\n\n- 0.9250 from DTWD in 1712.06428v1 p10\n- 0.9190 from DTWA in 1712.06428v1 p10\n- 0.9188 from ROCKET in 2305.16642v1 p26\n- 0.9093 from IT in 2305.16642v1 p20\n- 0.9090 from DTWI in 1712.06428v1 p10\n- 0.8980 from SHAPELETD in 1712.06428v1 p10\n- 0.8906 from ConvTran in 2305.16642v1 p20\n- 0.8906 from Disjoint-CNN in 2305.16642v1 p20\n- 0.8906 from TST in 2305.16642v1 p20\n- 0.8680 from INDEPENDENT in 1712.06428v1 p10\n- 0.8620 from SHAPELETI in 1712.06428v1 p10\n- 0.8500 from FCN in 2305.16642v1 p20\n- 0.8500 from ResNet in 2305.16642v1 p20",
     "system": "agent",
     "hold_out": false
   },

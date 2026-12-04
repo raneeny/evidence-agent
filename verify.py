@@ -20,14 +20,15 @@ import collections
 import json
 import re
 
-# A citation as the tools' cite() helper writes it. The model sometimes
-# copies the field label into the parentheses, and writes the page with or
-# without a dot, so those shapes are accepted: treating a formatting quirk
-# as a violation would put false alarms into the evaluation.
+# A citation as the tools write it, and as the model sometimes rewrites it.
+# Parentheses are optional: on long attributed lists the model drops them
+# and writes "0.9250 from DTWD in 1712.06428v1 p10". The value, paper and
+# page are all correct there, so treating it as unverifiable would report a
+# formatting deviation as a fabrication.
 CITE = re.compile(
-    r"\(\s*(?:paper[_ ]?id[:=\s]*)?"
+    r"\(?\s*(?:paper[_ ]?id[:=\s]*)?"
     r"([0-9]{4}\.[0-9]{4,5}v[0-9]+)"
-    r"[,;\s]+p\.?\s*([0-9]+)\s*\)",
+    r"[,;\s]+p\.?\s*([0-9]+)\s*\)?",
     re.IGNORECASE)
 
 # An arXiv id anywhere. Used twice: to keep an id's digits out of the number

@@ -1,9 +1,11 @@
 # evidence-agent
 
 An agentic question-answering system over the multivariate time-series
-classification literature. Every answer carries an **evidence status** —
-`supported`, `divergent`, or `missing` — and that status decides which tool
-the agent reaches for next, instead of a fixed retrieve-then-answer pipeline.
+classification literature. Answers are grounded in a structured store of
+claims extracted from results tables, every citation is verified
+mechanically against the evidence actually retrieved, and each answer
+carries an **evidence status** — `supported`, `divergent`, or `missing` —
+which the agent's control flow uses to decide what to do next.
 
 *Built for the L3S postdoc interview task, December 2026.*
 
@@ -35,6 +37,7 @@ python index.py    --data data --build         # BM25 + dense index
 python claims.py   --data data --extract       # tables -> structured claims
 python agent.py    "What accuracy is reported on the EthanolLevel dataset?"
 python evaluate.py --questions questions.yaml --out data/evaluation.json
+python analysis.py --data data                 # variance decomposition
 ```
 
 Each stage has a check on its output:
@@ -51,14 +54,17 @@ vision model are what fit. No API keys.
 ## Architecture
 
 ```
-collect.py   arXiv search -> 88 PDFs + provenance manifest
-ingest.py    column-aware text, tables, figure/table crops
-index.py     BM25 + dense embeddings, fused by reciprocal rank
-claims.py    results tables -> (method, dataset, metric, value)
-tools.py     retrieve_text, query_claims, inspect_figure, run_python,
-             search_literature
-agent.py     tool-calling loop; three systems share it for comparison
-verify.py    evidence status, and a mechanical audit of every citation
+collect.py    arXiv search -> 88 PDFs + provenance manifest
+ingest.py     column-aware text, tables, figure/table crops
+index.py      BM25 + dense embeddings, fused by reciprocal rank
+claims.py     results tables -> (method, dataset, metric, value)
+tools.py      retrieve_text, query_claims, inspect_figure, run_python,
+              search_literature
+agent.py      tool-calling loop; four systems share it for comparison
+verify.py     evidence status, and a mechanical audit of every citation
+analysis.py   variance decomposition over the claim store
+candidates.py gold-question stubs generated from the claim store
+evaluate.py   four systems x three question classes, normal and hold-out
 ```
 
 **Hybrid retrieval.** BM25 matches exact model names like `MiniRocket`;
@@ -77,9 +83,9 @@ these papers agree?" is a query rather than a reading task.
 ReAct-class, but the reasoning is implicit in the tool call rather than
 verbalised. With the evidence verifier wired in it belongs to the
 Corrective-RAG family — a lightweight evaluator grades the evidence and
-triggers a corrective action. The difference from the `fixed_rag` baseline
-is where control flow is decided: a pipeline runs a predetermined sequence,
-this decides at runtime from what the previous step returned.
+triggers a corrective action. The difference from a pipeline is where
+control flow is decided: a pipeline runs a predetermined sequence, this
+decides at runtime from what the previous step returned.
 
 **Verification is mechanical.** No model judges another model's output. A
 citation is checked by looking for the cited paper and page among the
@@ -109,43 +115,63 @@ without re-extracting.
 
 ## Evaluation
 
-Eight gold questions in three classes — answerable, divergent, unanswerable
-— written against the claim store before any system was run, never from
-what a system replied. Three systems share one model, one base prompt and
-one cache:
+Eleven gold questions in three classes — 3 answerable, 4 divergent, 4
+unanswerable — written against the claim store before any system was run,
+never from what a system replied. The divergent questions span disagreements
+from 0.075 to 0.61 wide, so behaviour can be checked against the size of the
+disagreement, and come from two different pairs of source papers.
 
-- `llm_only` — no tools, no retrieval
-- `fixed_rag` — one forced text retrieval, then answer
-- `agent` — chooses its own tools
+Four systems share one model, one base prompt and one cache, arranged so
+that each pair differs in one thing:
+
+| system | data access | runtime control flow |
+|---|---|---|
+| `llm_only` | none | no |
+| `fixed_rag` | text index, one forced retrieval | no |
+| `fixed_claims` | claim store, one forced query | no |
+| `agent` | claim store, all five tools | yes |
 
 | system | normal | hold-out | evidence recall | unsupported / value sentences |
 |---|---|---|---|---|
-| `agent` | **8/8** | 4/8 | **1.00** | **0/13** |
-| `fixed_rag` | 4/8 | 4/8 | 0.00 | 0/2 |
-| `llm_only` | 4/8 | 4/8 | 0.00 | 0/0 |
+| `agent` | **11/11** | 4/11 | 1.00 | 0/47 |
+| `fixed_claims` | **11/11** | 4/11 | 1.00 | 0/12 |
+| `fixed_rag` | 4/11 | 4/11 | 0.00 / 0.12 | 1/2 |
+| `llm_only` | 4/11 | 4/11 | 0.00 | 0/0 |
 
-*Hold-out* hides the papers holding the answer from every tool, so
-abstention can be measured. *Evidence recall* is the fraction of gold papers
-appearing in the retrieved evidence, over the four numeric questions.
+*Hold-out* hides the papers holding the answer from every tool. *Evidence
+recall* is the fraction of gold papers appearing in the retrieved evidence,
+over the seven numeric questions.
 
-**Text retrieval never returned the paper holding the tabulated answer**
-(recall 0.00 on all four numeric questions), while the structured claim
-store found it every time. The values live in results grids, which rank
-poorly as prose.
+**The structured claim store is what separates the systems, not agency.**
+`fixed_claims` — one forced lookup, no choice of tool, no second step, no
+corrective check — scores exactly what the full agent scores. The ablation
+was built to test whether runtime tool choice was doing the work, and it is
+not, on this question set. Agency would be needed for a question requiring
+two different tools, or one where the first query comes back wrong and has
+to be reformulated; this set contains neither, and that is the scope
+condition rather than a defence.
 
-**The two baselines tie at 4/8 for different reasons.** `llm_only` abstains
-on all eight; `fixed_rag` abstains on the answerable questions and answers
-the divergent one confidently. The unanswerable class does not discriminate
-— all three systems score 4/4 — and is only meaningful read against the
-answerable column.
+**Text retrieval almost never returned the paper holding the answer** —
+recall 0.00 on the answerable questions and 0.12 on the divergent ones,
+against 1.00 for both claim-store systems. The values live in results
+grids, which rank poorly as prose.
 
-**No memorisation leak.** The agent drops from 8/8 to exactly 4/8 under
-hold-out, abstaining on every numeric question. All three systems abstained
-on CIFAR-10 accuracy, a widely published number, with the full corpus
-available.
+**The two text-based systems tie at 4/11 for different reasons.**
+`llm_only` abstains on all eleven. `fixed_rag` abstains on the answerable
+questions and answers the divergent ones confidently from the wrong source.
+The unanswerable class does not discriminate — all four systems score 4/4 —
+and is only meaningful read against the other two columns.
 
-**Zero fabricated citations** across 13 value-bearing sentences, verified
-mechanically.
+**Citation integrity.** Across 59 value-bearing sentences from the two
+claim-store systems, every citation resolved to a record actually retrieved
+and every reported value appeared in it. The single failure in the whole
+evaluation was `fixed_rag`, which produced two numeric claims and cited
+evidence it had not retrieved for one of them.
+
+**No memorisation leak.** Under hold-out every system drops to exactly
+4/11 — the four unanswerable questions — abstaining on all seven numeric
+ones with nothing fabricated. All four also abstained on CIFAR-10 accuracy,
+a widely published number, with the full corpus available.
 
 ## Example outputs
 
@@ -168,7 +194,7 @@ the citation resolves, and the audit scores the sentence `supported`. Only
 the evidence status over the structured store catches that the question was
 not answered.
 
-**Missing evidence — the agent abstains rather than recalling.**
+**Missing evidence — abstention rather than recall.**
 
 > The indexed corpus does not answer what accuracy is reported on the
 > PenDigits dataset.
@@ -182,6 +208,10 @@ not answered.
   genuine disagreement are not distinguished. Automated extraction can also
   map different quantities onto the same metric name, so grouped claims are
   not guaranteed commensurable.
+- **Agency is untested, not disproven.** The question set contains no
+  question needing two tools or a reformulated query, so `fixed_claims`
+  matching the agent bounds what this evaluation can say: on single-lookup
+  questions, runtime control flow adds nothing.
 - **The gold standard is partly circular.** Gold values for numeric
   questions come from the same extractor the agent queries, so those
   questions measure internal consistency as much as correctness.
@@ -200,7 +230,7 @@ not answered.
   instruction. It never routed to `search_literature` on real data.
 - **Abstention is detected crudely** — an answer reporting no number counts
   as an abstention, so vague prose is over-counted.
-- **n = 8.** No confidence intervals, no significance. These are
+- **n = 11.** No confidence intervals, no significance. These are
   demonstrated failure modes, not a performance comparison.
 - **One arXiv query** (`UEA archive OR UCR archive`) was added after an
   initial run showed no cross-paper overlap, so the corpus is partly
@@ -216,6 +246,7 @@ a first draft: two-column interleaving that no automated check caught; a
 metric-matching bug silently discarding every extracted claim; a retry
 prompt that induced fabricated claims; a placeholder in the agent's system
 prompt that the model copied literally, making every citation unusable while
-every metric still passed; and a hold-out test that leaked the answer
-through a summary line, caught by the citation audit. `NOTES.md` is the
-working journal of those.
+every metric still passed; a hold-out test that leaked the answer through a
+summary line, caught by the citation audit; and a citation audit that
+reported 13 formatting deviations as fabrications until each failure was
+inspected individually. 

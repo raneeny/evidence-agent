@@ -186,10 +186,10 @@ def main():
     parser = argparse.ArgumentParser(description="Run the evaluation harness.")
     parser.add_argument("--questions", default="questions.yaml")
     parser.add_argument("--cache", default="cache")
-    parser.add_argument("--systems", default="llm_only,fixed_rag,agent")
     parser.add_argument("--hold-out", action="store_true",
                         help="hide the gold papers, to measure abstention")
     parser.add_argument("--out", default="data/evaluation.json")
+    parser.add_argument("--systems", default="llm_only,fixed_rag,fixed_claims,agent")
     args = parser.parse_args()
 
     questions = load_questions(args.questions)
