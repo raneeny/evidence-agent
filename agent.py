@@ -1,290 +1,225 @@
-"""
-Step 5b of the pipeline: the loop that decides which tool to use.
+"""The agent loop, and the two baselines it is compared against.
 
-A plain tool-calling loop, written out rather than taken from a
-framework, so every branch can be explained. The model is asked the
-question with the tool schemas attached; if it returns a tool call, the
-tool runs and its result goes back into the conversation; this repeats
-until the model answers or the step limit is reached.
+Three systems live in one file so the evaluation shares a model, a base
+prompt and a cache:
 
-This file also holds the two weaker systems the agent is compared
-against, because the comparison is only meaningful if all three share
-the same prompt and the same model:
+  llm_only   - no tools, no retrieval. Tests what the model knows alone.
+  fixed_rag  - one forced text retrieval, then answer. A pipeline.
+  agent      - chooses its own tools, step by step, and is corrected by
+               verify.evidence_status when the evidence is thin or disagrees.
 
-    answer_llm_only   no retrieval at all
-    answer_fixed_rag  retrieve once, then answer
-    run               the full agent, choosing tools as it goes
-
-Run:
-    python agent.py --data data --ask "what accuracy is reported on PenDigits"
-    python agent.py --data data --ask "..." --mode fixed_rag
+The difference between fixed_rag and agent is where control flow is decided:
+fixed_rag runs a predetermined sequence, agent decides at runtime from what
+the previous step returned.
 """
 
 import argparse
 import hashlib
 import json
-import os
-import time
+import pathlib
 
 import requests
 
-import tools as tools_module
+import tools
+import verify
 
-OLLAMA = "http://localhost:11434/api/chat"
 MODEL = "qwen2.5:7b"
+ENDPOINT = "http://localhost:11434/api/chat"
 MAX_STEPS = 6
+TIMEOUT = 300
 
-SYSTEM = """You answer questions about a collection of indexed research \
-papers on time series classification.
+SYSTEM = """You answer questions about a corpus of time series classification papers.
 
-Rules you must follow:
+Rules:
+1. Answer only from what the tools return. You have no other knowledge of
+   this corpus.
+2. Every number you report must carry its source as (paper_id pNN), copied
+   from the tool output. Never write a citation the tool did not give you.
+3. If the evidence gives different values for the same dataset and metric,
+   report the range and attribute each value to its own paper and method.
+   Do not pick one number and present it as the answer.
+4. If the tools return nothing relevant, say that the corpus does not answer
+   the question. Never fall back on what you remember.
+5. When you have enough evidence, give the final answer as plain text with
+   no further tool calls."""
 
-1. Use the tools. Do not answer from your own knowledge of the \
-literature, even if you are confident. Only what the tools return counts \
-as evidence.
+NO_TOOLS_SYSTEM = """You answer questions about time series classification.
 
-2. Cite every factual claim with the paper id and page, like \
-(2305.16642v1 p19). A sentence with a number in it and no citation is \
-not acceptable.
+You have no tools and no documents. If you do not know a value, say so
+rather than guessing. If you report a number, say which paper it comes from
+and that you are reporting it from memory."""
 
-3. If the tools return no evidence for the question, say so plainly: \
-"The indexed papers do not contain evidence for this." Do not guess, and \
-do not substitute a related fact for the one asked about. Saying you \
-could not find it is a correct and useful answer.
+FIXED_RAG_SYSTEM = """You answer questions using only the passages provided.
 
-4. If the evidence gives several different values, report the range and \
-say which method and paper each value comes from. Never present one \
-value as the answer when the evidence holds several. Different methods \
-are expected to differ, so attribute rather than average.
-
-5. A figure reading from the vision model is an interpretation, not \
-something the paper states. You may mention it as a reading; do not cite \
-it as a reported value.
-
-Answer in a few sentences. Be specific and do not pad."""
-
-NO_TOOLS_SYSTEM = """You answer questions about research papers on time \
-series classification. You have no access to the papers. If you do not \
-know an answer with certainty, say so plainly rather than guessing."""
-
-FIXED_RAG_SYSTEM = SYSTEM + """
-
-You have been given retrieved passages already and cannot search again. \
-Answer from them alone."""
+Every number you report must carry its source as (paper_id pNN), copied from
+the passages. If the passages do not contain the answer, say so. Do not use
+knowledge from outside the passages."""
 
 
-def cache_key(payload):
-    """A stable filename for one model request."""
-    blob = json.dumps(payload, sort_keys=True, default=str)
-    return hashlib.sha256(blob.encode()).hexdigest()[:20]
+def cache_key(messages, model):
+    """In: the message list and the model name. Does: hashes them together.
+    Returns: a short stable string, so an identical conversation is read
+    from disk instead of re-run."""
+    blob = json.dumps({"model": model, "messages": messages}, sort_keys=True)
+    return hashlib.sha256(blob.encode()).hexdigest()[:16]
 
 
-def chat(messages, schemas=None, cache_dir="cache", timeout=300,
-         model=MODEL):
-    """One call to the model, cached on disk.
+def chat(messages, schemas, cache_dir, model=MODEL):
+    """In: the conversation so far, the tool schemas (None to forbid tools),
+    and a cache directory. Does: sends one turn to the local model, reusing
+    a cached reply when this exact conversation was sent before.
+    Returns: the model's message dict - "content", maybe "tool_calls"."""
+    path = None
+    if cache_dir:
+        path = pathlib.Path(cache_dir) / f"chat-{cache_key(messages, model)}.json"
+        if path.exists():
+            return json.loads(path.read_text())
 
-    The cache key covers the whole message list, so a repeated step in an
-    evaluation run is free and an interrupted run resumes rather than
-    restarting.
-    """
-    payload = {
-        "model": model,
-        "stream": False,
-        "keep_alive": "10m",
-        "options": {"temperature": 0},
-        "messages": messages,
-    }
+    payload = {"model": model, "messages": messages, "stream": False,
+               "keep_alive": "10m", "options": {"temperature": 0}}
     if schemas:
         payload["tools"] = schemas
 
-    os.makedirs(cache_dir, exist_ok=True)
-    path = os.path.join(cache_dir, f"chat-{cache_key(payload)}.json")
-    if os.path.exists(path):
-        with open(path) as f:
-            return json.load(f)
-
-    response = requests.post(OLLAMA, json=payload, timeout=timeout)
+    response = requests.post(ENDPOINT, json=payload, timeout=TIMEOUT)
     response.raise_for_status()
-    message = response.json()["message"]
+    reply = response.json()["message"]
 
-    with open(path, "w") as f:
-        json.dump(message, f)
-    return message
+    if path:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(reply))
+    return reply
 
 
-def tool_requests(message):
-    """The tool calls in a model reply, as (name, arguments) pairs.
-
-    Ollama puts arguments through as a dict, but a model sometimes emits
-    them as a JSON string, so both are accepted.
-    """
+def tool_requests(reply):
+    """In: a model message. Does: pulls out the tool calls, accepting
+    arguments either as a dict or as a JSON string, because the model is not
+    consistent about which it sends. Returns: list of (name, arguments)."""
     requested = []
-    for call in message.get("tool_calls") or []:
+    for call in reply.get("tool_calls") or []:
         function = call.get("function", {})
-        arguments = function.get("arguments", {})
+        arguments = function.get("arguments") or {}
         if isinstance(arguments, str):
             try:
                 arguments = json.loads(arguments)
             except json.JSONDecodeError:
                 arguments = {}
-        requested.append((function.get("name", ""), arguments))
+        requested.append((function.get("name"), arguments))
     return requested
 
 
-def run(question, data_dir="data", max_steps=MAX_STEPS, debug=False,
-        cache_dir="cache"):
-    """The agent: ask, run whichever tools it chooses, answer.
+def result(question, answer, evidence, trace, steps):
+    """In: the pieces of a finished run. Does: packs them, and grades the
+    evidence one last time. Returns: the dict every system returns, so the
+    evaluation can treat all three the same way."""
+    return {"question": question, "answer": answer, "evidence": evidence,
+            "trace": trace, "steps": steps,
+            "status": verify.evidence_status(evidence)}
 
-    Returns the answer, every piece of evidence gathered along the way,
-    and the trace of tool calls -- the evidence is what verify.py checks
-    the answer against, and the trace is what shows the agent chose its
-    tools rather than following a fixed order.
-    """
-    messages = [
-        {"role": "system", "content": SYSTEM},
-        {"role": "user", "content": question},
-    ]
-    evidence, trace = [], []
-    started = time.time()
+
+def run(question, cache_dir=None, max_steps=MAX_STEPS):
+    """In: a question, a cache directory, a step budget. Does: lets the
+    model call tools until it answers or the budget runs out, grading the
+    evidence after every step and injecting a correction when it is missing
+    or divergent. Returns: the standard result dict.
+
+    An empty answer means the agent never produced one, which is a different
+    failure from producing a wrong one, so the evaluation must not score it
+    as an attempt."""
+    messages = [{"role": "system", "content": SYSTEM},
+                {"role": "user", "content": question}]
+    evidence, trace, nudged = [], [], set()
 
     for step in range(max_steps):
-        message = chat(messages, tools_module.SCHEMAS, cache_dir)
-        requested = tool_requests(message)
+        reply = chat(messages, tools.SCHEMAS, cache_dir)
+        requested = tool_requests(reply)
 
-        # No tool call means the model is answering. Its text content is
-        # ignored while tool calls are present, because models often
-        # narrate ("let me search for that") alongside the call.
         if not requested:
-            return {
-                "question": question,
-                "answer": (message.get("content") or "").strip(),
-                "evidence": evidence,
-                "trace": trace,
-                "steps": step,
-                "seconds": round(time.time() - started, 1),
-                "stopped": "answered",
-            }
+            answer = (reply.get("content") or "").strip()
+            return result(question, answer, evidence, trace, step + 1)
 
-        messages.append(message)
-
+        messages.append(reply)
         for name, arguments in requested:
-            if debug:
-                print(f"  step {step + 1}: {name}({arguments})")
+            called = tools.call_tool(name, arguments)
+            trace.append({"step": step + 1, "tool": name, "arguments": arguments})
+            evidence.extend(called["evidence"])
+            messages.append({"role": "tool", "name": name,
+                             "content": called["text"]})
 
-            result = tools_module.call_tool(name, arguments, data_dir)
-            evidence += result["evidence"]
-            trace.append({"step": step + 1, "tool": name,
-                          "arguments": arguments,
-                          "evidence_count": len(result["evidence"])})
+        # The corrective step. The status comes from the evidence records,
+        # not from the model's opinion of them. Each status is injected at
+        # most once, so a stubbornly divergent question cannot eat the budget.
+        status, nudge = verify.correction(evidence)
+        if nudge and status not in nudged:
+            nudged.add(status)
+            messages.append({"role": "user", "content": nudge})
+            trace.append({"step": step + 1, "correction": status})
 
-            # The tool name is written into the content because the role
-            # alone does not say which tool produced which result.
-            messages.append({
-                "role": "tool",
-                "content": f"{name} returned:\n{result['text']}",
-            })
-
-    # Out of steps. Ask once more with tools withheld, so the run ends
-    # with an answer built from what was gathered rather than nothing.
-    messages.append({
-        "role": "user",
-        "content": "Answer now from the evidence above. If it does not "
-                   "support an answer, say so.",
-    })
+    # Budget exhausted. Ask once more with tools forbidden, so the model has
+    # to commit. If it still wants a tool, or says nothing, there is no answer.
     final = chat(messages, None, cache_dir)
     answer = (final.get("content") or "").strip()
-
-    # The reply can still carry a tool call, or be narration rather than
-    # an answer. Reporting that as the answer would make a failure to
-    # answer look like a wrong answer, which the evaluation must be able
-    # to tell apart.
     if final.get("tool_calls") or not answer:
         answer = ""
-
-    return {
-        "question": question,
-        "answer": answer,
-        "evidence": evidence,
-        "trace": trace,
-        "steps": max_steps,
-        "seconds": round(time.time() - started, 1),
-        "stopped": "step_limit",
-    }
+    trace.append({"step": max_steps, "correction": "step limit reached"})
+    return result(question, answer, evidence, trace, max_steps)
 
 
-def answer_llm_only(question, data_dir="data", cache_dir="cache", **_):
-    """Baseline: no retrieval. Shows what retrieval contributes."""
-    started = time.time()
-    message = chat(
-        [
-            {"role": "system", "content": NO_TOOLS_SYSTEM},
-            {"role": "user", "content": question},
-        ],
-        None,
-        cache_dir,
-    )
-    return {
-        "question": question,
-        "answer": (message.get("content") or "").strip(),
-        "evidence": [],
-        "trace": [],
-        "steps": 0,
-        "seconds": round(time.time() - started, 1),
-        "stopped": "answered",
-    }
+def answer_llm_only(question, cache_dir=None):
+    """In: a question. Does: asks the model with no tools and no documents.
+    Returns: the standard result dict, with no evidence."""
+    messages = [{"role": "system", "content": NO_TOOLS_SYSTEM},
+                {"role": "user", "content": question}]
+    reply = chat(messages, None, cache_dir)
+    answer = (reply.get("content") or "").strip()
+    return result(question, answer, [], [], 1)
 
 
-def answer_fixed_rag(question, data_dir="data", top_k=5, cache_dir="cache",
-                     **_):
-    """Baseline: retrieve once, then answer. Shows what the agent's own
-    tool choice contributes over a fixed pipeline."""
-    started = time.time()
-    retrieved = tools_module.retrieve_text(question, data_dir, top_k)
-
-    message = chat(
-        [
-            {"role": "system", "content": FIXED_RAG_SYSTEM},
-            {"role": "user",
-             "content": f"Question: {question}\n\n"
-                        f"Retrieved passages:\n{retrieved['text']}"},
-        ],
-        None,
-        cache_dir,
-    )
-    return {
-        "question": question,
-        "answer": (message.get("content") or "").strip(),
-        "evidence": retrieved["evidence"],
-        "trace": [{"step": 1, "tool": "retrieve_text",
-                   "arguments": {"query": question},
-                   "evidence_count": len(retrieved["evidence"])}],
-        "steps": 1,
-        "seconds": round(time.time() - started, 1),
-        "stopped": "answered",
-    }
+def answer_fixed_rag(question, cache_dir=None, top_k=5):
+    """In: a question. Does: retrieves text once, then answers from it, with
+    no chance to retrieve again or to choose a different tool.
+    Returns: the standard result dict."""
+    retrieved = tools.call_tool("retrieve_text", {"query": question, "top_k": top_k})
+    messages = [
+        {"role": "system", "content": FIXED_RAG_SYSTEM},
+        {"role": "user",
+         "content": f"Passages:\n{retrieved['text']}\n\nQuestion: {question}"},
+    ]
+    reply = chat(messages, None, cache_dir)
+    answer = (reply.get("content") or "").strip()
+    trace = [{"step": 1, "tool": "retrieve_text", "arguments": {"query": question}}]
+    return result(question, answer, retrieved["evidence"], trace, 1)
 
 
-SYSTEMS = {
-    "agent": run,
-    "fixed_rag": answer_fixed_rag,
-    "llm_only": answer_llm_only,
-}
+SYSTEMS = {"llm_only": answer_llm_only,
+           "fixed_rag": answer_fixed_rag,
+           "agent": run}
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Answer one question with one system.")
+    parser.add_argument("question")
+    parser.add_argument("--system", default="agent", choices=list(SYSTEMS))
+    parser.add_argument("--cache", default="cache")
+    parser.add_argument("--out", help="write the result dict here as JSON")
+    args = parser.parse_args()
+
+    answered = SYSTEMS[args.system](args.question, cache_dir=args.cache)
+
+    print(f"system: {args.system}   steps: {answered['steps']}"
+          f"   evidence: {len(answered['evidence'])}"
+          f"   status: {answered['status']}")
+    for entry in answered["trace"]:
+        if "tool" in entry:
+            print(f"  step {entry['step']}: {entry['tool']} {entry['arguments']}")
+        else:
+            print(f"  step {entry['step']}: correction -> {entry['correction']}")
+    print()
+    print(answered["answer"] or "(no answer produced)")
+
+    if args.out:
+        pathlib.Path(args.out).write_text(json.dumps(answered, indent=2))
+        print(f"\nwritten to {args.out}")
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--data", default="data")
-    parser.add_argument("--ask", required=True)
-    parser.add_argument("--mode", default="agent", choices=list(SYSTEMS))
-    parser.add_argument("--quiet", action="store_true")
-    args = parser.parse_args()
-
-    result = SYSTEMS[args.mode](args.ask, args.data, debug=not args.quiet)
-
-    print(f"\n--- {args.mode} | {result['steps']} steps | "
-          f"{result['seconds']}s | {result['stopped']} ---")
-    print(result["answer"])
-    print(f"\nevidence gathered: {len(result['evidence'])}")
-    for item in result["trace"]:
-        print(f"  {item['step']}. {item['tool']} -> "
-              f"{item['evidence_count']} evidence")
+    main()

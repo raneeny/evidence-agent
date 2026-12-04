@@ -440,13 +440,65 @@ def check_tools(data_dir="data"):
     if failed:
         print(f"failing: {failed}")
     return results
+def check_agent(data):
+    """Logic checks for verify.py. No model, no index, no data directory -
+    the `data` argument is accepted only so every check has one signature."""
+    import verify
 
+    evidence = [
+        {"paper_id": "2305.16642v1", "page": 20, "dataset": "PenDigits",
+         "metric": "accuracy", "method": "ConvTran", "value": 0.9871},
+        {"paper_id": "2511.02152v2", "page": 32, "dataset": "PenDigits",
+         "metric": "accuracy", "method": "GE/NP", "value": 0.2170},
+    ]
+    one = evidence[:1]
+    pages, values = verify.evidence_pages(one), verify.evidence_values(one)
+
+    def status_of(sentence):
+        return verify.check_sentence(sentence, pages, values)["status"]
+
+    cases = [
+        ("real citation and value",
+         status_of("ConvTran reaches 0.9871 (2305.16642v1 p20)."), "supported"),
+        ("percent form of the same value",
+         status_of("ConvTran reaches 98.71% (2305.16642v1 p20)."), "supported"),
+        ("page number not read as a value",
+         status_of("See the results table (2305.16642v1 p20)."), "supported"),
+        ("rounded value still matches",
+         status_of("ConvTran reaches 0.987 (2305.16642v1 p20)."), "supported"),
+        ("fabricated citation",
+         status_of("ConvTran reaches 0.9871 (9999.00001v1 p3)."), "unsupported"),
+        ("right paper, wrong page",
+         status_of("ConvTran reaches 0.9871 (2305.16642v1 p99)."), "unsupported"),
+        ("fabricated value",
+         status_of("ConvTran reaches 0.7500 (2305.16642v1 p20)."), "unsupported"),
+        ("value with no citation",
+         status_of("Accuracy is about 0.9871."), "missing"),
+        ("prose with no claim",
+         status_of("The corpus covers several archives."), "no claim"),
+        ("no evidence at all", verify.evidence_status([]), "missing"),
+        ("evidence that disagrees", verify.evidence_status(evidence), "divergent"),
+        ("evidence that agrees", verify.evidence_status(one), "supported"),
+        ("missing triggers a correction",
+         bool(verify.correction([])[1]), True),
+        ("supported triggers nothing",
+         bool(verify.correction(one)[1]), False),
+    ]
+
+    passed = 0
+    for name, got, want in cases:
+        ok = got == want
+        passed += ok
+        print(f"  {'ok  ' if ok else 'FAIL'} {name}: {got!r} (want {want!r})")
+    print(f"\n  {passed}/{len(cases)} passed")
+    
 CHECKS = {
     "collection": check_collection,
     "ingestion": check_ingestion,
     "index": check_index,
     "claims": check_claims,
     "tools": check_tools,
+    "agent": check_agent,
     # add check_agent and check_evaluation here as those stages land
 }
 

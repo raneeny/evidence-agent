@@ -1,0 +1,204 @@
+"""Mechanical verification of an agent answer against its own evidence.
+
+Nothing here calls a model. The generator is qwen2.5:7b; a judge from the
+same family would share its failure modes, so every check below is string
+and number comparison against the evidence records the agent itself
+returned.
+"""
+
+import argparse
+import collections
+import json
+import re
+
+# "(2305.16642v1 p20)" as written by the tools' cite() helper.
+CITE = re.compile(r"\(([0-9]{4}\.[0-9]{4,5}v[0-9]+)\s+p([0-9]+)\)")
+
+# Decimals, and integers carrying a percent sign. Bare integers are ignored
+# on purpose: "16 values", "two papers" and "step 3" are not reported values.
+NUMBER = re.compile(r"\d+\.\d+%?|\d+%")
+
+SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9])")
+
+TOLERANCE = 0.005     # rounding slack when comparing a value to the evidence
+DIVERGENCE = 0.02     # same spread threshold query_claims uses
+
+
+def sentences(text):
+    """In: answer text. Does: splits on sentence punctuation followed by a
+    capital or a digit. Returns: list of non-empty sentences."""
+    return [part.strip() for part in SENTENCE_END.split(text.strip()) if part.strip()]
+
+
+def citations(sentence):
+    """In: one sentence. Does: finds every citation marker in it.
+    Returns: list of (paper_id, page) with page as an int."""
+    return [(paper, int(page)) for paper, page in CITE.findall(sentence)]
+
+
+def strip_citations(sentence):
+    """In: one sentence. Does: removes the citation markers, so the page
+    numbers inside them are not mistaken for reported values.
+    Returns: the sentence without them."""
+    return CITE.sub(" ", sentence)
+
+
+def numbers(sentence):
+    """In: one sentence. Does: pulls out the tokens that look like reported
+    values. Returns: list of floats, percent signs stripped."""
+    return [float(token.rstrip("%"))
+            for token in NUMBER.findall(strip_citations(sentence))]
+
+
+def evidence_pages(evidence):
+    """In: the agent's evidence list. Does: collects which paper and page
+    pairs were actually retrieved. Returns: set of (paper_id, page)."""
+    pages = set()
+    for item in evidence:
+        paper, page = item.get("paper_id"), item.get("page")
+        if paper is not None and page is not None:
+            pages.add((str(paper), int(page)))
+    return pages
+
+
+def evidence_values(evidence):
+    """In: the evidence list. Does: collects every number the evidence
+    actually contains - the value field of a claim record, plus any number
+    written in a retrieved snippet. Returns: list of floats."""
+    values = []
+    for item in evidence:
+        if isinstance(item.get("value"), (int, float)):
+            values.append(float(item["value"]))
+        for key in ("text", "snippet", "quote"):
+            text = item.get(key)
+            if isinstance(text, str):
+                values.extend(float(token.rstrip("%"))
+                              for token in NUMBER.findall(text))
+    return values
+
+
+def matches(claimed, actual, tolerance=TOLERANCE):
+    """In: a number from the answer and a number from the evidence. Does:
+    compares them allowing for rounding and for the percent/fraction
+    mismatch (98.71 against 0.9871). Returns: True if they are the same."""
+    for scale in (1.0, 100.0, 0.01):
+        scaled = actual * scale
+        if abs(claimed - scaled) <= tolerance * max(1.0, abs(scaled)):
+            return True
+    return False
+
+
+def check_sentence(sentence, pages, values):
+    """In: one sentence, the retrieved (paper, page) set, and the evidence
+    numbers. Does: checks that every citation resolves to something the
+    agent retrieved and every reported value appears in the evidence.
+    Returns: dict with the status and the reasons behind it.
+
+    supported   - cites evidence and nothing failed
+    unsupported - a citation or a value is absent from the evidence
+    missing     - states a value but cites nothing
+    no claim    - prose with no value and no citation
+    """
+    cited = citations(sentence)
+    reported = numbers(sentence)
+    bad_cites = [pair for pair in cited if pair not in pages]
+    bad_values = [v for v in reported if not any(matches(v, a) for a in values)]
+
+    if bad_cites or bad_values:
+        status = "unsupported"
+    elif reported and not cited:
+        status = "missing"
+    elif cited:
+        status = "supported"
+    else:
+        status = "no claim"
+
+    return {"sentence": sentence, "status": status,
+            "citations": cited, "values": reported,
+            "bad_citations": bad_cites, "bad_values": bad_values}
+
+
+def verify_answer(answer, evidence):
+    """In: a finished answer and the evidence the agent gathered. Does: runs
+    check_sentence over every sentence. Returns: (rows, status counts)."""
+    pages, values = evidence_pages(evidence), evidence_values(evidence)
+    rows = [check_sentence(s, pages, values) for s in sentences(answer)]
+    return rows, collections.Counter(row["status"] for row in rows)
+
+
+def claim_groups(evidence):
+    """In: the evidence list. Does: groups claim records by what they
+    measure - (dataset, metric), ignoring method. Returns: dict of that key
+    to the list of values reported for it."""
+    groups = collections.defaultdict(list)
+    for item in evidence:
+        dataset, metric, value = item.get("dataset"), item.get("metric"), item.get("value")
+        if dataset and metric and isinstance(value, (int, float)):
+            groups[(dataset, metric)].append(float(value))
+    return groups
+
+
+def evidence_status(evidence, spread=DIVERGENCE):
+    """In: the evidence gathered so far. Does: grades it so the loop can
+    choose a corrective action. Returns: one of three strings.
+
+    missing   - nothing was retrieved
+    divergent - some (dataset, metric) carries values more than `spread`
+                apart, so no single number answers the question
+    supported - evidence exists and does not disagree with itself
+    """
+    if not evidence:
+        return "missing"
+    for values in claim_groups(evidence).values():
+        if len(values) > 1 and max(values) - min(values) > spread:
+            return "divergent"
+    return "supported"
+
+
+NEXT_TOOL = {
+    "missing": "No evidence was retrieved for this question. Either try"
+               " search_literature for papers outside the index, or say"
+               " plainly that the indexed corpus does not answer it. Do not"
+               " answer from memory.",
+    "divergent": "The evidence disagrees with itself. Report the range and"
+                 " attribute each value to its own paper and method rather"
+                 " than giving a single number. Use run_python if you need"
+                 " to summarise the spread.",
+    "supported": "",
+}
+
+
+def correction(evidence):
+    """In: the evidence so far. Does: grades it and looks up the instruction
+    that follows. Returns: (status, message); message is "" when the
+    evidence needs no corrective action."""
+    status = evidence_status(evidence)
+    return status, NEXT_TOOL[status]
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Audit an agent answer against its evidence.")
+    parser.add_argument("run", help="JSON file holding one agent result")
+    args = parser.parse_args()
+
+    with open(args.run) as handle:
+        result = json.load(handle)
+
+    rows, counts = verify_answer(result.get("answer", ""), result.get("evidence", []))
+    status, message = correction(result.get("evidence", []))
+
+    print(f"evidence status: {status}")
+    if message:
+        print(f"  would inject: {message[:70]}...")
+    print(f"sentences: {dict(counts)}\n")
+
+    for row in rows:
+        print(f"[{row['status']}] {row['sentence'][:90]}")
+        for paper, page in row["bad_citations"]:
+            print(f"    citation not in evidence: {paper} p{page}")
+        for value in row["bad_values"]:
+            print(f"    value not in evidence: {value}")
+
+
+if __name__ == "__main__":
+    main()
