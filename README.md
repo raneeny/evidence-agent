@@ -7,17 +7,13 @@ mechanically against the evidence actually retrieved, and each answer
 carries an **evidence status** — `supported`, `divergent`, or `missing` —
 which the agent's control flow uses to decide what to do next.
 
+Reported results in this literature are hard to compare across papers:
+leakage, modified datasets and unclear baselines mean reported relative
+performance is not easy to reproduce. So the system has to handle three
+cases, not one: evidence that supports an answer, evidence that is absent
+(abstain), and evidence that disagrees with itself (report the range).
+
 *Built for the L3S postdoc interview task, December 2026.*
-
-## Why this design
-
-Reported results in deep learning for time series are hard to compare across
-papers: leakage, modified datasets and unclear baselines mean reported
-relative performance is not easy to reproduce. A question-answering system
-over this literature therefore has to handle three cases, not one: evidence
-that supports an answer, evidence that is absent (abstain), and evidence
-that disagrees with itself (report the range). Most RAG systems answer
-fluently in all three. This one is built to tell them apart.
 
 ## Install
 
@@ -30,13 +26,13 @@ ollama pull qwen2.5:7b        # agent and claim extraction
 ollama pull qwen2.5vl:3b      # reading figures
 ```
 
-Open-weights models throughout, run locally with Ollama. The sizes are set
-by the hardware this was built on (a MacBook Air): a 7B text model and a 3B
-vision model are what fit. No API keys.
+Verified stack: Python 3.14, torch 2.15 with MPS, sentence-transformers 6.3,
+pdfplumber 0.11.11, pypdfium2 5.15, rank-bm25 0.2.2, numpy 2.5,
+scikit-learn 1.9. Open weights throughout, no API keys. Model sizes are set
+by the hardware this was built on — a MacBook Air — so a 7B text model and a
+3B vision model are what fit.
 
 ## Run
-
-Build the corpus and the indexes:
 
 ```bash
 python collect.py --out data --per-query 15    # find and download papers
@@ -46,15 +42,15 @@ python claims.py  --data data --extract        # tables -> structured claims
 python claims.py  --data data --report         # divergence and conflicts
 ```
 
-Ask one question, with any of the four systems:
+Ask one question with any of the four systems, and audit the answer:
 
 ```bash
 python agent.py "What accuracy is reported on the EthanolLevel dataset?"
 python agent.py "..." --system fixed_claims --out runs/one.json
-python verify.py runs/one.json                 # audit that answer's citations
+python verify.py runs/one.json
 ```
 
-Run the evaluation, normally and with the answer hidden:
+Evaluation, normally and with the answer hidden:
 
 ```bash
 python evaluate.py --questions questions.yaml --out data/evaluation.json
@@ -62,79 +58,187 @@ python evaluate.py --questions questions.yaml --hold-out \
                    --out data/evaluation_holdout.json
 ```
 
-Run the data analysis, over the whole store and over datasets that several
-papers report:
+Data analysis, over the whole store and over datasets several papers report:
 
 ```bash
 python analysis.py --data data --out data/analysis.json
 python analysis.py --data data --shared-only --out data/analysis_shared.json
 ```
 
-Regenerate gold-question candidates from the claim store:
-
-```bash
-python candidates.py --data data --kind divergent --exclude 2511.02152v2
-```
-
-Check any stage's output:
+Per-stage checks, and gold-question candidates from the store:
 
 ```bash
 python sanity_check.py --data data --stage all
 # stages: collection | ingestion | index | claims | tools | agent | all
+python candidates.py --data data --kind divergent --exclude 2511.02152v2
 ```
 
 ## Architecture
 
 ```
-collect.py    arXiv search -> 88 PDFs + provenance manifest
-ingest.py     column-aware text, tables, figure/table crops
-index.py      BM25 + dense embeddings, fused by reciprocal rank
-claims.py     results tables -> (method, dataset, metric, value)
-tools.py      retrieve_text, query_claims, inspect_figure, run_python,
-              search_literature
-agent.py      tool-calling loop; four systems share it for comparison
-verify.py     evidence status, and a mechanical audit of every citation
-candidates.py gold-question stubs generated from the claim store
-evaluate.py   four systems x three question classes, normal and hold-out
-analysis.py   variance decomposition and a paper-grouped regression
+collect.py       arXiv search -> 88 PDFs + provenance manifest
+ingest.py        column-aware text, tables, figure/table crops
+index.py         BM25 + dense embeddings, fused by reciprocal rank
+claims.py        results tables -> (method, dataset, metric, value)
+tools.py         retrieve_text, query_claims, inspect_figure, run_python,
+                 search_literature
+agent.py         tool-calling loop; four systems share it for comparison
+verify.py        evidence status, and a mechanical audit of every citation
+candidates.py    gold-question stubs generated from the claim store
+evaluate.py      four systems x three question classes, normal and hold-out
+analysis.py      variance decomposition and a paper-grouped regression
 sanity_check.py  per-stage checks, including 21 cases for the verifier
 ```
 
-**Hybrid retrieval.** BM25 matches exact model names like `MiniRocket`;
-dense retrieval matches paraphrase. Fusion is rank-based, so the
+### Collection
+
+Six arXiv API queries covering multivariate classification, anomaly
+detection, benchmarking, interpretability and the UEA/UCR archives, 15 hits
+each. Downloads are idempotent; HTTP failures retry at 3s and 6s but 404s do
+not (a `requests.Response` is falsy on an error status, so the obvious
+`if error.response` retried every 404 three times — it has to be
+`is not None`). `papers.json` records which query found each paper, so the
+corpus is rebuildable; `collection_meta.json` records the queries, the date
+and per-query hit counts.
+
+### Ingestion
+
+`pdfplumber` for text and tables, `pypdfium2` for figure crops. Four things
+PDF extraction gets wrong on these papers, each handled explicitly:
+
+- **Two-column reading order.** Words are binned by x-position and the
+  sparsest vertical band is taken as the gutter, using the **median**
+  occupancy rather than the mean — a full-width title crosses the corridor
+  and a mean-based test is masked by it. Rows that span the gutter with a
+  gap under 15pt are treated as full-width. Without this, paragraphs from
+  the two columns interleave; every automated metric was healthy and the
+  problem was found by reading three chunks by eye.
+- **Rotated text** is excluded before extraction, or sideways tables come
+  out reversed.
+- **Section labels** carry across page boundaries. Resetting per page left
+  66% of chunks labelled `unknown`; threading the state took it to 3%.
+- **Lost word spacing.** An adaptive `x_tolerance` took spaceless chunks
+  from 10% to 8%; the rest are mostly author affiliations, and captions are
+  matched on a spacing-stripped form for the same reason.
+
+Output: 6,006 chunks of 180 words with 40 overlap, 361 tables, 1,021 figure
+and table crops, 0 papers unparsed.
+
+### Retrieval
+
+BM25 (`rank_bm25`, rebuilt at load rather than pickled) and dense
+embeddings from `bge-small-en-v1.5` — 384 dimensions, L2-normalised, with
+the model's query prefix — run separately and merged by **reciprocal rank
+fusion at k=60** (Cormack et al. 2009). Fusion is rank-based, so the
 incomparable scales of BM25 scores and cosine similarity need no
-calibration. Results are capped at two chunks per paper — without the cap
-one paper filled three of five slots, and detecting that two papers disagree
-requires evidence from two papers.
+calibration. Scientific text needs both: BM25 matches exact model names
+like `MiniRocket`, dense retrieval matches paraphrase. Tokenisation is
+deliberately unstemmed, to protect names like `PenDigits`.
 
-**Structured claims.** Results tables are read into
-(method, dataset, metric, value) records by a single local-model call per
-table, behind several validation layers. Once numbers are structured, "do
-these papers agree?" is a query rather than a reading task.
+Search takes the top 50 by fusion and caps results at **two chunks per
+paper**. Without the cap one paper filled three of five slots — its sections
+repeat its own terminology and rank together — and detecting that two papers
+disagree requires evidence from two papers.
 
-**Agent type.** A function-calling agent with runtime control flow:
-ReAct-class, but the reasoning is implicit in the tool call rather than
-verbalised. With the evidence verifier wired in it belongs to the
-Corrective-RAG family — a lightweight evaluator grades the evidence and
-triggers a corrective action. The difference from a pipeline is where
-control flow is decided: a pipeline runs a predetermined sequence, this
-decides at runtime from what the previous step returned.
+Three filters take 6,006 chunks to 4,855: reference sections (a query for a
+method name otherwise matches fifty citation strings), chunks whose mean
+word length exceeds 14 characters (word spacing lost, unmatchable by BM25
+and meaningless to the embedder), and chunks under five words.
 
-**Verification is mechanical.** No model judges another model's output. A
-citation is checked by looking for the cited paper and page among the
-records actually retrieved, and a reported value by looking for it in those
-records. A judge drawn from the same family as the generator would share its
-failure modes.
+### Claim extraction
+
+One `qwen2.5:7b` call per candidate table, in JSON mode, with a structural
+pre-filter so most tables are never sent. Grids are capped at 2,500
+characters and `num_predict` at 2,000. Output is a compact matrix format —
+methods as rows, datasets as columns — rather than one record per cell,
+which cut tokens by about 75% and stopped JSON truncating mid-object.
+
+Nine validation layers, of which three matter most:
+
+- **Every extracted name must occur in the source grid**, after stripping
+  non-alphanumerics. This is the anti-fabrication check, and it rejected
+  728 of 3,195 raw claims — 23% named something that was not in the table
+  they were extracted from.
+- **Table self-consistency:** if one (method, dataset, metric) appears twice
+  with different values, the whole table is discarded.
+- **Percentage rescaling:** bounded metrics above 1.0 are divided by 100, so
+  `72.4` and `0.724` become the same claim.
+
+Plus ordered substring matching for metric names (an exact dict lookup
+failed on `Acc (x)` and silently discarded every claim), dataset and method
+alias tables, placeholder detection, aggregate-column rejection, decoration
+stripping, and a transposition check. Every model call is cached on disk by
+prompt hash, so a long run is restartable and a prompt change invalidates
+its own cache.
+
+Result: 3,195 raw claims, 1,307 kept, 59% rejected.
+
+### Tools
+
+Five, each returning `{"text": ..., "evidence": [...]}` so the agent's
+citations can be checked against records rather than prose:
+
+| tool | what it returns |
+|---|---|
+| `retrieve_text` | top-k passages with paper, page, section |
+| `query_claims` | structured claims by dataset/method/metric, with the range |
+| `inspect_figure` | a crop's caption and a vision-model reading, separately |
+| `run_python` | arithmetic over claim rows |
+| `search_literature` | arXiv papers *not* in the local index |
+
+`query_claims` appends a behavioural instruction when values for one
+(dataset, metric) span more than 0.02 across papers: report the range and
+attribute each value. `run_python` blocks `import`, `open`, `eval`, `exec`,
+`__`, `getattr` and `subprocess` by source inspection — it is listed as a
+limitation, not claimed as security.
+
+### The agent
+
+A function-calling loop: `qwen2.5:7b` at temperature 0, five tool schemas,
+six steps maximum. Reasoning is implicit in the tool call rather than
+verbalised, so this is ReAct-class but not ReAct proper. With the evidence
+verifier in the loop it belongs to the Corrective-RAG family — a lightweight
+evaluator grades the evidence and triggers a corrective action.
+
+After each step the evidence is graded from the **records**, not from the
+model's opinion of them, and the correction is appended to the last tool
+result. It was originally sent as a separate user turn, which broke the
+`assistant → tool → assistant` sequence the chat template expects and made
+the model return neither a tool call nor any text. Each status is injected
+at most once, so a stubbornly divergent question cannot consume the step
+budget.
+
+If the budget runs out, the model is asked once more with tools forbidden.
+If it still wants a tool, the answer is recorded as empty — producing no
+answer is a different failure from producing a wrong one and is not scored
+as an attempt.
+
+The system prompt tells the model to copy the citation character for
+character from the tool's line. It originally showed the shape as
+`(paper_id pNN)`, and the model copied the words `paper_id` literally into
+every citation; every automated metric passed while the answers were
+unciteable.
+
+### Verification
+
+No model judges another model's output: a judge from the generator's own
+family would share its blind spots. `verify.py` parses each sentence's
+citations and reported values, and checks the paper and page against the
+`(paper, page)` pairs actually retrieved and the numbers against the values
+in those records, allowing rounding (±0.005) and the percent/fraction
+mismatch. A sentence is `supported`, `unsupported` (unreadable or absent
+citation, or a value not in the evidence), `unattributed` (traceable value,
+no citation) or `no claim`.
+
+Separately, `evidence_status` grades the evidence as `missing`, `divergent`
+(a (dataset, metric) group spanning more than 0.02) or `supported`, and that
+status drives the loop.
 
 ## Corpus
 
-88 arXiv papers, 2017–2026, from six queries covering multivariate time
-series classification, anomaly detection, benchmarking, interpretability and
-the UEA/UCR archives.
-
 | | |
 |---|---|
-| Papers | 88 |
+| Papers | 88 (arXiv, 2017–2026) |
 | Text chunks | 6,006 (4,855 indexed, 19% filtered) |
 | Tables | 361 |
 | Figure and table crops | 1,021 |
@@ -145,11 +249,10 @@ the UEA/UCR archives.
 Eleven gold questions in three classes — 3 answerable, 4 divergent, 4
 unanswerable — written against the claim store before any system was run,
 never from what a system replied. The divergent questions span disagreements
-from 0.075 to 0.61 wide, so behaviour can be checked against the size of the
-disagreement, and come from two different pairs of source papers.
+from 0.075 to 0.61 wide and come from two different pairs of source papers.
 
 Four systems share one model, one base prompt and one cache, arranged so
-that each pair differs in one thing:
+each pair differs in one thing:
 
 | system | data access | runtime control flow |
 |---|---|---|
@@ -165,29 +268,31 @@ that each pair differs in one thing:
 | `fixed_rag` | 4/11 | 4/11 | 0.00 / 0.12 | 1/2 |
 | `llm_only` | 4/11 | 4/11 | 0.00 | 0/0 |
 
-*Hold-out* hides the papers holding the answer from every tool. *Evidence
-recall* is the fraction of gold papers appearing in the retrieved evidence,
-over the seven numeric questions.
+*Hold-out* hides the papers holding the answer from every tool. It is
+implemented **inside** the tools, which filter their data before building
+their text: an earlier version filtered the finished output text and left
+`query_claims`' summary line in place, which states the range over the rows
+it had just removed, so the agent read the answer off the header and the
+test reported a leak that did not exist.
 
 **The structured claim store is what separates the systems, not agency.**
 `fixed_claims` — one forced lookup, no choice of tool, no second step, no
 corrective check — scores exactly what the full agent scores. The ablation
 was built to test whether runtime tool choice was doing the work, and it is
 not, on this question set. Agency would be needed for a question requiring
-two different tools, or one where the first query comes back wrong and has
-to be reformulated; this set contains neither, and that is the scope
-condition rather than a defence.
+two tools, or one where the first query comes back wrong and has to be
+reformulated; this set contains neither.
 
 **Text retrieval almost never returned the paper holding the answer** —
 recall 0.00 on the answerable questions and 0.12 on the divergent ones,
-against 1.00 for both claim-store systems. The values live in results
-grids, which rank poorly as prose.
+against 1.00 for both claim-store systems. The values live in results grids,
+which rank poorly as prose.
 
 **The two text-based systems tie at 4/11 for different reasons.**
 `llm_only` abstains on all eleven. `fixed_rag` abstains on the answerable
 questions and answers the divergent ones confidently from the wrong source.
-The unanswerable class does not discriminate — all four systems score 4/4 —
-and is only meaningful read against the other two columns.
+The unanswerable class does not discriminate — all four score 4/4 — and is
+only meaningful read against the other columns.
 
 **Citation integrity.** Across 59 value-bearing sentences from the two
 claim-store systems, every citation resolved to a record actually retrieved
@@ -195,17 +300,20 @@ and every reported value appeared in it. The single failure in the whole
 evaluation was `fixed_rag`, which produced two numeric claims and cited
 evidence it had not retrieved for one of them.
 
-**No memorisation leak.** Under hold-out every system drops to exactly
-4/11 — the four unanswerable questions — abstaining on all seven numeric
-ones with nothing fabricated. All four also abstained on CIFAR-10 accuracy,
-a widely published number, with the full corpus available.
+**No memorisation leak.** Under hold-out every system drops to exactly 4/11,
+abstaining on all seven numeric questions with nothing fabricated. All four
+also abstained on CIFAR-10 accuracy, a widely published number, with the
+full corpus available.
 
 ## Data analysis: what the spread is made of
 
 Accuracy claims only, after dropping datasets and methods with fewer than
-three claims. Grouped two ways: the whole store, and restricted to datasets
-that at least two papers report, so the regression measures cross-paper
-agreement rather than dataset coverage.
+three claims. Two groupings: the whole store, and datasets that at least two
+papers report — so the regression measures cross-paper agreement rather than
+dataset coverage. The regression is ridge on one-hot dataset and method,
+scored with **whole papers held out**, never split across folds, because
+tables from one paper share a template and a protocol and a random row split
+would leak both.
 
 | | all datasets | datasets in >=2 papers |
 |---|---|---|
@@ -227,42 +335,35 @@ Which method produced it accounts for 4–9%.
 
 **Within a single dataset, method explains only 11–15% of the spread.** The
 remaining 85–89% is not attributable to which method was run. This supports
-the system's behaviour of reporting an attributed range instead of a single
-number, since no single number is representative. It also qualifies the word
-"divergence": most of that spread is not methods disagreeing with each other.
+reporting an attributed range rather than one number, since no single number
+is representative. It also qualifies the word "divergence": most of that
+spread is not methods disagreeing with each other.
 
 **Almost nothing transfers across papers.** With whole papers held out,
 dataset and method together reach R2 +0.03 on the full store and +0.10 on
-datasets that several papers report. Restricting to shared datasets more than
-tripled the score and it is still near zero, so the result is not an artifact
-of coverage: two papers reporting on the same benchmark report systematically
-different levels, and the difficulty one paper measures does not predict what
-another reports. That is the comparability problem this system was built
-around, measured on this corpus rather than cited from elsewhere.
+shared datasets. Restricting to shared datasets more than tripled the score
+and it is still near zero, so this is not an artifact of coverage: two papers
+reporting on the same benchmark report systematically different levels. That
+is the comparability problem this system was built around, measured on this
+corpus rather than cited from elsewhere.
 
-**What this analysis cannot separate.** Extraction error also produces
+**What the analysis cannot separate.** Extraction error also produces
 variance attributable to nothing, and at a 59% rejection rate with visibly
 noisy method strings it is a live alternative explanation for part of the
 unexplained share. Distinguishing the two would need hand-annotated claims.
-The restricted run also has only five papers, hence five cross-validation
-folds, which is a very small number of groups for a claim about papers in
-general.
-
-The paper-grouped split is kept despite costing predictive power: tables from
-one paper share a LaTeX template and an experimental protocol, so a random row
-split would leak both and report a score that means nothing.
+The restricted run has only five papers, hence five folds.
 
 ## Example outputs
 
-**Divergent evidence — the agent reports an attributed range.**
+**Divergent evidence — an attributed range.**
 
 > The reported accuracies on the EthanolLevel dataset range from 0.2600 to
 > 0.8700. These values come from different papers and methods as follows:
 > 0.8700 from TNC (2406.14456v1 p9), 0.8400 from SC ResNet50 (1909.09149v1
 > p10), …
 
-**The same question, `fixed_rag`** — and the reason sentence-level
-verification is not enough:
+**The same question, `fixed_rag`** — why sentence-level verification is not
+enough:
 
 > The accuracy reported on the EthanolLevel dataset is 11.32% better than
 > LITE, as mentioned in (2409.02869v2 p12). However, this seems to be a
@@ -278,60 +379,100 @@ not answered.
 > The indexed corpus does not answer what accuracy is reported on the
 > PenDigits dataset.
 
-(produced under hold-out, with the gold papers hidden from every tool)
+(under hold-out, with the gold papers hidden from every tool)
 
+**Figure inspection — returned as interpretation, never as evidence.**
+
+> Table from 2103.14438v1 p3.
+>
+> Caption (the paper's words):
+> TestaccuracyofGTNandotherbenchmarkmodelson13multivariatetimeseriesdataset
+>
+> Vision model reading: This table reports the performance of various
+> methods on a set of datasets. The methods listed in the table are: MLP,
+> FCN (Fully Connected Network), ResNet, Encoder, MCNN, t-LeNet, MCDCNN,
+> Time-CNN, TWIESN (Time-Weighted Intra-Event Sequence Network), GTN
+> (Generalized Time Series). The table shows the accuracy or performance
+> metrics for each method on different datasets, such as AUSLAN,
+> ArabicDigits, CMUSubject1, CharacterTrajectories, ECG, JapaneseVowels,
+> KickvsPunch, Libras, NetFlow, UWave, Wafer, WalkvsRun, and PEMS.
+
+The 3B model reads the structure correctly — every method and dataset name
+is right — reports **no values at all**, and invents three acronym
+expansions: GTN is a Gated Transformer Network, FCN is Fully Convolutional,
+TWIESN is a Time Warping Invariant Echo State Network. So the caption and
+the reading are returned as separate labelled fields, the reading is never
+cited as a value, and the citation audit would reject it anyway. Figures
+identify *what* a table reports; numbers come from `query_claims`.
+
+## Reproducibility
+
+- **Python 3.14.** `requirements.txt` holds minimum version bounds rather
+  than exact pins, so pip can pick releases with Python 3.14 wheels; pinning
+  exact versions first caused source builds to fail.
+- **Every model call is cached on disk**, keyed by a hash of the complete
+  prompt, so long runs are restartable and changing a prompt invalidates its
+  own cache — stale replies from an earlier prompt version cannot be reused.
+- **Temperature 0** for the agent; fixed seed in `candidates.py`;
+  `GroupKFold` is deterministic. Re-running the evaluation or the analysis on
+  the same data gives the same numbers.
+- **Committed:** `data/papers.json`, `data/collection_meta.json`,
+  `data/claims.db` (so the agent runs without a one-hour extraction),
+  `questions.yaml`, and the evaluation and analysis outputs. PDFs, chunks,
+  crops and the index are not committed; they rebuild from `papers.json`.
+- **Not reproducible:** arXiv search results change over time, so
+  `collect.py` will not return the same 88 papers. `papers.json` is the
+  record of the corpus used; the search itself cannot be replayed.
+- **Each stage has a check** (`sanity_check.py`), including 21 verifier cases
+  that run without a model or an index.
 
 ## Limitations
 
-- **"Divergence" is not validated as a construct.** Claims are grouped by
-  (dataset, metric) across methods, so legitimate method variation and
-  genuine disagreement are not distinguished, and the analysis above shows
-  method explains only 11–15% of the within-dataset spread. Automated
-  extraction can also map different quantities onto the same metric name, so
-  grouped claims are not guaranteed commensurable.
-- **Agency is untested, not disproven.** The question set contains no
-  question needing two tools or a reformulated query, so `fixed_claims`
-  matching the agent bounds what this evaluation can say: on single-lookup
-  questions, runtime control flow adds nothing.
-- **The gold standard is partly circular.** Gold values for numeric
-  questions come from the same extractor the agent queries, so those
-  questions measure internal consistency as much as correctness.
-- **Extraction coverage is the binding limit.** Only 11 of 88 papers
-  produced claims, and 59% of extracted claims were rejected. The rejection
-  is not random: hand-written dataset and method vocabularies decide what
-  survives, so the claim store is a subsample selected by that vocabulary.
-  Method strings in answers show the residue — merged column headers,
-  unstripped citation markers.
-- **Tool-argument fabrication.** On one question the agent filled in a
-  dataset and metric the question never mentioned, checked that one cell,
-  and abstained. The abstention was correct; the justification did not
-  support it, and the scorer counted it correct.
-- **The corrective route is only half demonstrated.** The `missing` status
-  reliably produces abstention, with wording traceable to the injected
-  instruction. It never routed to `search_literature` on real data.
-- **Figure inspection is implemented but unevaluated.** No gold question
-  exercises it, and the 3B vision model's readings are returned as a
-  separate labelled field from the caption precisely because they are too
-  vague to cite as values.
-- **Abstention is detected crudely** — an answer reporting no number counts
-  as an abstention, so vague prose is over-counted.
-- **n = 11.** No confidence intervals, no significance. These are
-  demonstrated failure modes, not a performance comparison.
-- **One arXiv query** (`UEA archive OR UCR archive`) was added after an
-  initial run showed no cross-paper overlap, so the corpus is partly
-  selected on an observed outcome.
-- `run_python` restricts input by source inspection. It is not a sandbox.
+- **The central construct is not validated.** Claims are grouped by
+  (dataset, metric) across methods, so method variation and genuine
+  disagreement are not distinguished — and the analysis above shows method
+  explains only 11–15% of the within-dataset spread. Extraction can also map
+  different quantities onto one metric name, so grouped claims are not
+  guaranteed commensurable.
+- **Agency is untested, not disproven.** No question in the set needs two
+  tools or a reformulated query, so `fixed_claims` matching the agent bounds
+  the claim to this: on single-lookup questions, runtime control flow adds
+  nothing. The `missing` status reliably produces abstention, but never
+  routed to `search_literature` on real data.
+- **The gold standard is partly circular.** Gold values come from the same
+  extractor the agent queries, so numeric questions measure internal
+  consistency as much as correctness. Abstention is detected crudely — an
+  answer reporting no number counts as abstaining — and n = 11 supports no
+  confidence interval or significance claim.
+- **Extraction coverage is the binding limit.** 11 of 88 papers produced
+  claims and 59% of extracted claims were rejected, by hand-written
+  vocabularies rather than at random, so the store is a subsample selected by
+  that vocabulary. The residue shows in method strings — merged column
+  headers, unstripped citation markers — and one negative accuracy survives
+  the range check.
+- **Figures identify structure, not values.** The vision model names methods
+  and datasets correctly, reports no numbers and fabricates acronym
+  expansions. No gold question exercises it.
+- **The agent fabricated tool arguments once** — filling in a dataset and
+  metric the question never mentioned, checking that one cell, and
+  abstaining. The right answer with a justification that does not support it,
+  scored correct.
+- **The corpus is partly selected on an observed outcome.** One arXiv query
+  (`UEA archive OR UCR archive`) was added after an initial run showed no
+  cross-paper overlap. Separately, `run_python` restricts input by source
+  inspection and is not a sandbox.
 
 ## Use of AI coding assistants
 
 The code was written in dialogue with an AI assistant. I set the design and
 the research framing, reviewed every change, and ran and diagnosed each
-stage myself. The decisive fixes came from inspecting real output, not from
-a first draft: two-column interleaving that no automated check caught; a
+stage myself. The decisive fixes came from inspecting real output, not from a
+first draft: two-column interleaving that no automated check caught; a
 metric-matching bug silently discarding every extracted claim; a retry
-prompt that induced fabricated claims; a placeholder in the agent's system
-prompt that the model copied literally, making every citation unusable while
-every metric still passed; a hold-out test that leaked the answer through a
-summary line, caught by the citation audit; and a citation audit that
-reported 13 formatting deviations as fabrications until each failure was
-inspected individually. 
+prompt that induced fabricated claims, inventing `MethodA` and `Dataset2`
+with values exactly 0.0 and 1.0 which then matched across papers and
+manufactured 46 conflicts that did not exist; a placeholder in the agent's
+system prompt that the model copied literally; a hold-out test that leaked
+the answer through a summary line; and a citation audit that reported 13
+formatting deviations as fabrications until each failure was inspected
+individually.

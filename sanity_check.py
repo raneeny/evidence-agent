@@ -328,8 +328,8 @@ def check_claims(data_dir):
     ).fetchone()[0]
     print(f"\ncells reported by >1 paper  : {comparable}")
     if comparable < 10:
-        print("   too few for cross-paper conflicts -- broaden BENCHMARK_HINTS")
-
+        print("   no cell is reported by more than one paper; cross-paper "
+          "conflict detection is therefore untested on this corpus")
 # ---------------------------------------------------------------- tools
 # `tools` is imported inside the function: importing it loads the
 # retrieval index and the embedding model, which the other stages do not
