@@ -33,6 +33,13 @@ import index as index_module
 OLLAMA = "http://localhost:11434/api/chat"
 VISION_MODEL = "qwen2.5vl:3b"
 
+# Papers hidden from every tool. Set by the evaluation harness for the
+# hold-out test. Each tool filters its data BEFORE building its text:
+# filtering the finished text leaks aggregates computed over hidden rows,
+# which is how an early version of the hold-out reported the exact range it
+# was supposed to have removed.
+EXCLUDE = set()
+
 _INDEX = None
 _FIGURES = None
 
@@ -67,7 +74,12 @@ def cite(kind, **fields):
 
 def retrieve_text(query, data_dir="data", top_k=5):
     """Search the indexed papers for passages matching a query."""
-    hits = index_module.search(get_index(data_dir), query, top_k=top_k)
+    # Over-fetch when hiding papers, so the hold-out behaves like a corpus
+    # that never held them rather than one with gaps in its top-k.
+    wanted = top_k + 10 if EXCLUDE else top_k
+    hits = index_module.search(get_index(data_dir), query, top_k=wanted)
+    if EXCLUDE:
+        hits = [hit for hit in hits if hit["paper_id"] not in EXCLUDE][:top_k]
     if not hits:
         return {"text": "No passages matched.", "evidence": []}
 
@@ -131,6 +143,10 @@ def query_claims(data_dir="data", dataset=None, method=None, metric=None,
     params.append(limit)
 
     rows = sqlite3.connect(db_path).execute(sql, params).fetchall()
+    # Before the header below, which computes the count, the paper list and
+    # the range from `rows`.
+    if EXCLUDE:
+        rows = [row for row in rows if row[0] not in EXCLUDE]
     if not rows:
         return {
             "text": "No reported numbers match that method, dataset and metric.",
@@ -182,6 +198,8 @@ def find_figures(query, data_dir="data", top_k=3):
     terms = [t for t in re.findall(r"[a-z0-9]+", query.lower()) if len(t) > 2]
     scored = []
     for asset in get_figures(data_dir):
+        if EXCLUDE and asset.get("paper_id") in EXCLUDE:
+            continue
         caption = re.sub(r"[^a-z0-9]", "", asset.get("caption", "").lower())
         score = sum(1 for t in terms if t in caption)
         if score:

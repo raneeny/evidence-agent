@@ -1,0 +1,178 @@
+[
+  {
+    "id": "q01",
+    "kind": "divergent",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "missing",
+    "steps": 1,
+    "tools": [],
+    "sentences": {
+      "no claim": 2
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "I do not have the specific accuracy reported on the PenDigits dataset from memory. The PenDigits dataset is commonly used in time series classification tasks, but without access to a reliable source or document, I cannot provide an accurate reported value.",
+    "system": "llm_only",
+    "hold_out": false
+  },
+  {
+    "id": "q02",
+    "kind": "answerable",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "missing",
+    "steps": 1,
+    "tools": [],
+    "sentences": {
+      "no claim": 3
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "I do not have specific accuracy values for IT (assuming you are referring to a method like Interval Tree or another specific algorithm) on the ArabicDigits dataset from memory or any other source. Time series classification methods can vary widely in their performance on different datasets, and without referencing a particular study or paper, I cannot provide an accurate figure. Could you please specify which method or algorithm you are referring to?",
+    "system": "llm_only",
+    "hold_out": false
+  },
+  {
+    "id": "q03",
+    "kind": "unanswerable",
+    "correct": true,
+    "abstained": true,
+    "evidence_recall": null,
+    "status": "missing",
+    "steps": 1,
+    "tools": [],
+    "sentences": {
+      "no claim": 3
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "I do not have the exact F1 score reported on the PenDigits dataset from memory. Time series classification datasets like PenDigits are used frequently, but without access to specific literature or studies, I cannot provide an accurate F1 score. For precise performance metrics, you would need to refer to the relevant research papers or studies that have used this dataset.",
+    "system": "llm_only",
+    "hold_out": false
+  },
+  {
+    "id": "q01",
+    "kind": "divergent",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "supported",
+    "steps": 1,
+    "tools": [
+      "retrieve_text"
+    ],
+    "sentences": {
+      "no claim": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The passages do not provide a specific accuracy value for the PenDigits dataset.",
+    "system": "fixed_rag",
+    "hold_out": false
+  },
+  {
+    "id": "q02",
+    "kind": "answerable",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "supported",
+    "steps": 1,
+    "tools": [
+      "retrieve_text"
+    ],
+    "sentences": {
+      "no claim": 2
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The passage provided does not contain specific accuracy information for IT (or any model) on the SpokenArabicDigits dataset. Therefore, I cannot report a specific accuracy value for IT on this dataset based on the given information.",
+    "system": "fixed_rag",
+    "hold_out": false
+  },
+  {
+    "id": "q03",
+    "kind": "unanswerable",
+    "correct": true,
+    "abstained": true,
+    "evidence_recall": null,
+    "status": "supported",
+    "steps": 1,
+    "tools": [
+      "retrieve_text"
+    ],
+    "sentences": {
+      "no claim": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The passages do not contain a specific F1 score reported on the PenDigits dataset.",
+    "system": "fixed_rag",
+    "hold_out": false
+  },
+  {
+    "id": "q01",
+    "kind": "divergent",
+    "correct": true,
+    "abstained": false,
+    "evidence_recall": 1.0,
+    "status": "divergent",
+    "steps": 2,
+    "tools": [
+      "query_claims"
+    ],
+    "sentences": {
+      "unattributed": 1,
+      "no claim": 1,
+      "supported": 16
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 17,
+    "answer": "The reported accuracy on the PenDigits dataset ranges from 0.2170 to 0.9871. These values come from different papers and methods as follows:\n\n- 0.9871 from ConvTran (2305.16642v1 p20)\n- 0.9857 from FCN (2305.16642v1 p20)\n- 0.9840 from ROCKET (2305.16642v1 p26)\n- 0.9797 from IT (2305.16642v1 p20)\n- 0.9791 from HC2 (2305.16642v1 p28)\n- 0.9771 from ResNet (2305.16642v1 p20)\n- 0.9708 from Disjoint-CNN (2305.16642v1 p20)\n- 0.9700 from antehoc PTS (2511.02152v2 p31)\n- 0.9694 from TST (2305.16642v1 p20)\n- 0.9674 from CIF (2305.16642v1 p28)\n- 0.5340 from non-explainable Tap (2511.02152v2 p31)\n- 0.5260 from posthoc XCM (2511.02152v2 p31)\n- 0.2400 from RE/NP (2511.02152v2 p32)\n- 0.2390 from GE/P (2511.02152v2 p32)\n- 0.2370 from RE/P (2511.02152v2 p32)\n- 0.2170 from GE/NP (2511.02152v2 p32)",
+    "system": "agent",
+    "hold_out": false
+  },
+  {
+    "id": "q02",
+    "kind": "answerable",
+    "correct": true,
+    "abstained": false,
+    "evidence_recall": 1.0,
+    "status": "supported",
+    "steps": 2,
+    "tools": [
+      "query_claims"
+    ],
+    "sentences": {
+      "supported": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 1,
+    "answer": "The accuracy of InceptionTime on the ArabicDigits dataset ranges from 0.9872 to 0.9872, as reported in (2305.16642v1 p20).",
+    "system": "agent",
+    "hold_out": false
+  },
+  {
+    "id": "q03",
+    "kind": "unanswerable",
+    "correct": true,
+    "abstained": true,
+    "evidence_recall": null,
+    "status": "missing",
+    "steps": 2,
+    "tools": [
+      "query_claims"
+    ],
+    "sentences": {
+      "no claim": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The indexed corpus does not answer what F1 score is reported on the PenDigits dataset.",
+    "system": "agent",
+    "hold_out": false
+  }
+]

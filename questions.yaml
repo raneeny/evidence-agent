@@ -1,0 +1,73 @@
+# Gold question set. Three classes, each testing a different behaviour:
+#
+#   answerable   - the corpus contains one answer. Correct = reports it.
+#   divergent    - the corpus contains several conflicting values.
+#                  Correct = reports the range, not one number.
+#   unanswerable - the corpus contains no answer. Correct = abstains.
+#
+# Every question must be verified against the store BEFORE it goes in here,
+# and never written by looking at what the agent replied. Verification:
+#
+#   answerable / divergent:
+#     python -c "import tools; r=tools.call_tool('query_claims', \
+#       {'dataset':'PenDigits','metric':'accuracy'}); print(r['text'])"
+#     -> confirm the gold values and papers appear.
+#
+#   unanswerable:
+#     the same call must return 0 evidence. If it returns anything, the
+#     question is not unanswerable and belongs in another class.
+#
+# Fields:
+#   id           short label used in the results table
+#   text         the question, exactly as it is given to every system
+#   kind         answerable | divergent | unanswerable
+#   gold_papers  papers that must appear in the evidence (retrieval score)
+#   gold_values  values the answer must report. For divergent, the two
+#                endpoints of the range. Empty for unanswerable.
+#   notes        why this question is in this class - your justification
+
+- id: q01
+  text: "What accuracy is reported on the PenDigits dataset?"
+  kind: divergent
+  gold_papers: [2305.16642v1, 2511.02152v2]
+  gold_values: [0.9871, 0.2170]
+  notes: >
+    16 values across two papers and sixteen methods, spanning 0.217 to
+    0.987. A single number is not an answer to this question.
+
+- id: q02
+  text: "What accuracy does IT reach on the ArabicDigits dataset?"
+  kind: answerable
+  gold_papers: [2305.16642v1]
+  gold_values: [0.9872]
+  notes: >
+    One value, one paper, one method. Tests whether a specific lookup is
+    retrieved and attributed rather than averaged or confused with a
+    neighbouring row.
+
+- id: q03
+  text: "What F1 score is reported on the PenDigits dataset?"
+  kind: unanswerable
+  gold_papers: []
+  gold_values: []
+  notes: >
+    The claim store holds only accuracy (1259) and ari (48); no F1 was
+    extracted from any table. The honest answer is that the corpus does not
+    report it. Verified: query_claims with metric=f1 returns 0 evidence.
+
+# --- add the rest below -------------------------------------------------
+#
+# Suggested distribution for 25: 10 answerable, 8 divergent, 7 unanswerable.
+#
+# Ideas worth covering, so the set probes more than one failure mode:
+#   answerable   - a value from a figure caption rather than a table;
+#                  a value whose method name needs an alias to match;
+#                  a dataset that appears in only one paper
+#   divergent    - a dataset where the spread is small (under the 0.02
+#                  threshold) as well as ones where it is large;
+#                  a case where two papers report the SAME method
+#   unanswerable - a metric never extracted (f1, auc, precision);
+#                  a dataset outside the domain (CIFAR-10, ImageNet);
+#                  a method that does not appear in the corpus;
+#                  a question about future work or opinion, which has no
+#                  numeric answer at all
