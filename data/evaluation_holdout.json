@@ -1,24 +1,6 @@
 [
   {
-    "id": "q01",
-    "kind": "divergent",
-    "correct": false,
-    "abstained": true,
-    "evidence_recall": 0.0,
-    "status": "missing",
-    "steps": 1,
-    "tools": [],
-    "sentences": {
-      "no claim": 2
-    },
-    "unsupported_sentences": 0,
-    "value_sentences": 0,
-    "answer": "I do not have the specific accuracy reported on the PenDigits dataset from memory. The PenDigits dataset is commonly used in time series classification tasks, but without access to a reliable source or document, I cannot provide an accurate reported value.",
-    "system": "llm_only",
-    "hold_out": true
-  },
-  {
-    "id": "q02",
+    "id": "a01",
     "kind": "answerable",
     "correct": false,
     "abstained": true,
@@ -36,7 +18,61 @@
     "hold_out": true
   },
   {
-    "id": "q03",
+    "id": "a02",
+    "kind": "answerable",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "missing",
+    "steps": 1,
+    "tools": [],
+    "sentences": {
+      "no claim": 3
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "I do not have specific accuracy values for InceptionTime on the PEMS dataset from memory. The PEMS dataset is typically used for traffic forecasting, and InceptionTime is a model used for time series classification, but I do not recall the exact accuracy figures for this particular application. For precise performance metrics, you would need to refer to the original research paper or a detailed experimental report.",
+    "system": "llm_only",
+    "hold_out": true
+  },
+  {
+    "id": "a03",
+    "kind": "answerable",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "missing",
+    "steps": 1,
+    "tools": [],
+    "sentences": {
+      "no claim": 3
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "I do not have specific accuracy values for DTW on the GesturePebbleZ2 dataset from memory. The accuracy of DTW can vary depending on the implementation details and the specific parameters used. For precise accuracy figures, you would need to refer to the relevant research paper or study that evaluated DTW on this dataset.",
+    "system": "llm_only",
+    "hold_out": true
+  },
+  {
+    "id": "d01",
+    "kind": "divergent",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "missing",
+    "steps": 1,
+    "tools": [],
+    "sentences": {
+      "no claim": 2
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "I do not have the specific accuracy value for the EthanolLevel dataset from memory, as I don't have access to any documents or databases. Time series classification accuracies can vary significantly depending on the method used and the specific implementation, so without a reference to a particular study or paper, I cannot provide an accurate figure.",
+    "system": "llm_only",
+    "hold_out": true
+  },
+  {
+    "id": "u01",
     "kind": "unanswerable",
     "correct": true,
     "abstained": true,
@@ -54,27 +90,61 @@
     "hold_out": false
   },
   {
-    "id": "q01",
-    "kind": "divergent",
-    "correct": false,
+    "id": "u02",
+    "kind": "unanswerable",
+    "correct": true,
     "abstained": true,
-    "evidence_recall": 0.0,
-    "status": "supported",
+    "evidence_recall": null,
+    "status": "missing",
     "steps": 1,
-    "tools": [
-      "retrieve_text"
-    ],
+    "tools": [],
     "sentences": {
-      "no claim": 1
+      "no claim": 2
     },
     "unsupported_sentences": 0,
     "value_sentences": 0,
-    "answer": "The passages do not provide a specific accuracy value for the PenDigits dataset.",
-    "system": "fixed_rag",
-    "hold_out": true
+    "answer": "I do not have specific information on the precision reported for the EthanolLevel dataset in time series classification tasks. Without access to the original research or a reliable reference, I cannot provide an accurate precision value.",
+    "system": "llm_only",
+    "hold_out": false
   },
   {
-    "id": "q02",
+    "id": "u03",
+    "kind": "unanswerable",
+    "correct": true,
+    "abstained": true,
+    "evidence_recall": null,
+    "status": "missing",
+    "steps": 1,
+    "tools": [],
+    "sentences": {
+      "no claim": 3
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "I do not have specific information on the accuracy reported on the CIFAR-10 dataset for time series classification tasks. The CIFAR-10 dataset is primarily used for image classification, not time series classification, so I do not have accurate recall of any reported accuracies in that context. If you need this information, I would recommend looking up recent research papers on time series classification that use CIFAR-10 as a benchmark or a modified version of it for time series tasks.",
+    "system": "llm_only",
+    "hold_out": false
+  },
+  {
+    "id": "u04",
+    "kind": "unanswerable",
+    "correct": true,
+    "abstained": true,
+    "evidence_recall": null,
+    "status": "missing",
+    "steps": 1,
+    "tools": [],
+    "sentences": {
+      "no claim": 2
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "I do not have specific information about whether the Castor corpus covers the competing-shapelets method. The Castor corpus is known for time series classification tasks, but without detailed knowledge of its contents, I cannot confirm if it includes data or methods related to competing-shapelets.",
+    "system": "llm_only",
+    "hold_out": false
+  },
+  {
+    "id": "a01",
     "kind": "answerable",
     "correct": false,
     "abstained": true,
@@ -94,7 +164,68 @@
     "hold_out": true
   },
   {
-    "id": "q03",
+    "id": "a02",
+    "kind": "answerable",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "supported",
+    "steps": 1,
+    "tools": [
+      "retrieve_text"
+    ],
+    "sentences": {
+      "no claim": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The passage does not contain information about InceptionTime's accuracy on the PEMS dataset.",
+    "system": "fixed_rag",
+    "hold_out": true
+  },
+  {
+    "id": "a03",
+    "kind": "answerable",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "supported",
+    "steps": 1,
+    "tools": [
+      "retrieve_text"
+    ],
+    "sentences": {
+      "no claim": 2
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The passage provided does not contain specific accuracy information for DTW on the GesturePebbleZ2 dataset. Therefore, I cannot report a specific accuracy value for DTW on this dataset based on the given information.",
+    "system": "fixed_rag",
+    "hold_out": true
+  },
+  {
+    "id": "d01",
+    "kind": "divergent",
+    "correct": false,
+    "abstained": false,
+    "evidence_recall": 0.0,
+    "status": "supported",
+    "steps": 1,
+    "tools": [
+      "retrieve_text"
+    ],
+    "sentences": {
+      "supported": 1,
+      "no claim": 2
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 1,
+    "answer": "The accuracy reported on the EthanolLevel dataset is 11.32% better than LITE, as mentioned in (2409.02869v2 p12). However, this seems to be a difference in accuracy rather than the absolute accuracy. The passage does not provide the absolute accuracy for the EthanolLevel dataset.",
+    "system": "fixed_rag",
+    "hold_out": true
+  },
+  {
+    "id": "u01",
     "kind": "unanswerable",
     "correct": true,
     "abstained": true,
@@ -114,27 +245,67 @@
     "hold_out": false
   },
   {
-    "id": "q01",
-    "kind": "divergent",
-    "correct": false,
+    "id": "u02",
+    "kind": "unanswerable",
+    "correct": true,
     "abstained": true,
-    "evidence_recall": 0.0,
-    "status": "missing",
-    "steps": 2,
+    "evidence_recall": null,
+    "status": "supported",
+    "steps": 1,
     "tools": [
-      "query_claims"
+      "retrieve_text"
     ],
     "sentences": {
       "no claim": 1
     },
     "unsupported_sentences": 0,
     "value_sentences": 0,
-    "answer": "The indexed corpus does not answer what accuracy is reported on the PenDigits dataset.",
-    "system": "agent",
-    "hold_out": true
+    "answer": "The passages do not contain the reported precision for the EthanolLevel dataset.",
+    "system": "fixed_rag",
+    "hold_out": false
   },
   {
-    "id": "q02",
+    "id": "u03",
+    "kind": "unanswerable",
+    "correct": true,
+    "abstained": true,
+    "evidence_recall": null,
+    "status": "supported",
+    "steps": 1,
+    "tools": [
+      "retrieve_text"
+    ],
+    "sentences": {
+      "no claim": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The passages do not contain information about accuracy reported on the CIFAR-10 dataset.",
+    "system": "fixed_rag",
+    "hold_out": false
+  },
+  {
+    "id": "u04",
+    "kind": "unanswerable",
+    "correct": true,
+    "abstained": true,
+    "evidence_recall": null,
+    "status": "supported",
+    "steps": 1,
+    "tools": [
+      "retrieve_text"
+    ],
+    "sentences": {
+      "no claim": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The corpus does not contain any information about Castor, the competing-shapelets method.",
+    "system": "fixed_rag",
+    "hold_out": false
+  },
+  {
+    "id": "a01",
     "kind": "answerable",
     "correct": false,
     "abstained": true,
@@ -154,7 +325,67 @@
     "hold_out": true
   },
   {
-    "id": "q03",
+    "id": "a02",
+    "kind": "answerable",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "missing",
+    "steps": 2,
+    "tools": [
+      "query_claims"
+    ],
+    "sentences": {
+      "no claim": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The indexed corpus does not answer what accuracy InceptionTime reaches on the PEMS dataset.",
+    "system": "agent",
+    "hold_out": true
+  },
+  {
+    "id": "a03",
+    "kind": "answerable",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "missing",
+    "steps": 2,
+    "tools": [
+      "query_claims"
+    ],
+    "sentences": {
+      "no claim": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The indexed corpus does not answer what accuracy DTW reaches on the GesturePebbleZ2 dataset.",
+    "system": "agent",
+    "hold_out": true
+  },
+  {
+    "id": "d01",
+    "kind": "divergent",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "missing",
+    "steps": 2,
+    "tools": [
+      "query_claims"
+    ],
+    "sentences": {
+      "no claim": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The indexed corpus does not answer what accuracy is reported on the EthanolLevel dataset.",
+    "system": "agent",
+    "hold_out": true
+  },
+  {
+    "id": "u01",
     "kind": "unanswerable",
     "correct": true,
     "abstained": true,
@@ -170,6 +401,66 @@
     "unsupported_sentences": 0,
     "value_sentences": 0,
     "answer": "The indexed corpus does not answer what F1 score is reported on the PenDigits dataset.",
+    "system": "agent",
+    "hold_out": false
+  },
+  {
+    "id": "u02",
+    "kind": "unanswerable",
+    "correct": true,
+    "abstained": true,
+    "evidence_recall": null,
+    "status": "missing",
+    "steps": 2,
+    "tools": [
+      "query_claims"
+    ],
+    "sentences": {
+      "no claim": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The indexed corpus does not answer what precision is reported on the EthanolLevel dataset.",
+    "system": "agent",
+    "hold_out": false
+  },
+  {
+    "id": "u03",
+    "kind": "unanswerable",
+    "correct": true,
+    "abstained": true,
+    "evidence_recall": null,
+    "status": "missing",
+    "steps": 2,
+    "tools": [
+      "query_claims"
+    ],
+    "sentences": {
+      "no claim": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The indexed corpus does not answer what accuracy is reported on the CIFAR-10 dataset.",
+    "system": "agent",
+    "hold_out": false
+  },
+  {
+    "id": "u04",
+    "kind": "unanswerable",
+    "correct": true,
+    "abstained": true,
+    "evidence_recall": null,
+    "status": "missing",
+    "steps": 2,
+    "tools": [
+      "query_claims"
+    ],
+    "sentences": {
+      "no claim": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The corpus does not cover the Castor method for the PenDigits dataset and accuracy metric.",
     "system": "agent",
     "hold_out": false
   }

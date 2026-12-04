@@ -1,143 +1,221 @@
 # evidence-agent
 
 An agentic question-answering system over the multivariate time-series
-classification literature, in which every answer carries an **evidence
-status** — `supported`, `divergent`, or `missing` — and that status decides
-which tool the agent reaches for next, rather than a fixed
-retrieve-then-answer pipeline.
+classification literature. Every answer carries an **evidence status** —
+`supported`, `divergent`, or `missing` — and that status decides which tool
+the agent reaches for next, instead of a fixed retrieve-then-answer pipeline.
 
-*Built as a task for the L3S postdoc interview, December 2026.*
+*Built for the L3S postdoc interview task, December 2026.*
 
-## Motivation
+## Why this design
 
 Reported results in deep learning for time series are hard to compare across
-papers. A review of 18 influential anomaly-detection papers found recurring
-methodological problems — leakage, modified datasets, unclear baselines — and
-showed that reported relative performance is not easy to reproduce. In
-forecasting, inconsistent test setups and biased comparisons have been
-documented as obstacles to fair assessment.
+papers: leakage, modified datasets and unclear baselines mean reported
+relative performance is not easy to reproduce. A question-answering system
+over this literature therefore has to handle three cases, not one: evidence
+that supports an answer, evidence that is absent (abstain), and evidence
+that disagrees with itself (report the range). Most RAG systems answer
+fluently in all three. This one is built to tell them apart.
 
-A question-answering system over this literature therefore has to handle
-three cases, not one:
-
-- evidence that supports an answer,
-- evidence that is **absent**, where the honest response is to abstain,
-- evidence that **disagrees with itself**, where the honest response is to
-  report the range rather than pick a number.
-
-Most retrieval-augmented systems answer fluently in all three cases. This one
-is built to tell them apart.
-
-## Install
+## Install and run
 
 ```bash
 python3.14 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-```
 
-Local models, via [Ollama](https://ollama.com):
-
-```bash
 ollama pull qwen2.5:7b        # agent and claim extraction
 ollama pull qwen2.5vl:3b      # reading figures
 ```
 
-Open-weights models throughout: no API keys, and the whole pipeline is
-reproducible offline once the corpus is downloaded.
-
-## Run
-
 ```bash
-python collect.py --out data --per-query 15      # find and download papers
-python ingest.py  --data data                    # PDFs -> chunks, tables, figures
-python index.py   --data data --build            # BM25 + dense index
-python claims.py  --data data --extract          # tables -> structured claims
-python claims.py  --data data --report           # conflicts and divergence
+python collect.py  --out data --per-query 15   # find and download papers
+python ingest.py   --data data                 # PDFs -> chunks, tables, figures
+python index.py    --data data --build         # BM25 + dense index
+python claims.py   --data data --extract       # tables -> structured claims
+python agent.py    "What accuracy is reported on the EthanolLevel dataset?"
+python evaluate.py --questions questions.yaml --out data/evaluation.json
 ```
 
 Each stage has a check on its output:
 
 ```bash
-python check_data.py --data data --stage collection
-python check_data.py --data data --stage ingestion
-python check_data.py --data data --stage index
-python check_data.py --data data --stage claims
+python sanity_check.py --data data --stage all
+# stages: collection | ingestion | index | claims | tools | agent | all
 ```
+
+Open-weights models throughout, run locally with Ollama. The sizes are set
+by the hardware this was built on (a MacBook Air): a 7B text model and a 3B
+vision model are what fit. No API keys.
+
+## Architecture
+
+```
+collect.py   arXiv search -> 88 PDFs + provenance manifest
+ingest.py    column-aware text, tables, figure/table crops
+index.py     BM25 + dense embeddings, fused by reciprocal rank
+claims.py    results tables -> (method, dataset, metric, value)
+tools.py     retrieve_text, query_claims, inspect_figure, run_python,
+             search_literature
+agent.py     tool-calling loop; three systems share it for comparison
+verify.py    evidence status, and a mechanical audit of every citation
+```
+
+**Hybrid retrieval.** BM25 matches exact model names like `MiniRocket`;
+dense retrieval matches paraphrase. Fusion is rank-based, so the
+incomparable scales of BM25 scores and cosine similarity need no
+calibration. Results are capped at two chunks per paper — without the cap
+one paper filled three of five slots, and detecting that two papers disagree
+requires evidence from two papers.
+
+**Structured claims.** Results tables are read into
+(method, dataset, metric, value) records by a single local-model call per
+table, behind several validation layers. Once numbers are structured, "do
+these papers agree?" is a query rather than a reading task.
+
+**Agent type.** A function-calling agent with runtime control flow:
+ReAct-class, but the reasoning is implicit in the tool call rather than
+verbalised. With the evidence verifier wired in it belongs to the
+Corrective-RAG family — a lightweight evaluator grades the evidence and
+triggers a corrective action. The difference from the `fixed_rag` baseline
+is where control flow is decided: a pipeline runs a predetermined sequence,
+this decides at runtime from what the previous step returned.
+
+**Verification is mechanical.** No model judges another model's output. A
+citation is checked by looking for the cited paper and page among the
+records actually retrieved, and a reported value by looking for it in those
+records. A judge drawn from the same family as the generator would share its
+failure modes.
 
 ## Corpus
 
-88 papers from arXiv, 2017–2026, collected with six queries covering
-multivariate time-series classification, anomaly detection, benchmarking,
-interpretability, and the UEA/UCR archives. `data/collection_meta.json`
-records the queries, the date and the per-query hit counts;
-`data/papers.json` records which paper each query found, so the corpus can
-be rebuilt exactly.
+88 arXiv papers, 2017–2026, from six queries covering multivariate time
+series classification, anomaly detection, benchmarking, interpretability and
+the UEA/UCR archives. `data/collection_meta.json` records the queries and
+per-query hit counts; `data/papers.json` records which query found each
+paper, so the corpus rebuilds exactly.
 
 | | |
 |---|---|
 | Papers | 88 |
-| Text chunks | ~6,400 (~5,500 indexed) |
+| Text chunks | 6,006 (4,855 indexed, 19% filtered) |
 | Tables | 361 |
-| Figure and table images | ~1,000 |
-| Structured claims | ~1,050 |
+| Figure and table crops | 1,021 |
+| Structured claims | 1,307 (from 3,195 extracted; 59% rejected) |
 
-## Architecture
+PDFs are not committed. `data/papers.json`, `data/collection_meta.json` and
+`data/claims.db` are, so the corpus can be rebuilt and the agent can be run
+without re-extracting.
 
-### Retrieval: hybrid, fused by rank
+## Evaluation
 
-BM25 and dense embeddings are run separately and merged with reciprocal rank
-fusion. Scientific text needs both: BM25 matches exact model names like
-`MiniRocket`, dense retrieval matches paraphrase such as
-"channel-independent" against "per-variate". Fusion is rank-based, so the
-incomparable scales of BM25 scores and cosine similarities need no
-calibration.
+Eight gold questions in three classes — answerable, divergent, unanswerable
+— written against the claim store before any system was run, never from
+what a system replied. Three systems share one model, one base prompt and
+one cache:
 
-Three filters keep text out of the index: reference sections (12% of chunks —
-a query for a method name would otherwise match fifty citation strings),
-chunks whose word spacing was lost in PDF extraction (unmatchable by BM25 and
-meaningless to the embedder), and chunks under five words.
+- `llm_only` — no tools, no retrieval
+- `fixed_rag` — one forced text retrieval, then answer
+- `agent` — chooses its own tools
 
-Results are capped at two chunks per paper. Without the cap, one paper filled
-three of five slots: its sections repeat its own terminology and rank
-together. Detecting that two papers disagree requires evidence from two
-papers, so a top-k dominated by one source cannot surface a disagreement
-however relevant it is.
+| system | normal | hold-out | evidence recall | unsupported / value sentences |
+|---|---|---|---|---|
+| `agent` | **8/8** | 4/8 | **1.00** | **0/13** |
+| `fixed_rag` | 4/8 | 4/8 | 0.00 | 0/2 |
+| `llm_only` | 4/8 | 4/8 | 0.00 | 0/0 |
 
-### Structured claims
+*Hold-out* hides the papers holding the answer from every tool, so
+abstention can be measured. *Evidence recall* is the fraction of gold papers
+appearing in the retrieved evidence, over the four numeric questions.
 
-Results tables are read into (method, dataset, metric, value) records. Once
-numbers are structured, "do these papers agree?" is a query rather than a
-reading task.
+**Text retrieval never returned the paper holding the tabulated answer**
+(recall 0.00 on all four numeric questions), while the structured claim
+store found it every time. The values live in results grids, which rank
+poorly as prose.
 
-Extraction is a single local-model call per table, not a trained pipeline.
-The established approach, AxCell, is four supervised components; this is the
-cheap version, so its error modes are measured rather than assumed.‚
+**The two baselines tie at 4/8 for different reasons.** `llm_only` abstains
+on all eight; `fixed_rag` abstains on the answerable questions and answers
+the divergent one confidently. The unanswerable class does not discriminate
+— all three systems score 4/4 — and is only meaningful read against the
+answerable column.
 
-## Reproducibility
+**No memorisation leak.** The agent drops from 8/8 to exactly 4/8 under
+hold-out, abstaining on every numeric question. All three systems abstained
+on CIFAR-10 accuracy, a widely published number, with the full corpus
+available.
 
-- Python 3.14, dependencies pinned from a verified install (`pip freeze`).
-- PDFs are not committed; `data/papers.json` and
-  `data/collection_meta.json` are, so the corpus rebuilds by rerunning
-  `collect.py`.
-- Every model call is cached on disk, keyed by prompt hash, so a long run is
-  restartable and results are reproducible without re-generation.
-- Open-weights models only.
+**Zero fabricated citations** across 13 value-bearing sentences, verified
+mechanically.
+
+## Example outputs
+
+**Divergent evidence — the agent reports an attributed range.**
+
+> The reported accuracies on the EthanolLevel dataset range from 0.2600 to
+> 0.8700. These values come from different papers and methods as follows:
+> 0.8700 from TNC (2406.14456v1 p9), 0.8400 from SC ResNet50 (1909.09149v1
+> p10), …
+
+**The same question, `fixed_rag`** — and the reason sentence-level
+verification is not enough:
+
+> The accuracy reported on the EthanolLevel dataset is 11.32% better than
+> LITE, as mentioned in (2409.02869v2 p12). However, this seems to be a
+> difference in accuracy rather than the absolute accuracy.
+
+A relative improvement reported as an absolute accuracy. The number is real,
+the citation resolves, and the audit scores the sentence `supported`. Only
+the evidence status over the structured store catches that the question was
+not answered.
+
+**Missing evidence — the agent abstains rather than recalling.**
+
+> The indexed corpus does not answer what accuracy is reported on the
+> PenDigits dataset.
+
+(produced under hold-out, with the gold papers hidden from every tool)
+
+## Limitations
+
+- **"Divergence" is not validated as a construct.** Claims are grouped by
+  (dataset, metric) across methods, so legitimate method variation and
+  genuine disagreement are not distinguished. Automated extraction can also
+  map different quantities onto the same metric name, so grouped claims are
+  not guaranteed commensurable.
+- **The gold standard is partly circular.** Gold values for numeric
+  questions come from the same extractor the agent queries, so those
+  questions measure internal consistency as much as correctness.
+- **Extraction coverage is the binding limit.** Only 11 of 88 papers
+  produced claims, and 59% of extracted claims were rejected. The rejection
+  is not random: hand-written dataset and method vocabularies decide what
+  survives, so the claim store is a subsample selected by that vocabulary.
+  Method strings in answers show the residue — merged column headers,
+  unstripped citation markers.
+- **Tool-argument fabrication.** On one question the agent filled in a
+  dataset and metric the question never mentioned, checked that one cell,
+  and abstained. The abstention was correct; the justification did not
+  support it, and the scorer counted it correct.
+- **The corrective route is only half demonstrated.** The `missing` status
+  reliably produces abstention, with wording traceable to the injected
+  instruction. It never routed to `search_literature` on real data.
+- **Abstention is detected crudely** — an answer reporting no number counts
+  as an abstention, so vague prose is over-counted.
+- **n = 8.** No confidence intervals, no significance. These are
+  demonstrated failure modes, not a performance comparison.
+- **One arXiv query** (`UEA archive OR UCR archive`) was added after an
+  initial run showed no cross-paper overlap, so the corpus is partly
+  selected on an observed outcome.
+- `run_python` restricts input by source inspection. It is not a sandbox.
 
 ## Use of AI coding assistants
 
-The code was written in dialogue with an AI assistant: I set the design and
+The code was written in dialogue with an AI assistant. I set the design and
 the research framing, reviewed every change, and ran and diagnosed each
-stage myself. Most of the fixes listed under Findings came from inspecting
-real output and tracing the failure, not from the first draft — including
-the column-interleaving problem, which no automated check caught, and the
-metric-matching bug that was silently discarding every extracted claim.
-
-## Still to do
-
-- `tools.py`, `agent.py`, `verify.py` — the tool-calling loop and the
-  evidence verifier
-- `questions.yaml` — the gold question set: answerable, unanswerable,
-  divergent
-- `evaluate.py` — three systems (no retrieval, fixed RAG, full agent) across
-  the three question classes, plus the evidence hold-out test
+stage myself. The decisive fixes came from inspecting real output, not from
+a first draft: two-column interleaving that no automated check caught; a
+metric-matching bug silently discarding every extracted claim; a retry
+prompt that induced fabricated claims; a placeholder in the agent's system
+prompt that the model copied literally, making every citation unusable while
+every metric still passed; and a hold-out test that leaked the answer
+through a summary line, caught by the citation audit. `NOTES.md` is the
+working journal of those.
