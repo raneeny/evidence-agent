@@ -1,11 +1,23 @@
 """
-Sanity checks for each pipeline stage.
+Sanity checks for every pipeline stage.
 
 Not a test suite -- a quick way to see whether a stage produced something
-usable before building the next stage on top of it.
+usable before building the next stage on top of it. A test asks "is the
+code correct?"; these ask "is the output usable?", and those fail
+independently: download_pdf can behave perfectly and still save an HTML
+error page.
+
+Prints rather than asserts, because several of these numbers are not
+automatically good or bad. Two duplicate ids might be fine; twenty means
+something is broken.
 
 Run:
-    python check_data.py --data data
+    python sanity_check.py --data data --stage collection
+    python sanity_check.py --data data --stage ingestion
+    python sanity_check.py --data data --stage index
+    python sanity_check.py --data data --stage claims
+    python sanity_check.py --data data --stage tools
+    python sanity_check.py --data data --stage all
 """
 
 import argparse
@@ -13,8 +25,9 @@ import collections
 import json
 import os
 import re
+import time
 
-import collect  # for base_id, so both files agree on what a duplicate is
+import collect  # for base_id, so this file and collect.py agree on duplicates
 
 
 def load(data_dir, name):
@@ -317,22 +330,150 @@ def check_claims(data_dir):
     if comparable < 10:
         print("   too few for cross-paper conflicts -- broaden BENCHMARK_HINTS")
 
+# ---------------------------------------------------------------- tools
+# `tools` is imported inside the function: importing it loads the
+# retrieval index and the embedding model, which the other stages do not
+# need and should not wait for.
+
+def show_tool(name, result, expect_evidence=True):
+    """Print one tool's outcome and say whether it looks usable."""
+    text = result.get("text", "")
+    evidence = result.get("evidence", [])
+
+    ok = bool(text)
+    if expect_evidence and not evidence:
+        ok = False
+
+    print(f"  {'ok  ' if ok else 'EMPTY'} {name:22} "
+          f"{len(text):5} chars, {len(evidence)} evidence")
+    # Up to three lines: inspect_figure returns the caption and the
+    # vision model's reading on separate lines, and both need judging.
+    for line in text.split("\n")[:3]:
+        print(f"        {line[:110]}")
+    return ok
+
+
+def check_tools(data_dir="data"):
+    # Imported here, not at module level: importing tools loads the
+    # retrieval index and the embedding model, which the other stages do
+    # not need and should not wait for.
+    import tools
+
+    results = {}
+
+    print("retrieval")
+    started = time.time()
+    results["retrieve_text"] = show_tool(
+        "retrieve_text",
+        tools.retrieve_text("what accuracy does MiniRocket reach on UEA",
+                            data_dir),
+    )
+    print(f"        {time.time() - started:.1f}s "
+          f"(includes loading the index and embedding model)")
+
+    print("\nclaim store")
+    results["query_claims/dataset"] = show_tool(
+        "query_claims dataset",
+        tools.query_claims(data_dir, dataset="PenDigits"),
+    )
+    results["query_claims/alias"] = show_tool(
+        "query_claims alias",
+        tools.query_claims(data_dir, dataset="ArabicDigits", method="IT"),
+        expect_evidence=False,   # may legitimately be absent
+    )
+    results["query_claims/absent"] = show_tool(
+        "query_claims absent",
+        tools.query_claims(data_dir, dataset="NoSuchDataset"),
+        expect_evidence=False,   # absence is the correct answer here
+    )
+
+    print("\ncomputation")
+    results["run_python"] = show_tool(
+        "run_python",
+        tools.run_python(
+            "vals = [r['value'] for r in rows if r['metric'] == 'accuracy']\n"
+            "print('accuracy claims:', len(vals))\n"
+            "print('mean:', round(sum(vals) / len(vals), 4))",
+            data_dir,
+        ),
+    )
+    results["run_python/refuses"] = show_tool(
+        "run_python refuses",
+        tools.run_python("import os\nprint(os.listdir('.'))", data_dir),
+        expect_evidence=False,   # refusal carries no evidence
+    )
+
+    print("\nfigures")
+    found = tools.find_figures("accuracy", data_dir)
+    print(f"  {'ok  ' if found else 'EMPTY'} find_figures          "
+          f"{len(found)} caption matches")
+    if found:
+        print(f"        {found[0]['caption'][:100]}")
+
+    started = time.time()
+    results["inspect_figure"] = show_tool(
+        "inspect_figure",
+        tools.inspect_figure("accuracy", "What does this show? One sentence.",
+                             data_dir),
+    )
+    print(f"        {time.time() - started:.1f}s (vision model)")
+
+    print("\nliterature search")
+    results["search_literature"] = show_tool(
+        "search_literature",
+        tools.search_literature("shapelet transform time series", 3),
+    )
+
+    print("\ndispatch")
+    results["call_tool/known"] = show_tool(
+        "call_tool known",
+        tools.call_tool("query_claims", {"dataset": "Epilepsy"}, data_dir),
+    )
+    results["call_tool/unknown"] = show_tool(
+        "call_tool unknown",
+        tools.call_tool("no_such_tool", {}, data_dir),
+        expect_evidence=False,   # an error message, not evidence
+    )
+
+    failed = [name for name, ok in results.items() if not ok]
+    print(f"\n{len(results) - len(failed)}/{len(results)} checks passed")
+    if failed:
+        print(f"failing: {failed}")
+    return results
+
+CHECKS = {
+    "collection": check_collection,
+    "ingestion": check_ingestion,
+    "index": check_index,
+    "claims": check_claims,
+    "tools": check_tools,
+    # add check_agent and check_evaluation here as those stages land
+}
+
+
+def check_all(data_dir):
+    """Run every stage in pipeline order."""
+    for name, check in CHECKS.items():
+        print(f"\n{'=' * 64}\n{name.upper()}\n{'=' * 64}")
+        try:
+            check(data_dir)
+        except Exception as error:
+            # One stage not yet run should not stop the rest.
+            print(f"  could not run: {error.__class__.__name__}: {error}")
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--data", default="data")
     parser.add_argument(
         "--stage",
-        default="collection",
-        choices=["collection", "ingestion", "index", "claims"],
+        default="all",
+        choices=list(CHECKS) + ["all"],
         help="which stage's output to check",
     )
     args = parser.parse_args()
 
-    checks = {
-        "collection": check_collection,
-        "ingestion": check_ingestion,
-        "index": check_index,
-        "claims": check_claims,
-    }
-    checks[args.stage](args.data)
+    if args.stage == "all":
+        check_all(args.data)
+    else:
+        CHECKS[args.stage](args.data)
