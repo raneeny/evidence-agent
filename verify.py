@@ -4,6 +4,15 @@ Nothing here calls a model. The generator is qwen2.5:7b; a judge from the
 same family would share its failure modes, so every check below is string
 and number comparison against the evidence records the agent itself
 returned.
+
+Two jobs:
+
+  verify_answer   - audit a finished answer. Every citation must be readable
+                    and point at a record the agent retrieved; every
+                    reported value must appear in that evidence.
+  evidence_status - grade the evidence gathered so far as supported /
+                    divergent / missing, so the agent loop can choose a
+                    corrective action.
 """
 
 import argparse
@@ -11,8 +20,19 @@ import collections
 import json
 import re
 
-# "(2305.16642v1 p20)" as written by the tools' cite() helper.
-CITE = re.compile(r"\(([0-9]{4}\.[0-9]{4,5}v[0-9]+)\s+p([0-9]+)\)")
+# A citation as the tools' cite() helper writes it. The model sometimes
+# copies the field label into the parentheses, and writes the page with or
+# without a dot, so those shapes are accepted: treating a formatting quirk
+# as a violation would put false alarms into the evaluation.
+CITE = re.compile(
+    r"\(\s*(?:paper[_ ]?id[:=\s]*)?"
+    r"([0-9]{4}\.[0-9]{4,5}v[0-9]+)"
+    r"[,;\s]+p\.?\s*([0-9]+)\s*\)",
+    re.IGNORECASE)
+
+# An arXiv id anywhere. Used twice: to keep an id's digits out of the number
+# extraction, and to notice an id that CITE could not parse.
+ARXIV_ID = re.compile(r"[0-9]{4}\.[0-9]{4,5}v[0-9]+")
 
 # Decimals, and integers carrying a percent sign. Bare integers are ignored
 # on purpose: "16 values", "two papers" and "step 3" are not reported values.
@@ -25,27 +45,42 @@ DIVERGENCE = 0.02     # same spread threshold query_claims uses
 
 
 def sentences(text):
-    """In: answer text. Does: splits on sentence punctuation followed by a
-    capital or a digit. Returns: list of non-empty sentences."""
-    return [part.strip() for part in SENTENCE_END.split(text.strip()) if part.strip()]
-
+    """In: answer text. Does: splits into lines first, so a bulleted list is
+    audited one claim per line, then splits each line on sentence
+    punctuation. Returns: list of non-empty sentences."""
+    found = []
+    for line in text.strip().splitlines():
+        line = line.strip().lstrip("-*• \t").strip()
+        if line:
+            found.extend(part.strip() for part in SENTENCE_END.split(line)
+                         if part.strip())
+    return found
 
 def citations(sentence):
-    """In: one sentence. Does: finds every citation marker in it.
+    """In: one sentence. Does: finds every citation marker it can parse.
     Returns: list of (paper_id, page) with page as an int."""
     return [(paper, int(page)) for paper, page in CITE.findall(sentence)]
 
 
 def strip_citations(sentence):
-    """In: one sentence. Does: removes the citation markers, so the page
-    numbers inside them are not mistaken for reported values.
-    Returns: the sentence without them."""
-    return CITE.sub(" ", sentence)
+    """In: one sentence. Does: removes citation markers, then any arXiv id
+    left over, so neither a page number nor the digits of an id can be read
+    as a reported value. Returns: the cleaned sentence."""
+    return ARXIV_ID.sub(" ", CITE.sub(" ", sentence))
+
+
+def malformed_citation(sentence):
+    """In: one sentence. Does: looks for an arXiv id that CITE could not
+    parse. Returns: True if one is left over, meaning the model wrote a
+    citation in a shape the verifier cannot read - which is not verifiable,
+    so it cannot count as support."""
+    return bool(ARXIV_ID.search(CITE.sub(" ", sentence)))
 
 
 def numbers(sentence):
     """In: one sentence. Does: pulls out the tokens that look like reported
-    values. Returns: list of floats, percent signs stripped."""
+    values, after citations and ids are removed. Returns: list of floats,
+    percent signs stripped."""
     return [float(token.rstrip("%"))
             for token in NUMBER.findall(strip_citations(sentence))]
 
@@ -73,7 +108,7 @@ def evidence_values(evidence):
             text = item.get(key)
             if isinstance(text, str):
                 values.extend(float(token.rstrip("%"))
-                              for token in NUMBER.findall(text))
+                              for token in NUMBER.findall(strip_citations(text)))
     return values
 
 
@@ -90,12 +125,12 @@ def matches(claimed, actual, tolerance=TOLERANCE):
 
 def check_sentence(sentence, pages, values):
     """In: one sentence, the retrieved (paper, page) set, and the evidence
-    numbers. Does: checks that every citation resolves to something the
-    agent retrieved and every reported value appears in the evidence.
-    Returns: dict with the status and the reasons behind it.
+    numbers. Does: checks that every citation is readable and resolves to
+    something retrieved, and that every reported value appears in the
+    evidence. Returns: dict with the status and the reasons behind it.
 
     supported   - cites evidence and nothing failed
-    unsupported - a citation or a value is absent from the evidence
+    unsupported - a citation is unreadable, or a citation or value is absent
     missing     - states a value but cites nothing
     no claim    - prose with no value and no citation
     """
@@ -103,8 +138,9 @@ def check_sentence(sentence, pages, values):
     reported = numbers(sentence)
     bad_cites = [pair for pair in cited if pair not in pages]
     bad_values = [v for v in reported if not any(matches(v, a) for a in values)]
+    unreadable = malformed_citation(sentence)
 
-    if bad_cites or bad_values:
+    if bad_cites or bad_values or unreadable:
         status = "unsupported"
     elif reported and not cited:
         status = "missing"
@@ -115,7 +151,8 @@ def check_sentence(sentence, pages, values):
 
     return {"sentence": sentence, "status": status,
             "citations": cited, "values": reported,
-            "bad_citations": bad_cites, "bad_values": bad_values}
+            "bad_citations": bad_cites, "bad_values": bad_values,
+            "unreadable_citation": unreadable}
 
 
 def verify_answer(answer, evidence):
@@ -129,7 +166,10 @@ def verify_answer(answer, evidence):
 def claim_groups(evidence):
     """In: the evidence list. Does: groups claim records by what they
     measure - (dataset, metric), ignoring method. Returns: dict of that key
-    to the list of values reported for it."""
+    to the list of values reported for it.
+
+    Text-chunk evidence has none of these fields, so it produces no groups.
+    That is why evidence_status cannot grade a text-only system."""
     groups = collections.defaultdict(list)
     for item in evidence:
         dataset, metric, value = item.get("dataset"), item.get("metric"), item.get("value")
@@ -145,7 +185,8 @@ def evidence_status(evidence, spread=DIVERGENCE):
     missing   - nothing was retrieved
     divergent - some (dataset, metric) carries values more than `spread`
                 apart, so no single number answers the question
-    supported - evidence exists and does not disagree with itself
+    supported - evidence exists and nothing checkable disagrees with itself.
+                Over text-only evidence this is vacuous, not a verification.
     """
     if not evidence:
         return "missing"
@@ -184,8 +225,9 @@ def main():
     with open(args.run) as handle:
         result = json.load(handle)
 
-    rows, counts = verify_answer(result.get("answer", ""), result.get("evidence", []))
-    status, message = correction(result.get("evidence", []))
+    evidence = result.get("evidence", [])
+    rows, counts = verify_answer(result.get("answer", ""), evidence)
+    status, message = correction(evidence)
 
     print(f"evidence status: {status}")
     if message:
@@ -194,6 +236,8 @@ def main():
 
     for row in rows:
         print(f"[{row['status']}] {row['sentence'][:90]}")
+        if row["unreadable_citation"]:
+            print("    citation in an unreadable format")
         for paper, page in row["bad_citations"]:
             print(f"    citation not in evidence: {paper} p{page}")
         for value in row["bad_values"]:

@@ -119,12 +119,11 @@ def result(question, answer, evidence, trace, steps):
 def run(question, cache_dir=None, max_steps=MAX_STEPS):
     """In: a question, a cache directory, a step budget. Does: lets the
     model call tools until it answers or the budget runs out, grading the
-    evidence after every step and injecting a correction when it is missing
+    evidence after every step and correcting it when the evidence is missing
     or divergent. Returns: the standard result dict.
 
     An empty answer means the agent never produced one, which is a different
-    failure from producing a wrong one, so the evaluation must not score it
-    as an attempt."""
+    failure from producing a wrong one, so it is not scored as an attempt."""
     messages = [{"role": "system", "content": SYSTEM},
                 {"role": "user", "content": question}]
     evidence, trace, nudged = [], [], set()
@@ -133,36 +132,43 @@ def run(question, cache_dir=None, max_steps=MAX_STEPS):
         reply = chat(messages, tools.SCHEMAS, cache_dir)
         requested = tool_requests(reply)
 
-        if not requested:
-            answer = (reply.get("content") or "").strip()
+        if requested:
+            messages.append(reply)
+            for name, arguments in requested:
+                called = tools.call_tool(name, arguments)
+                trace.append({"step": step + 1, "tool": name, "arguments": arguments})
+                evidence.extend(called["evidence"])
+                messages.append({"role": "tool", "name": name,
+                                 "content": called["text"]})
+
+            # The corrective step. Appended to the last tool result, not sent
+            # as a new user turn: inserting a user turn between the tool
+            # result and the model's reply breaks the chat template's
+            # assistant -> tool -> assistant sequence, and the model then
+            # returned neither a tool call nor any text.
+            status, nudge = verify.correction(evidence)
+            if nudge and status not in nudged:
+                nudged.add(status)
+                messages[-1]["content"] += f"\n\n[evidence check: {status}] {nudge}"
+                trace.append({"step": step + 1, "correction": status})
+            continue
+
+        answer = (reply.get("content") or "").strip()
+        if answer:
             return result(question, answer, evidence, trace, step + 1)
 
-        messages.append(reply)
-        for name, arguments in requested:
-            called = tools.call_tool(name, arguments)
-            trace.append({"step": step + 1, "tool": name, "arguments": arguments})
-            evidence.extend(called["evidence"])
-            messages.append({"role": "tool", "name": name,
-                             "content": called["text"]})
+        # Neither a tool call nor any text. Silence is not an answer: record
+        # it and spend a step asking plainly.
+        trace.append({"step": step + 1, "correction": "empty reply"})
+        messages.append({"role": "user",
+                         "content": "Give your final answer now, as plain text."})
 
-        # The corrective step. The status comes from the evidence records,
-        # not from the model's opinion of them. Each status is injected at
-        # most once, so a stubbornly divergent question cannot eat the budget.
-        status, nudge = verify.correction(evidence)
-        if nudge and status not in nudged:
-            nudged.add(status)
-            messages.append({"role": "user", "content": nudge})
-            trace.append({"step": step + 1, "correction": status})
-
-    # Budget exhausted. Ask once more with tools forbidden, so the model has
-    # to commit. If it still wants a tool, or says nothing, there is no answer.
     final = chat(messages, None, cache_dir)
     answer = (final.get("content") or "").strip()
     if final.get("tool_calls") or not answer:
         answer = ""
     trace.append({"step": max_steps, "correction": "step limit reached"})
     return result(question, answer, evidence, trace, max_steps)
-
 
 def answer_llm_only(question, cache_dir=None):
     """In: a question. Does: asks the model with no tools and no documents.

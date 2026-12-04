@@ -440,6 +440,7 @@ def check_tools(data_dir="data"):
     if failed:
         print(f"failing: {failed}")
     return results
+
 def check_agent(data):
     """Logic checks for verify.py. No model, no index, no data directory -
     the `data` argument is accepted only so every check has one signature."""
@@ -483,6 +484,19 @@ def check_agent(data):
          bool(verify.correction([])[1]), True),
         ("supported triggers nothing",
          bool(verify.correction(one)[1]), False),
+                 ("paper_id label copied into the citation",
+         status_of("ConvTran reaches 0.9871 (paper_id 2305.16642v1 p20)."), "supported"),
+        ("page written with a dot",
+         status_of("ConvTran reaches 0.9871 (2305.16642v1, p. 20)."), "supported"),
+        ("arXiv id digits not read as a reported value",
+         verify.numbers("ConvTran reaches 0.9871 (paper_id 2305.16642v1 p20)."), [0.9871]),
+        ("unreadable citation shape is not support",
+         status_of("ConvTran reaches 0.9871 [2305.16642v1 page 20]."), "unsupported"),
+        ("text-only evidence can never grade divergent",
+         verify.evidence_status([{"paper_id": "2611.31525v1", "page": 26,
+                                  "text": "accuracy 83.46"}]), "supported"),
+                                          ("a bulleted list is one claim per line",
+         len(verify.sentences("Values vary.\n- 0.9871 from ConvTran\n- 0.2170 from GE/NP")), 3),
     ]
 
     passed = 0
