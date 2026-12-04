@@ -84,6 +84,20 @@ python candidates.py --data data --kind divergent --exclude 2511.02152v2
 ```
 
 ## Architecture
+```mermaid
+flowchart LR
+    A["arXiv API<br/>6 queries x 15"] -->|collect.py| B["88 PDFs<br/>+ provenance manifest"]
+    B -->|ingest.py| C["6,006 text chunks<br/>180 words / 40 overlap"]
+    B -->|ingest.py| D["361 tables"]
+    B -->|ingest.py| E["1,021 figure and<br/>table crops"]
+    C -->|index.py| F["BM25 + bge-small<br/>4,855 indexed, RRF k=60"]
+    D -->|claims.py| G["claims.db<br/>1,307 claims"]
+    F --> H["tools.py"]
+    G --> H
+    E --> H
+    H --> I["agent.py"]
+    I --> J["verify.py"]
+```
 
 ```
 collect.py       arXiv search -> 88 PDFs + provenance manifest
@@ -203,6 +217,19 @@ attribute each value. `run_python` blocks `import`, `open`, `eval`, `exec`,
 limitation, not claimed as security.
 
 ### The agent
+```mermaid
+flowchart TD
+    Q["question"] --> M["qwen2.5:7b<br/>function calling, temp 0, max 6 steps"]
+    M -->|"tool call"| T["retrieve_text · query_claims · inspect_figure<br/>run_python · search_literature<br/>each returns text + evidence records"]
+    T --> S{"evidence_status<br/>computed from the records,<br/>not from the model"}
+    S -->|"missing"| N1["inject: search further,<br/>or say the corpus does not answer"]
+    S -->|"divergent"| N2["inject: report the range,<br/>attribute each value"]
+    S -->|"supported"| M
+    N1 --> M
+    N2 --> M
+    M -->|"no tool call"| A["answer"]
+    A --> V["verify.py<br/>every citation and value checked<br/>against the retrieved records"]
+```
 
 A function-calling loop: `qwen2.5:7b` at temperature 0, five tool schemas,
 six steps maximum. Reasoning is implicit in the tool call rather than
