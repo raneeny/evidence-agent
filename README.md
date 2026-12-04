@@ -15,6 +15,16 @@ cases, not one: evidence that supports an answer, evidence that is absent
 
 *Built for the L3S postdoc interview task, December 2026.*
 
+## Deliverables
+
+| asked for | where |
+|---|---|
+| Working code | this repository; `python agent.py "..."` after Install and Run |
+| How to run it | [Install](#install) and [Run](#run) |
+| Architecture and design choices | [Architecture](#architecture) |
+| Example questions and outputs | [Example outputs](#example-outputs) |
+| Evaluation results | [Evaluation](#evaluation) and [Data analysis](#data-analysis-what-the-spread-is-made-of) |
+
 ## Install
 
 ```bash
@@ -87,7 +97,7 @@ verify.py        evidence status, and a mechanical audit of every citation
 candidates.py    gold-question stubs generated from the claim store
 evaluate.py      four systems x three question classes, normal and hold-out
 analysis.py      variance decomposition and a paper-grouped regression
-sanity_check.py  per-stage checks, including 21 cases for the verifier
+sanity_check.py  per-stage checks, including 22 cases for the verifier
 ```
 
 ### Collection
@@ -405,26 +415,6 @@ the reading are returned as separate labelled fields, the reading is never
 cited as a value, and the citation audit would reject it anyway. Figures
 identify *what* a table reports; numbers come from `query_claims`.
 
-## Reproducibility
-
-- **Python 3.14.** `requirements.txt` holds minimum version bounds rather
-  than exact pins, so pip can pick releases with Python 3.14 wheels; pinning
-  exact versions first caused source builds to fail.
-- **Every model call is cached on disk**, keyed by a hash of the complete
-  prompt, so long runs are restartable and changing a prompt invalidates its
-  own cache — stale replies from an earlier prompt version cannot be reused.
-- **Temperature 0** for the agent; fixed seed in `candidates.py`;
-  `GroupKFold` is deterministic. Re-running the evaluation or the analysis on
-  the same data gives the same numbers.
-- **Committed:** `data/papers.json`, `data/collection_meta.json`,
-  `data/claims.db` (so the agent runs without a one-hour extraction),
-  `questions.yaml`, and the evaluation and analysis outputs. PDFs, chunks,
-  crops and the index are not committed; they rebuild from `papers.json`.
-- **Not reproducible:** arXiv search results change over time, so
-  `collect.py` will not return the same 88 papers. `papers.json` is the
-  record of the corpus used; the search itself cannot be replayed.
-- **Each stage has a check** (`sanity_check.py`), including 21 verifier cases
-  that run without a model or an index.
 
 ## Limitations
 

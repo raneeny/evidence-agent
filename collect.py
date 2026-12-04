@@ -177,6 +177,31 @@ def download_pdf(paper, pdf_dir):
         f.write(response.content)
     return path
 
+def collect_from_manifest(out_dir):
+    """In: the data directory. Does: re-downloads exactly the papers listed
+    in papers.json, instead of searching arXiv again. Returns: the records.
+
+    arXiv search results change over time, so re-running the search builds a
+    different corpus. This is what makes the recorded corpus rebuildable."""
+    with open(os.path.join(out_dir, "papers.json")) as f:
+        papers = json.load(f)
+
+    pdf_dir = os.path.join(out_dir, "pdfs")
+    os.makedirs(pdf_dir, exist_ok=True)
+
+    kept, failed = [], []
+    for n, paper in enumerate(papers, 1):
+        try:
+            paper["pdf_path"] = download_pdf(paper, pdf_dir)
+            kept.append(paper)
+            print(f"  {n:3d}/{len(papers)} ok   {paper['arxiv_id']}")
+        except Exception as error:
+            failed.append(paper["arxiv_id"])
+            print(f"  {n:3d}/{len(papers)} fail {paper['arxiv_id']}: {error}")
+        time.sleep(1)
+
+    print(f"\n{len(kept)} downloaded, {len(failed)} failed")
+    return kept
 
 def write_manifest(out_dir, queries, per_query, per_query_hits, n_unique, kept):
     """Record how this corpus was produced.
@@ -238,6 +263,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default="data")
     parser.add_argument("--per-query", type=int, default=15)
+    parser.add_argument("--from-manifest", action="store_true",
+                        help="re-download the papers in papers.json instead "
+                             "of searching arXiv again")
     args = parser.parse_args()
 
-    collect(QUERIES, args.per_query, args.out)
+    if args.from_manifest:
+        collect_from_manifest(args.out)
+    else:
+        collect(QUERIES, args.per_query, args.out)   # your existing line
