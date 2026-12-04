@@ -547,7 +547,7 @@ def parse_value(raw):
         return float(text)
     except ValueError:
         return None
-
+    
 
 def to_fraction(value, metric):
     """Put bounded metrics on one scale.
@@ -556,7 +556,8 @@ def to_fraction(value, metric):
     raw, every such pair looks like a huge disagreement -- this is the
     single most important normalisation in the file.
     """
-    if metric in BOUNDED_METRICS and value > 1.0:
+
+    if metric in BOUNDED_METRICS and not 0 <= value <= BOUNDED_MAX:
         return value / 100.0
     return value
 

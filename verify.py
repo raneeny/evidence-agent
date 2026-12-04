@@ -122,17 +122,17 @@ def matches(claimed, actual, tolerance=TOLERANCE):
             return True
     return False
 
-
 def check_sentence(sentence, pages, values):
     """In: one sentence, the retrieved (paper, page) set, and the evidence
     numbers. Does: checks that every citation is readable and resolves to
     something retrieved, and that every reported value appears in the
     evidence. Returns: dict with the status and the reasons behind it.
 
-    supported   - cites evidence and nothing failed
-    unsupported - a citation is unreadable, or a citation or value is absent
-    missing     - states a value but cites nothing
-    no claim    - prose with no value and no citation
+    supported    - cites evidence and nothing failed
+    unsupported  - a citation is unreadable, or a citation or value is absent
+    unattributed - states a value that traces to the evidence, but cites
+                   nothing in this sentence
+    no claim     - prose with no value and no citation
     """
     cited = citations(sentence)
     reported = numbers(sentence)
@@ -143,7 +143,7 @@ def check_sentence(sentence, pages, values):
     if bad_cites or bad_values or unreadable:
         status = "unsupported"
     elif reported and not cited:
-        status = "missing"
+        status = "unattributed"
     elif cited:
         status = "supported"
     else:
@@ -153,7 +153,6 @@ def check_sentence(sentence, pages, values):
             "citations": cited, "values": reported,
             "bad_citations": bad_cites, "bad_values": bad_values,
             "unreadable_citation": unreadable}
-
 
 def verify_answer(answer, evidence):
     """In: a finished answer and the evidence the agent gathered. Does: runs

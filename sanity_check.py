@@ -474,7 +474,7 @@ def check_agent(data):
         ("fabricated value",
          status_of("ConvTran reaches 0.7500 (2305.16642v1 p20)."), "unsupported"),
         ("value with no citation",
-         status_of("Accuracy is about 0.9871."), "missing"),
+         status_of("Accuracy is about 0.9871."), "unattributed"),
         ("prose with no claim",
          status_of("The corpus covers several archives."), "no claim"),
         ("no evidence at all", verify.evidence_status([]), "missing"),
@@ -497,6 +497,8 @@ def check_agent(data):
                                   "text": "accuracy 83.46"}]), "supported"),
                                           ("a bulleted list is one claim per line",
          len(verify.sentences("Values vary.\n- 0.9871 from ConvTran\n- 0.2170 from GE/NP")), 3),
+            ("value with no citation",
+         status_of("Accuracy is about 0.9871."), "unattributed"),
     ]
 
     passed = 0

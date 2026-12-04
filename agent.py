@@ -28,13 +28,20 @@ ENDPOINT = "http://localhost:11434/api/chat"
 MAX_STEPS = 6
 TIMEOUT = 300
 
+# Rule 2 is written as an instruction to copy, not as a template to fill in.
+# An earlier version read "(paper_id pNN)" and the model copied the words
+# "paper_id" literally into every citation, which made the answers
+# unciteable while every automated metric still passed.
 SYSTEM = """You answer questions about a corpus of time series classification papers.
 
 Rules:
 1. Answer only from what the tools return. You have no other knowledge of
    this corpus.
-2. Every number you report must carry its source as (paper_id pNN), copied
-   from the tool output. Never write a citation the tool did not give you.
+2. Every number you report must carry its source in parentheses, copied
+   character for character from the tool's line. The tool prints it as
+   (2305.16642v1 p20), so you write (2305.16642v1 p20). Never write the
+   words paper_id, dataset or metric in an answer, and never write a
+   citation the tool did not print.
 3. If the evidence gives different values for the same dataset and metric,
    report the range and attribute each value to its own paper and method.
    Do not pick one number and present it as the answer.
@@ -51,15 +58,17 @@ and that you are reporting it from memory."""
 
 FIXED_RAG_SYSTEM = """You answer questions using only the passages provided.
 
-Every number you report must carry its source as (paper_id pNN), copied from
-the passages. If the passages do not contain the answer, say so. Do not use
-knowledge from outside the passages."""
+Every number you report must carry its source in parentheses, copied
+character for character from the passage, as in (2305.16642v1 p20). Never
+write the word paper_id. If the passages do not contain the answer, say so.
+Do not use knowledge from outside the passages."""
 
 
 def cache_key(messages, model):
     """In: the message list and the model name. Does: hashes them together.
     Returns: a short stable string, so an identical conversation is read
-    from disk instead of re-run."""
+    from disk instead of re-run. Because the system prompt is part of the
+    key, changing a prompt invalidates its cache entries automatically."""
     blob = json.dumps({"model": model, "messages": messages}, sort_keys=True)
     return hashlib.sha256(blob.encode()).hexdigest()[:16]
 
@@ -169,6 +178,7 @@ def run(question, cache_dir=None, max_steps=MAX_STEPS):
         answer = ""
     trace.append({"step": max_steps, "correction": "step limit reached"})
     return result(question, answer, evidence, trace, max_steps)
+
 
 def answer_llm_only(question, cache_dir=None):
     """In: a question. Does: asks the model with no tools and no documents.
