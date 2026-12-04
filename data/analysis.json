@@ -1,0 +1,16 @@
+{
+  "claims": 1236,
+  "papers": 9,
+  "datasets": 139,
+  "methods": 59,
+  "sd": 0.2327531457606316,
+  "sd_within_dataset": 0.12385434679761662,
+  "eta_dataset": 0.7168403364237544,
+  "eta_method": 0.09048416142000447,
+  "eta_method_within_dataset": 0.14739362204799092,
+  "held_out_r2": {
+    "dataset only": 0.027542534830680143,
+    "method only": -0.03982696249312423,
+    "dataset + method": 0.025416419271418578
+  }
+}
