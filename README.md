@@ -16,9 +16,6 @@ question-answering system needs to handle three cases, not one:
 2. The evidence is missing. Say so. Do not guess.
 3. The evidence disagrees with itself. Give the range, not one number.
 
-Most RAG systems answer fluently in all three cases. This one is built to
-tell them apart.
-
 *Built for the L3S postdoc interview task, December 2026.*
 
 ## Deliverables
