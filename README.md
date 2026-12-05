@@ -118,7 +118,7 @@ sanity_check.py  per-stage checks, including 22 cases for the verifier
 
 Six arXiv API queries covering multivariate classification, anomaly
 detection, benchmarking, interpretability and the UEA/UCR archives, 15 hits
-each. Downloads are idempotent; HTTP failures retry at 3s and 6s but 404s do
+each. Downloading a file again does not change the outcome; HTTP failures retry at 3s and 6s but 404s do
 not (a `requests.Response` is falsy on an error status, so the obvious
 `if error.response` retried every 404 three times — it has to be
 `is not None`). `papers.json` records which query found each paper, so the
