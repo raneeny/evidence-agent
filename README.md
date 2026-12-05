@@ -80,7 +80,7 @@ Per-stage checks, and gold-question candidates from the store:
 ```bash
 python sanity_check.py --data data --stage all
 # stages: collection | ingestion | index | claims | tools | agent | all
-python candidates.py --data data --kind divergent --exclude 2511.02152v2
+python candidates.py --data data --kind divergent 
 ```
 
 ## Architecture
