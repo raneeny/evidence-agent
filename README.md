@@ -487,20 +487,25 @@ All four share one model, one base prompt and one cache.
 |---|---|---|---|---|---|---|---|
 | `agent` | answerable | 3 | 3/3 | 0/3 | 1.00 | 3/3 | 0/3 |
 | `agent` | divergent | 4 | 4/4 | 0/4 | 1.00 | 4/4 | 0/44 |
-| `agent` | prose + figure | 4 | 3/4 | 3/4 | 0.62 | 3/4 | 0/1 |
+| `agent` | prose + figure | 4 | 3/4 | -| 0.62 | 3/4 | 0/1 |
 | `agent` | unanswerable | 4 | 4/4 | 4/4 | – | – | 0/0 |
 | `fixed_claims` | answerable | 3 | 3/3 | 0/3 | 1.00 | 3/3 | 0/3 |
 | `fixed_claims` | divergent | 4 | 4/4 | 0/4 | 1.00 | 4/4 | 0/9 |
-| `fixed_claims` | prose + figure | 4 | 0/4 | 4/4 | 0.00 | 0/4 | 0/0 |
+| `fixed_claims` | prose + figure | 4 | 0/4 | - | 0.00 | 0/4 | 0/0 |
 | `fixed_claims` | unanswerable | 4 | 4/4 | 4/4 | – | – | 0/0 |
 | `fixed_rag` | answerable | 3 | 0/3 | 3/3 | 0.00 | 0/3 | 0/0 |
 | `fixed_rag` | divergent | 4 | 0/4 | 2/4 | 0.12 | 0/4 | 1/2 |
-| `fixed_rag` | prose + figure | 4 | 3/4 | 4/4 | 1.00 | 2/4 | 0/0 |
+| `fixed_rag` | prose + figure | 4 | 3/4 | - | 1.00 | 2/4 | 0/0 |
 | `fixed_rag` | unanswerable | 4 | 4/4 | 4/4 | – | – | 0/0 |
 | `llm_only` | all classes | 15 | 4/15 | 15/15 | 0.00 | 0/11 | 0/0 |
 
 Totals: `agent` 14/15, `fixed_claims` 11/15, `fixed_rag` 7/15,
 `llm_only` 4/15.
+
+*Abstained* means the answer reports no number. That is the right measure for
+the numeric and unanswerable classes. It is not meaningful for prose and
+figure questions, whose correct answers contain no numbers at all, so those
+cells are marked –. `llm_only` abstains on all fifteen questions.
 
 ### Which tool the agent chose
 
@@ -587,8 +592,7 @@ figure questions. Neither representation is enough on its own.
 
 **The two weakest systems tie on the unanswerable class, for different
 reasons.** `llm_only` abstains on all fifteen questions, so it is honest and
-useless. `fixed_rag` abstains on the numeric ones and answers the divergent
-ones confidently from the wrong source. The per-class rows show the
+useless. `fixed_rag` abstains on all three answerable questions and on two of the four divergent ones. On the other two it answers from the wrong source, and one of those two answers cites evidence it had not retrieved. The per-class rows show the
 difference that the total hides. Abstaining on everything is not
 calibration. It is silence.
 
@@ -887,7 +891,7 @@ limitation, not a security claim.
 
 ## Use of AI coding assistants
 
-The code was written in dialogue with an AI assistant. I set the design and
+The code was written in dialogue with Claude (Anthropic). I set the design and
 the research framing, reviewed every change, and ran and diagnosed every
 stage myself.
 
