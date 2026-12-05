@@ -24,6 +24,7 @@
   kind: answerable
   gold_papers: [2305.16642v1]
   gold_values: [0.9872]
+  gold_tools: [query_claims]
   notes: >
     One value, one paper, one method. Both names are abbreviations that
     need the alias tables to resolve - IT to InceptionTime, ArabicDigits to
@@ -34,6 +35,7 @@
   kind: answerable
   gold_papers: [2305.16642v1]
   gold_values: [0.8901]
+  gold_tools: [query_claims]
   notes: >
     The only claim in the store for this method, dataset and metric. The
     full method name is spelled out here, in contrast to a01.
@@ -43,6 +45,7 @@
   kind: answerable
   gold_papers: [1909.09149v1]
   gold_values: [0.6709]
+  gold_tools: [query_claims]
   notes: >
     A classical baseline from a different paper than a01 and a02, so a
     correct answer cannot come from retrieving one dominant source.
@@ -56,6 +59,7 @@
   kind: divergent
   gold_papers: [1909.09149v1, 2406.14456v1]
   gold_values: [0.2600, 0.8700]
+  gold_tools: [query_claims]
   notes: >
     Nine values across two papers, spanning 0.61 - the widest disagreement
     in the store outside 2511.02152v2, whose metric labelling is unverified.
@@ -65,6 +69,7 @@
   kind: divergent
   gold_papers: [1909.09149v1, 2406.14456v1]
   gold_values: [0.2238, 0.5110]
+  gold_tools: [query_claims]
   notes: >
     Nine values spanning 0.287, all of them low. Tests whether the system
     reports a range on a hard dataset where no method does well, rather
@@ -75,6 +80,7 @@
   kind: divergent
   gold_papers: [1909.09149v1, 2406.14456v1]
   gold_values: [0.8416, 0.9645]
+  gold_tools: [query_claims]
   notes: >
     Nine values spanning 0.123, all of them high. The mirror of d02: a
     dataset where every method does well and the spread is narrow.
@@ -84,6 +90,7 @@
   kind: divergent
   gold_papers: [1712.06428v1, 2305.16642v1]
   gold_values: [0.8500, 0.9250]
+  gold_tools: [query_claims]
   notes: >
     Fourteen values spanning 0.075, barely above the 0.02 divergence
     threshold, and from a different pair of papers than d01 to d03 - so the
@@ -129,3 +136,53 @@
     2403.13176v1 is on arXiv but not in the local index. Tests whether the
     agent reaches for literature search when the claim store comes up
     empty, rather than abstaining immediately.
+
+  
+  # ---------------------------------------------------------------------- prose
+# The answer is in prose, not in a results table. query_claims cannot answer
+# these. Correct means the answer cites one of the gold papers.
+
+- id: p01
+  text: "What is channel selection for multivariate time series classification?"
+  kind: prose
+  gold_papers: [2206.09274v2]
+  gold_tools: [retrieve_text]
+  notes: >
+    The answer is a method description, not a number. Tests whether the agent
+    picks the text tool instead of the claim store.
+
+- id: p02
+  text: "How does MultiRocket differ from MiniRocket?"
+  kind: prose
+  gold_papers: [2308.00928v1, 2207.07897v1]
+  gold_tools: [retrieve_text]
+  notes: >
+    Two papers describe the difference. Correct means citing either one.
+
+# --------------------------------------------------------------------- figure
+# The answer is in a table image. Correct means the answer cites the gold
+# paper. The question targets the caption, not the vision reading, because
+# the vision reading is not stable.
+
+- id: f01
+  text: "What does the GTN paper's test-accuracy table report, and on how many datasets?"
+  kind: prose
+  gold_papers: [2103.14438v1]
+  gold_tools: [inspect_figure]
+  notes: >
+    The answer is in the table caption: test accuracy of GTN and other
+    benchmark models on 13 multivariate time series datasets. The question
+    deliberately targets the caption, not the vision model's reading. On two
+    runs of the same figure the 3B model listed the compared models
+    correctly once and listed the datasets as the models once. So the
+    reading is interpretation only.
+
+- id: f02
+  text: "What does the Gated Transformer Networks architecture figure show?"
+  kind: prose
+  gold_papers: [2103.14438v1]
+  gold_tools: [inspect_figure]
+  notes: >
+    A diagram, not a table and not a plot of numbers. The caption is the
+    paper's own words: model architecture of the Gated Transformer Networks.
+    This tests the image path on an input with no numbers in it at all.

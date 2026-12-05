@@ -494,6 +494,9 @@ def check_agent(data):
          verify.numbers("ConvTran reaches 0.9871 (paper_id 2305.16642v1 p20)."), [0.9871]),
         ("unreadable citation shape is not support",
          status_of("ConvTran reaches 0.9871 [2305.16642v1 page 20]."), "unsupported"),
+        ("a bare paper id beside a real citation is prose",
+         status_of("See Figure 8 of 2305.16642v1, where ConvTran reaches "
+                   "0.9871 (2305.16642v1 p20)."), "supported"),
         ("text-only evidence can never grade divergent",
          verify.evidence_status([{"paper_id": "2611.31525v1", "page": 26,
                                   "text": "accuracy 83.46"}]), "supported"),

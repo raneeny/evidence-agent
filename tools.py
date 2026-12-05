@@ -408,8 +408,11 @@ SCHEMAS = [
         "function": {
             "name": "retrieve_text",
             "description": "Search the indexed papers for passages matching "
-                           "a query. Use this first for any question about "
-                           "what papers say.",
+                           "a query. This is the default tool. Use it for "
+                           "definitions, for how a method works, for what a "
+                           "paper does or claims, and for any question that "
+                           "is not asking for a reported number. If no other "
+                           "tool clearly applies, call this one.",
             "parameters": {
                 "type": "object",
                 "properties": {

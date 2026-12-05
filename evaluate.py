@@ -23,7 +23,7 @@ import agent
 import tools
 import verify
 
-KINDS = ("answerable", "divergent", "unanswerable")
+KINDS = ("answerable", "divergent", "unanswerable", "prose")
 
 
 def load_questions(path):
@@ -39,8 +39,11 @@ def load_questions(path):
             raise ValueError(f"{question['id']}: unknown kind {question['kind']}")
         question.setdefault("gold_papers", [])
         question.setdefault("gold_values", [])
-        if question["kind"] != "unanswerable" and not question["gold_values"]:
+        question.setdefault("gold_tools", [])
+        if question["kind"] in ("answerable", "divergent") and not question["gold_values"]:
             raise ValueError(f"{question['id']}: {question['kind']} needs gold_values")
+        if question["kind"] == "prose" and not question["gold_papers"]:
+            raise ValueError(f"{question['id']}: prose needs gold_papers")
     return questions
 
 
@@ -79,35 +82,45 @@ def evidence_papers(evidence):
 
 def score(question, result):
     """In: one question and one system's result. Does: scores retrieval,
-    answer correctness for that question's class, and citation integrity.
-    Returns: one flat row of the results table."""
+    answer correctness for that question's class, citation integrity, and
+    whether the expected tool was used. Returns: one row of the table."""
     answer = result["answer"]
     rows, counts = verify.verify_answer(answer, result["evidence"])
     papers = evidence_papers(result["evidence"])
     gold = [str(paper) for paper in question["gold_papers"]]
+    used = {entry["tool"] for entry in result["trace"] if "tool" in entry}
 
-    if question["kind"] == "unanswerable":
+    kind = question["kind"]
+    if kind == "unanswerable":
         correct = abstained(answer)
-    elif question["kind"] == "divergent":
+    elif kind == "prose":
+        # No numbers to check. Correct means the answer cites a gold paper.
+        cited = {paper for row in rows for paper, _ in row["citations"]}
+        correct = bool(set(gold) & cited)
+    elif kind == "divergent":
         correct = all(reports(answer, value) for value in question["gold_values"])
     else:
         correct = any(reports(answer, value) for value in question["gold_values"])
 
+    expected = {str(tool) for tool in question["gold_tools"]}
+    tool_ok = expected.issubset(used) if expected else None
+
     with_values = [row for row in rows if row["values"]]
     unsupported = [row for row in with_values if row["status"] == "unsupported"]
 
-    return {"id": question["id"], "kind": question["kind"],
+    return {"id": question["id"], "kind": kind,
             "correct": bool(correct),
             "abstained": abstained(answer),
             "evidence_recall": (len(set(gold) & papers) / len(gold)) if gold else None,
             "status": result["status"],
             "steps": result["steps"],
-            "tools": [entry["tool"] for entry in result["trace"] if "tool" in entry],
+            "tools": sorted(used),
+            "expected_tools": sorted(expected),
+            "tool_ok": tool_ok,
             "sentences": dict(counts),
             "unsupported_sentences": len(unsupported),
             "value_sentences": len(with_values),
             "answer": answer}
-
 
 def holdout(call_tool, blocked):
     """In: the real dispatcher and the paper ids to hide. Does: wraps it so
@@ -161,9 +174,9 @@ def summarise(rows):
     for row in rows:
         grouped[(row["system"], row["kind"])].append(row)
 
-    print("\n| system | class | n | correct | abstained | evidence recall "
-          "| unsupported / value sentences |")
-    print("|---|---|---|---|---|---|---|")
+    print("\n| system | class | n | correct | abstained | gold-paper recall "
+          "| right tool | unsupported / value sentences |")
+    print("|---|---|---|---|---|---|---|---|")
     for (system, kind), group in sorted(grouped.items()):
         size = len(group)
         correct = sum(row["correct"] for row in group)
@@ -171,10 +184,13 @@ def summarise(rows):
         recalls = [row["evidence_recall"] for row in group
                    if row["evidence_recall"] is not None]
         recall = f"{sum(recalls) / len(recalls):.2f}" if recalls else "-"
+        judged = [row for row in group if row["tool_ok"] is not None]
+        tools_ok = (f"{sum(r['tool_ok'] for r in judged)}/{len(judged)}"
+                    if judged else "-")
         bad = sum(row["unsupported_sentences"] for row in group)
         total = sum(row["value_sentences"] for row in group)
         print(f"| {system} | {kind} | {size} | {correct}/{size} | "
-              f"{abstain}/{size} | {recall} | {bad}/{total} |")
+              f"{abstain}/{size} | {recall} | {tools_ok} | {bad}/{total} |")
 
     statuses = collections.Counter((row["system"], row["status"]) for row in rows)
     print("\nevidence status by system:")

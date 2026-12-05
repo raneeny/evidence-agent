@@ -139,7 +139,7 @@ def check_sentence(sentence, pages, values):
     reported = numbers(sentence)
     bad_cites = [pair for pair in cited if pair not in pages]
     bad_values = [v for v in reported if not any(matches(v, a) for a in values)]
-    unreadable = malformed_citation(sentence)
+    unreadable = malformed_citation(sentence) and not cited
 
     if bad_cites or bad_values or unreadable:
         status = "unsupported"

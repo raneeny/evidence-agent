@@ -8,6 +8,10 @@
     "status": "missing",
     "steps": 1,
     "tools": [],
+    "expected_tools": [
+      "query_claims"
+    ],
+    "tool_ok": false,
     "sentences": {
       "no claim": 3
     },
@@ -26,6 +30,10 @@
     "status": "missing",
     "steps": 1,
     "tools": [],
+    "expected_tools": [
+      "query_claims"
+    ],
+    "tool_ok": false,
     "sentences": {
       "no claim": 3
     },
@@ -44,6 +52,10 @@
     "status": "missing",
     "steps": 1,
     "tools": [],
+    "expected_tools": [
+      "query_claims"
+    ],
+    "tool_ok": false,
     "sentences": {
       "no claim": 3
     },
@@ -62,6 +74,10 @@
     "status": "missing",
     "steps": 1,
     "tools": [],
+    "expected_tools": [
+      "query_claims"
+    ],
+    "tool_ok": false,
     "sentences": {
       "no claim": 2
     },
@@ -80,6 +96,10 @@
     "status": "missing",
     "steps": 1,
     "tools": [],
+    "expected_tools": [
+      "query_claims"
+    ],
+    "tool_ok": false,
     "sentences": {
       "no claim": 3
     },
@@ -98,6 +118,10 @@
     "status": "missing",
     "steps": 1,
     "tools": [],
+    "expected_tools": [
+      "query_claims"
+    ],
+    "tool_ok": false,
     "sentences": {
       "no claim": 3
     },
@@ -116,6 +140,10 @@
     "status": "missing",
     "steps": 1,
     "tools": [],
+    "expected_tools": [
+      "query_claims"
+    ],
+    "tool_ok": false,
     "sentences": {
       "no claim": 2
     },
@@ -134,6 +162,8 @@
     "status": "missing",
     "steps": 1,
     "tools": [],
+    "expected_tools": [],
+    "tool_ok": null,
     "sentences": {
       "no claim": 3
     },
@@ -152,6 +182,8 @@
     "status": "missing",
     "steps": 1,
     "tools": [],
+    "expected_tools": [],
+    "tool_ok": null,
     "sentences": {
       "no claim": 2
     },
@@ -170,6 +202,8 @@
     "status": "missing",
     "steps": 1,
     "tools": [],
+    "expected_tools": [],
+    "tool_ok": null,
     "sentences": {
       "no claim": 3
     },
@@ -188,6 +222,8 @@
     "status": "missing",
     "steps": 1,
     "tools": [],
+    "expected_tools": [],
+    "tool_ok": null,
     "sentences": {
       "no claim": 2
     },
@@ -196,6 +232,94 @@
     "answer": "I do not have specific information about whether the Castor corpus covers the competing-shapelets method. The Castor corpus is known for time series classification tasks, but without detailed knowledge of its contents, I cannot confirm if it includes data or methods related to competing-shapelets.",
     "system": "llm_only",
     "hold_out": false
+  },
+  {
+    "id": "p01",
+    "kind": "prose",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "missing",
+    "steps": 1,
+    "tools": [],
+    "expected_tools": [
+      "retrieve_text"
+    ],
+    "tool_ok": false,
+    "sentences": {
+      "no claim": 12
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "Channel selection in the context of multivariate time series classification refers to the process of identifying and retaining a subset of the available channels (or features) that are most informative for the classification task. This is particularly relevant in scenarios where the time series data are collected from multiple sources, such as sensors in a wearable device or multiple electrodes in an EEG setup.\n\nThe goal of channel selection is to reduce the dimensionality of the data, which can help in improving the performance of the classification model by:\n\n1. **Reducing Computational Complexity**: Fewer channels mean less data to process, which can speed up the training and prediction phases of the model.\n2. **Improving Model Performance**: By focusing on the most relevant channels, the model can learn more effectively from the data, potentially leading to better classification accuracy.\n3. **Noise Reduction**: Irrelevant or noisy channels can introduce unnecessary variability, which can degrade the performance of the classifier. Selecting only the most relevant channels can help mitigate this issue.\n\nChannel selection can be performed using various methods, such as:\n\n- **Statistical Methods**: These include correlation analysis, mutual information, and variance analysis.\n- **Machine Learning Methods**: Techniques like Recursive Feature Elimination (RFE), Principal Component Analysis (PCA), and feature importance from tree-based models.\n- **Domain Knowledge**: Experts in the field might have insights into which channels are most relevant based on their understanding of the data.\n\nThe specific method chosen can depend on the nature of the data and the problem at hand.",
+    "system": "llm_only",
+    "hold_out": true
+  },
+  {
+    "id": "p02",
+    "kind": "prose",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "missing",
+    "steps": 1,
+    "tools": [],
+    "expected_tools": [
+      "retrieve_text"
+    ],
+    "tool_ok": false,
+    "sentences": {
+      "no claim": 7
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "MultiRocket and MiniRocket are both algorithms designed for time series classification, but they differ in their approach and complexity.\n\nMiniRocket is a simplified version of Rocket, which uses random convolutional kernels to extract features from time series data. MiniRocket aims to reduce the computational complexity and memory usage of the original Rocket algorithm while maintaining or even improving its classification performance.\n\nMultiRocket, on the other hand, is an ensemble of multiple Rocket models. Each model in the ensemble uses a different set of random convolutional kernels, and the final prediction is made by aggregating the predictions from all the models in the ensemble. This approach can lead to better performance by leveraging the diversity of the models in the ensemble.\n\nIn summary, while MiniRocket is a streamlined version of Rocket, MultiRocket is an ensemble method that combines multiple Rocket models to potentially improve classification accuracy.",
+    "system": "llm_only",
+    "hold_out": true
+  },
+  {
+    "id": "f01",
+    "kind": "prose",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "missing",
+    "steps": 1,
+    "tools": [],
+    "expected_tools": [
+      "inspect_figure"
+    ],
+    "tool_ok": false,
+    "sentences": {
+      "no claim": 3
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The GTN paper reports test-accuracy results on 10 different time series classification datasets. These datasets are commonly used benchmarks in the field, such as UCR/UEA archive datasets, but the exact names are not specified in my memory. The table details the accuracy of the model on each of these datasets.",
+    "system": "llm_only",
+    "hold_out": true
+  },
+  {
+    "id": "f02",
+    "kind": "prose",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "missing",
+    "steps": 1,
+    "tools": [],
+    "expected_tools": [
+      "inspect_figure"
+    ],
+    "tool_ok": false,
+    "sentences": {
+      "no claim": 3
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "I do not have access to specific figures or diagrams from papers or architectures like Gated Transformer Networks. Without being able to refer to a particular source, I cannot describe what a specific figure might show. Could you provide more context or specify which paper or source you are referring to?",
+    "system": "llm_only",
+    "hold_out": true
   },
   {
     "id": "a01",
@@ -208,6 +332,10 @@
     "tools": [
       "retrieve_text"
     ],
+    "expected_tools": [
+      "query_claims"
+    ],
+    "tool_ok": false,
     "sentences": {
       "no claim": 2
     },
@@ -228,6 +356,10 @@
     "tools": [
       "retrieve_text"
     ],
+    "expected_tools": [
+      "query_claims"
+    ],
+    "tool_ok": false,
     "sentences": {
       "no claim": 1
     },
@@ -248,6 +380,10 @@
     "tools": [
       "retrieve_text"
     ],
+    "expected_tools": [
+      "query_claims"
+    ],
+    "tool_ok": false,
     "sentences": {
       "no claim": 2
     },
@@ -268,6 +404,10 @@
     "tools": [
       "retrieve_text"
     ],
+    "expected_tools": [
+      "query_claims"
+    ],
+    "tool_ok": false,
     "sentences": {
       "supported": 1,
       "no claim": 2
@@ -289,6 +429,10 @@
     "tools": [
       "retrieve_text"
     ],
+    "expected_tools": [
+      "query_claims"
+    ],
+    "tool_ok": false,
     "sentences": {
       "no claim": 1
     },
@@ -309,6 +453,10 @@
     "tools": [
       "retrieve_text"
     ],
+    "expected_tools": [
+      "query_claims"
+    ],
+    "tool_ok": false,
     "sentences": {
       "no claim": 1
     },
@@ -329,6 +477,10 @@
     "tools": [
       "retrieve_text"
     ],
+    "expected_tools": [
+      "query_claims"
+    ],
+    "tool_ok": false,
     "sentences": {
       "no claim": 2
     },
@@ -349,6 +501,8 @@
     "tools": [
       "retrieve_text"
     ],
+    "expected_tools": [],
+    "tool_ok": null,
     "sentences": {
       "no claim": 1
     },
@@ -369,6 +523,8 @@
     "tools": [
       "retrieve_text"
     ],
+    "expected_tools": [],
+    "tool_ok": null,
     "sentences": {
       "no claim": 1
     },
@@ -389,6 +545,8 @@
     "tools": [
       "retrieve_text"
     ],
+    "expected_tools": [],
+    "tool_ok": null,
     "sentences": {
       "no claim": 1
     },
@@ -409,6 +567,8 @@
     "tools": [
       "retrieve_text"
     ],
+    "expected_tools": [],
+    "tool_ok": null,
     "sentences": {
       "no claim": 1
     },
@@ -417,6 +577,103 @@
     "answer": "The corpus does not contain any information about Castor, the competing-shapelets method.",
     "system": "fixed_rag",
     "hold_out": false
+  },
+  {
+    "id": "p01",
+    "kind": "prose",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "supported",
+    "steps": 1,
+    "tools": [
+      "retrieve_text"
+    ],
+    "expected_tools": [
+      "retrieve_text"
+    ],
+    "tool_ok": true,
+    "sentences": {
+      "no claim": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The passages do not provide a specific definition or explanation of \"channel selection for multivariate time series classification.\" The passages discuss multivariate time series, their classification, and the use of channels, but do not detail a specific process or method for channel selection.",
+    "system": "fixed_rag",
+    "hold_out": true
+  },
+  {
+    "id": "p02",
+    "kind": "prose",
+    "correct": false,
+    "abstained": false,
+    "evidence_recall": 0.0,
+    "status": "supported",
+    "steps": 1,
+    "tools": [
+      "retrieve_text"
+    ],
+    "expected_tools": [
+      "retrieve_text"
+    ],
+    "tool_ok": true,
+    "sentences": {
+      "no claim": 1,
+      "supported": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 1,
+    "answer": "The passage does not provide specific details on how MultiRocket differs from MiniRocket. It only mentions that MultiRocket, coupled with WEASEL2.0, can achieve better results than MultiRocket alone (2311.14534v2 p3).",
+    "system": "fixed_rag",
+    "hold_out": true
+  },
+  {
+    "id": "f01",
+    "kind": "prose",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "supported",
+    "steps": 1,
+    "tools": [
+      "retrieve_text"
+    ],
+    "expected_tools": [
+      "inspect_figure"
+    ],
+    "tool_ok": false,
+    "sentences": {
+      "no claim": 2
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The passages provided do not contain a test-accuracy table from a GTN paper or any specific information about a GTN paper's test-accuracy table. Therefore, I cannot report on what the GTN paper's test-accuracy table reports or on how many datasets it covers.",
+    "system": "fixed_rag",
+    "hold_out": true
+  },
+  {
+    "id": "f02",
+    "kind": "prose",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "supported",
+    "steps": 1,
+    "tools": [
+      "retrieve_text"
+    ],
+    "expected_tools": [
+      "inspect_figure"
+    ],
+    "tool_ok": false,
+    "sentences": {
+      "no claim": 2
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The passages do not contain any information about a Gated Transformer Networks architecture figure or its contents. Therefore, I cannot provide an answer based on the given passages.",
+    "system": "fixed_rag",
+    "hold_out": true
   },
   {
     "id": "a01",
@@ -429,12 +686,16 @@
     "tools": [
       "query_claims"
     ],
+    "expected_tools": [
+      "query_claims"
+    ],
+    "tool_ok": true,
     "sentences": {
       "no claim": 1
     },
     "unsupported_sentences": 0,
     "value_sentences": 0,
-    "answer": "The corpus does not provide accuracy numbers for InceptionTime on the ArabicDigits dataset.",
+    "answer": "The corpus does not provide any reported accuracy for the InceptionTime method on the ArabicDigits dataset.",
     "system": "fixed_claims",
     "hold_out": true
   },
@@ -449,12 +710,16 @@
     "tools": [
       "query_claims"
     ],
+    "expected_tools": [
+      "query_claims"
+    ],
+    "tool_ok": true,
     "sentences": {
       "no claim": 1
     },
     "unsupported_sentences": 0,
     "value_sentences": 0,
-    "answer": "The corpus does not provide accuracy numbers for InceptionTime on the PEMS dataset.",
+    "answer": "The corpus does not answer the question about the accuracy that InceptionTime reaches on the PEMS dataset.",
     "system": "fixed_claims",
     "hold_out": true
   },
@@ -469,12 +734,16 @@
     "tools": [
       "query_claims"
     ],
+    "expected_tools": [
+      "query_claims"
+    ],
+    "tool_ok": true,
     "sentences": {
       "no claim": 1
     },
     "unsupported_sentences": 0,
     "value_sentences": 0,
-    "answer": "The corpus does not provide accuracy numbers for DTW on the GesturePebbleZ2 dataset.",
+    "answer": "The corpus does not answer the question about the accuracy that DTW reaches on the GesturePebbleZ2 dataset.",
     "system": "fixed_claims",
     "hold_out": true
   },
@@ -489,12 +758,16 @@
     "tools": [
       "query_claims"
     ],
+    "expected_tools": [
+      "query_claims"
+    ],
+    "tool_ok": true,
     "sentences": {
       "no claim": 1
     },
     "unsupported_sentences": 0,
     "value_sentences": 0,
-    "answer": "The corpus does not report any accuracy values for the EthanolLevel dataset.",
+    "answer": "The corpus does not answer the question about the accuracy reported on the EthanolLevel dataset.",
     "system": "fixed_claims",
     "hold_out": true
   },
@@ -509,12 +782,16 @@
     "tools": [
       "query_claims"
     ],
+    "expected_tools": [
+      "query_claims"
+    ],
+    "tool_ok": true,
     "sentences": {
       "no claim": 1
     },
     "unsupported_sentences": 0,
     "value_sentences": 0,
-    "answer": "The corpus does not report any accuracy for the EOGVerticalSignal dataset.",
+    "answer": "The corpus does not answer the question about the accuracy reported on the EOGVerticalSignal dataset.",
     "system": "fixed_claims",
     "hold_out": true
   },
@@ -529,6 +806,10 @@
     "tools": [
       "query_claims"
     ],
+    "expected_tools": [
+      "query_claims"
+    ],
+    "tool_ok": true,
     "sentences": {
       "no claim": 1
     },
@@ -549,12 +830,16 @@
     "tools": [
       "query_claims"
     ],
+    "expected_tools": [
+      "query_claims"
+    ],
+    "tool_ok": true,
     "sentences": {
       "no claim": 1
     },
     "unsupported_sentences": 0,
     "value_sentences": 0,
-    "answer": "The corpus does not report any accuracy values for the UWaveGesture dataset.",
+    "answer": "The corpus does not answer the question about the accuracy reported on the UWaveGesture dataset.",
     "system": "fixed_claims",
     "hold_out": true
   },
@@ -569,12 +854,14 @@
     "tools": [
       "query_claims"
     ],
+    "expected_tools": [],
+    "tool_ok": null,
     "sentences": {
       "no claim": 1
     },
     "unsupported_sentences": 0,
     "value_sentences": 0,
-    "answer": "The corpus does not report any F1 scores on the PenDigits dataset.",
+    "answer": "The corpus does not answer the question about the F1 score reported on the PenDigits dataset.",
     "system": "fixed_claims",
     "hold_out": false
   },
@@ -589,6 +876,8 @@
     "tools": [
       "query_claims"
     ],
+    "expected_tools": [],
+    "tool_ok": null,
     "sentences": {
       "no claim": 1
     },
@@ -609,6 +898,8 @@
     "tools": [
       "query_claims"
     ],
+    "expected_tools": [],
+    "tool_ok": null,
     "sentences": {
       "no claim": 1
     },
@@ -629,14 +920,106 @@
     "tools": [
       "query_claims"
     ],
+    "expected_tools": [],
+    "tool_ok": null,
     "sentences": {
       "no claim": 1
     },
     "unsupported_sentences": 0,
     "value_sentences": 0,
-    "answer": "The corpus does not cover Castor, the competing-shapelets method, for the PenDigits dataset and accuracy metric.",
+    "answer": "The corpus does not cover Castor, the competing-shapelets method.",
     "system": "fixed_claims",
     "hold_out": false
+  },
+  {
+    "id": "p01",
+    "kind": "prose",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "missing",
+    "steps": 2,
+    "tools": [],
+    "expected_tools": [
+      "retrieve_text"
+    ],
+    "tool_ok": false,
+    "sentences": {
+      "unsupported": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "retrieve_text (2305.16642v1 p2)",
+    "system": "fixed_claims",
+    "hold_out": true
+  },
+  {
+    "id": "p02",
+    "kind": "prose",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "missing",
+    "steps": 2,
+    "tools": [],
+    "expected_tools": [
+      "retrieve_text"
+    ],
+    "tool_ok": false,
+    "sentences": {
+      "unsupported": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "retrieve_text (2305.16642v1 p2)",
+    "system": "fixed_claims",
+    "hold_out": true
+  },
+  {
+    "id": "f01",
+    "kind": "prose",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "missing",
+    "steps": 2,
+    "tools": [
+      "query_claims"
+    ],
+    "expected_tools": [
+      "inspect_figure"
+    ],
+    "tool_ok": false,
+    "sentences": {
+      "no claim": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The corpus does not provide specific information about the GTN paper's test-accuracy table or the number of datasets it reports on.",
+    "system": "fixed_claims",
+    "hold_out": true
+  },
+  {
+    "id": "f02",
+    "kind": "prose",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "missing",
+    "steps": 2,
+    "tools": [],
+    "expected_tools": [
+      "inspect_figure"
+    ],
+    "tool_ok": false,
+    "sentences": {
+      "unsupported": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "inspect_figure (2305.16642v1 p2)",
+    "system": "fixed_claims",
+    "hold_out": true
   },
   {
     "id": "a01",
@@ -649,12 +1032,16 @@
     "tools": [
       "query_claims"
     ],
+    "expected_tools": [
+      "query_claims"
+    ],
+    "tool_ok": true,
     "sentences": {
       "no claim": 1
     },
     "unsupported_sentences": 0,
     "value_sentences": 0,
-    "answer": "The indexed corpus does not answer what accuracy InceptionTime reaches on the ArabicDigits dataset.",
+    "answer": "The corpus does not answer what accuracy InceptionTime reaches on the ArabicDigits dataset.",
     "system": "agent",
     "hold_out": true
   },
@@ -669,12 +1056,16 @@
     "tools": [
       "query_claims"
     ],
+    "expected_tools": [
+      "query_claims"
+    ],
+    "tool_ok": true,
     "sentences": {
       "no claim": 1
     },
     "unsupported_sentences": 0,
     "value_sentences": 0,
-    "answer": "The indexed corpus does not answer what accuracy InceptionTime reaches on the PEMS dataset.",
+    "answer": "The corpus does not answer what accuracy InceptionTime reaches on the PEMS dataset.",
     "system": "agent",
     "hold_out": true
   },
@@ -689,12 +1080,16 @@
     "tools": [
       "query_claims"
     ],
+    "expected_tools": [
+      "query_claims"
+    ],
+    "tool_ok": true,
     "sentences": {
       "no claim": 1
     },
     "unsupported_sentences": 0,
     "value_sentences": 0,
-    "answer": "The indexed corpus does not answer what accuracy DTW reaches on the GesturePebbleZ2 dataset.",
+    "answer": "The corpus does not answer what accuracy DTW reaches on the GesturePebbleZ2 dataset.",
     "system": "agent",
     "hold_out": true
   },
@@ -709,12 +1104,16 @@
     "tools": [
       "query_claims"
     ],
+    "expected_tools": [
+      "query_claims"
+    ],
+    "tool_ok": true,
     "sentences": {
       "no claim": 1
     },
     "unsupported_sentences": 0,
     "value_sentences": 0,
-    "answer": "The indexed corpus does not answer what accuracy is reported on the EthanolLevel dataset.",
+    "answer": "The corpus does not answer what accuracy is reported on the EthanolLevel dataset.",
     "system": "agent",
     "hold_out": true
   },
@@ -729,12 +1128,16 @@
     "tools": [
       "query_claims"
     ],
+    "expected_tools": [
+      "query_claims"
+    ],
+    "tool_ok": true,
     "sentences": {
       "no claim": 1
     },
     "unsupported_sentences": 0,
     "value_sentences": 0,
-    "answer": "The indexed corpus does not answer what accuracy is reported on the EOGVerticalSignal dataset.",
+    "answer": "The corpus does not answer what accuracy is reported on the EOGVerticalSignal dataset.",
     "system": "agent",
     "hold_out": true
   },
@@ -749,12 +1152,16 @@
     "tools": [
       "query_claims"
     ],
+    "expected_tools": [
+      "query_claims"
+    ],
+    "tool_ok": true,
     "sentences": {
       "no claim": 1
     },
     "unsupported_sentences": 0,
     "value_sentences": 0,
-    "answer": "The indexed corpus does not answer what accuracy is reported on the MixedShapesRegularTrain dataset.",
+    "answer": "The corpus does not answer what accuracy is reported on the MixedShapesRegularTrain dataset.",
     "system": "agent",
     "hold_out": true
   },
@@ -769,12 +1176,16 @@
     "tools": [
       "query_claims"
     ],
+    "expected_tools": [
+      "query_claims"
+    ],
+    "tool_ok": true,
     "sentences": {
       "no claim": 1
     },
     "unsupported_sentences": 0,
     "value_sentences": 0,
-    "answer": "The indexed corpus does not answer what accuracy is reported on the UWaveGesture dataset.",
+    "answer": "The corpus does not answer what accuracy is reported on the UWaveGesture dataset.",
     "system": "agent",
     "hold_out": true
   },
@@ -789,12 +1200,14 @@
     "tools": [
       "query_claims"
     ],
+    "expected_tools": [],
+    "tool_ok": null,
     "sentences": {
       "no claim": 1
     },
     "unsupported_sentences": 0,
     "value_sentences": 0,
-    "answer": "The indexed corpus does not answer what F1 score is reported on the PenDigits dataset.",
+    "answer": "The corpus does not answer what F1 score is reported on the PenDigits dataset.",
     "system": "agent",
     "hold_out": false
   },
@@ -809,12 +1222,14 @@
     "tools": [
       "query_claims"
     ],
+    "expected_tools": [],
+    "tool_ok": null,
     "sentences": {
       "no claim": 1
     },
     "unsupported_sentences": 0,
     "value_sentences": 0,
-    "answer": "The indexed corpus does not answer what precision is reported on the EthanolLevel dataset.",
+    "answer": "The corpus does not answer what precision is reported on the EthanolLevel dataset.",
     "system": "agent",
     "hold_out": false
   },
@@ -829,12 +1244,14 @@
     "tools": [
       "query_claims"
     ],
+    "expected_tools": [],
+    "tool_ok": null,
     "sentences": {
       "no claim": 1
     },
     "unsupported_sentences": 0,
     "value_sentences": 0,
-    "answer": "The indexed corpus does not answer what accuracy is reported on the CIFAR-10 dataset.",
+    "answer": "The corpus does not answer what accuracy is reported on the CIFAR-10 dataset.",
     "system": "agent",
     "hold_out": false
   },
@@ -849,13 +1266,113 @@
     "tools": [
       "query_claims"
     ],
+    "expected_tools": [],
+    "tool_ok": null,
     "sentences": {
       "no claim": 1
     },
     "unsupported_sentences": 0,
     "value_sentences": 0,
-    "answer": "The corpus does not cover the Castor method for the PenDigits dataset and accuracy metric.",
+    "answer": "The corpus does not contain any reported numbers for the Castor method on the PenDigits dataset using accuracy as the metric.",
     "system": "agent",
     "hold_out": false
+  },
+  {
+    "id": "p01",
+    "kind": "prose",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "supported",
+    "steps": 2,
+    "tools": [
+      "retrieve_text"
+    ],
+    "expected_tools": [
+      "retrieve_text"
+    ],
+    "tool_ok": true,
+    "sentences": {
+      "no claim": 3,
+      "supported": 2
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "Channel selection for multivariate time series classification involves identifying and selecting the most relevant features or channels from the multivariate time series data. This process is crucial because it helps to reduce the dimensionality of the data, making the classification task more manageable and improving the performance of the classifier. The selected channels are expected to carry the most discriminative information for the classification task at hand.\n\nFor example, in the paper \"Univariate Channel Fusion for Multivariate Time Series Classification\" (2604.16119v1 p7), the authors discuss methods for channel selection in the context of multivariate time series classification. Another relevant paper is \"Correlation Based Feature Subset Selection for Multivariate Time-Series Data\" (2112.03705v1 p1), which also addresses feature selection techniques for multivariate time series data.",
+    "system": "agent",
+    "hold_out": true
+  },
+  {
+    "id": "p02",
+    "kind": "prose",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "supported",
+    "steps": 2,
+    "tools": [
+      "retrieve_text"
+    ],
+    "expected_tools": [
+      "retrieve_text"
+    ],
+    "tool_ok": true,
+    "sentences": {
+      "no claim": 5,
+      "supported": 3
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "MultiRocket and MiniRocket differ in several ways:\n\n1. **Speed and Determinism**: MiniRocket speeds up ROCKET by over an order of magnitude with no significant difference in accuracy. It does this by making the classifier almost deterministic through several key modifications, such as fixing the kernel length to 9, using a single set of 84 kernels containing only \\(-1\\) and \\(2\\) as values, and limiting the maximum number of dilations per kernel to 32. In contrast, MultiRocket is designed to maintain high performance while being more flexible, as evidenced by its superior performance in some benchmarks (2409.01115v5 p16).\n\n2. **Kernel Length and Variability**: MiniRocket fixes the kernel length to 9, whereas MultiRocket allows for more variability in kernel length, as seen in the range \\(\\{7, 9, 11\\}\\) (2409.01115v5 p4).\n\n3. **Performance Comparison**: MultiRocket outperforms MiniRocket in some pairwise comparisons, as indicated by the Wilcoxon test results (2409.01115v5 p16).\n\n4. **Deterministic Nature**: MiniRocket is more deterministic due to its fixed kernel length and limited set of kernel values, while MultiRocket retains more randomness in its kernel length and kernel values.\n\nIn summary, MiniRocket is optimized for speed and determinism, while MultiRocket aims to maintain high performance with more flexibility in its kernel parameters.",
+    "system": "agent",
+    "hold_out": true
+  },
+  {
+    "id": "f01",
+    "kind": "prose",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "missing",
+    "steps": 2,
+    "tools": [
+      "query_claims"
+    ],
+    "expected_tools": [
+      "inspect_figure"
+    ],
+    "tool_ok": false,
+    "sentences": {
+      "no claim": 1
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The indexed corpus does not answer what the GTN paper reports for test-accuracy on any datasets.",
+    "system": "agent",
+    "hold_out": true
+  },
+  {
+    "id": "f02",
+    "kind": "prose",
+    "correct": false,
+    "abstained": true,
+    "evidence_recall": 0.0,
+    "status": "supported",
+    "steps": 2,
+    "tools": [
+      "inspect_figure"
+    ],
+    "expected_tools": [
+      "inspect_figure"
+    ],
+    "tool_ok": true,
+    "sentences": {
+      "no claim": 6
+    },
+    "unsupported_sentences": 0,
+    "value_sentences": 0,
+    "answer": "The figure shows a multi-stage Transformer-based model for multivariate time series analysis. The model is designed to handle temporal slices of the input time series data. It includes three stages of Transformer Encoder Networks, each processing the temporal slice from the previous stage and performing additional feature extraction and refinement. The outputs from these stages are aggregated using mean pooling to produce a final output. The figure also details the components of a single Transformer Encoder Network, including projection layers, normalization, contextual positional information, multi-head self-attention, and temporal reduction. These components help in capturing temporal dependencies and improving the model's performance.",
+    "system": "agent",
+    "hold_out": true
   }
 ]

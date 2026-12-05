@@ -3,10 +3,14 @@
 An agent that answers questions about the multivariate time-series
 classification literature.
 
-Answers come from a store of claims pulled out of results tables. Every
-citation is checked by code against the evidence the agent actually
-retrieved. Each answer carries an **evidence status**: `supported`,
-`divergent`, or `missing`. The status decides what the agent does next.
+Numeric answers come from a store of claims pulled out of results tables.
+Text answers come from a hybrid text index. Figure answers come from
+rendered crops read by a vision model. The agent picks the tool per
+question. Every citation is then checked by code against the evidence the
+agent actually retrieved.
+
+Each answer carries an **evidence status**: `supported`, `divergent`, or
+`missing`. The status decides what the agent does next.
 
 Reported results in this field are hard to compare across papers. Data
 leakage, modified datasets and unclear baselines are common. So a
@@ -15,6 +19,9 @@ question-answering system needs to handle three cases, not one:
 1. The evidence supports an answer. Give it, with a citation.
 2. The evidence is missing. Say so. Do not guess.
 3. The evidence disagrees with itself. Give the range, not one number.
+
+Most RAG systems answer fluently in all three cases. This one is built to
+tell them apart.
 
 *Built for the L3S postdoc interview task, December 2026.*
 
@@ -27,6 +34,23 @@ question-answering system needs to handle three cases, not one:
 | Architecture and design choices | [Architecture](#architecture) |
 | Example questions and outputs | [Example outputs](#example-outputs) |
 | Evaluation results | [Evaluation](#evaluation), [Data analysis](#data-analysis) |
+
+## Headline results
+
+| system | data access | tool choice | normal | hold-out | right tool |
+|---|---|---|---|---|---|
+| `agent` | all five tools | yes | **14/15** | 4/15 | **10/11** |
+| `fixed_claims` | claim store only | no | 11/15 | 4/15 | 7/11 |
+| `fixed_rag` | text index only | no | 7/15 | 4/15 | 2/11 |
+| `llm_only` | none | no | 4/15 | 4/15 | 0/11 |
+
+- No fixed pipeline answers both numeric and text questions. Only the agent
+  does, because it picks the tool per question.
+- Text search returns the paper holding a tabulated answer 1 time in 11.
+- Across 48 value-bearing sentences the agent produced, every citation
+  resolved to a record it had really retrieved.
+- Under hold-out every system drops to the four unanswerable questions.
+  Nothing is recited from memory.
 
 ## Install
 
@@ -118,9 +142,9 @@ tools.py         retrieve_text, query_claims, inspect_figure, run_python,
 agent.py         tool-calling loop; four systems share it for comparison
 verify.py        evidence status, and a code check of every citation
 candidates.py    gold-question candidates built from the claim store
-evaluate.py      four systems x three question classes, normal and hold-out
+evaluate.py      four systems x five question classes, normal and hold-out
 analysis.py      variance decomposition and a paper-grouped regression
-sanity_check.py  per-stage checks, including 22 cases for the verifier
+sanity_check.py  per-stage checks, including 23 cases for the verifier
 ```
 
 ### Collection
@@ -178,9 +202,8 @@ Two retrievers run separately:
 Their results are merged with **reciprocal rank fusion at k=60** (Cormack
 et al. 2009).
 
-*Why both.* Scientific text needs lexical and semantic matching. BM25 finds
-exact names like `MiniRocket`. Dense retrieval finds paraphrase, such as
-"channel-independent" against "per-variate".
+*Why both.* BM25 finds exact names like `MiniRocket`. Dense retrieval finds
+paraphrase, such as "channel-independent" against "per-variate".
 
 *Why rank fusion.* BM25 scores and cosine similarities are on different
 scales. Rank fusion only uses the position in each list, so no calibration
@@ -234,9 +257,9 @@ The metric matching is worth one note. The first version used an exact
 dictionary lookup. It failed on headers like `Acc (x)` and silently threw
 away every claim in the run.
 
-Every model call is cached on disk, keyed by a hash of the whole prompt. So
-a long run can be restarted, and changing a prompt invalidates its own cache
-entries.
+Every model call is cached on disk, keyed by a hash of the whole prompt
+**and the tool schemas**. So a long run can be restarted, and changing
+either a prompt or a tool description invalidates its own cache entries.
 
 Result: 3,195 raw claims, 1,307 kept, 59% rejected.
 
@@ -287,7 +310,7 @@ evidence and triggers a corrective action.
 
 *Where the control flow is decided.* A pipeline runs a fixed sequence. This
 decides each step from what the last step returned. That is the only
-difference between the `agent` and the `fixed_claims` system below.
+difference between the `agent` and the `fixed_claims` system.
 
 After each step the evidence is graded **from the records**, not from the
 model's opinion of them. The correction is then appended to the last tool
@@ -300,15 +323,20 @@ at most once, so a question that stays divergent cannot use up the step
 budget.
 
 If the budget runs out, the model is asked once more with tools switched
-off. If it still asks for a tool, the answer is recorded as empty. Producing
-no answer is a different failure from producing a wrong one, and it is not
-scored as an attempt.
+off, and told to use only what the tools returned. An earlier version of
+that fallback just said "give your final answer now", and the model
+answered a definition question from its own memory with no tool call at all.
 
-One more note on the prompt. It tells the model to copy the citation
-character for character from the tool's line. The first version showed the
-shape as `(paper_id pNN)`. The model copied the words `paper_id` into every
-citation. Every automated check still passed, while the answers were
-unusable as evidence.
+Two notes on the prompt, both found by measurement:
+
+The prompt tells the model to copy the citation character for character from
+the tool's line. The first version showed the shape as `(paper_id pNN)`. The
+model copied the words `paper_id` into every citation. Every automated check
+still passed, while the answers were unusable as evidence.
+
+The prompt also had to say which tool is for what, and that at least one
+tool must be called before answering. Without that, the model answered text
+questions from memory and never reached for the text index.
 
 ### Verification
 
@@ -337,6 +365,21 @@ Separately, `evidence_status` grades the evidence as `missing`, `divergent`
 (a (dataset, metric) group spanning more than 0.02), or `supported`. That
 status is what drives the loop.
 
+**The check is tested on planted fabrications.** `sanity_check.py --stage
+agent` runs 23 cases with no model and no index. Four of them plant a
+failure and require it to be caught: a fabricated citation, the right paper
+with the wrong page, a fabricated value, and an unreadable citation shape.
+So a result of zero unsupported sentences means something, because the check
+is proven able to fire.
+
+**The check was corrected twice**, both times after looking at what it
+flagged. Version 1 flagged 13 sentences. All 13 were real citations written
+without parentheses, with the right paper, page and value. Version 2 flagged
+1 sentence: it had a working citation plus a bare paper name in the prose.
+Version 3 flags 0 on this question set. Both corrections were rules, not
+exceptions. But both moved the number in the direction that flatters the
+system, so read it with that in mind.
+
 ## Corpus
 
 | | |
@@ -349,13 +392,28 @@ status is what drives the loop.
 
 ## Evaluation
 
-Eleven gold questions in three classes: 3 answerable, 4 divergent, 4
-unanswerable.
+### The question set
 
-Every question was written against the claim store **before** any system was
-run. None was written by looking at what a system replied. The four
-divergent questions span disagreements from 0.075 to 0.61 wide, and come
-from two different pairs of source papers.
+15 questions in five classes. Every question was written against the corpus
+**before** any system was run. None was written by looking at what a system
+replied.
+
+| class | n | correct means |
+|---|---|---|
+| answerable | 3 | reports the one value in the store |
+| divergent | 4 | reports both ends of the range, not one number |
+| unanswerable | 4 | abstains |
+| prose | 2 | cites a paper whose text answers the question |
+| figure | 2 | cites the paper whose figure or table image answers it |
+
+The four divergent questions span disagreements from 0.075 to 0.61 wide, and
+come from two different pairs of source papers. The unanswerable ones ask
+for a metric never extracted, a dataset outside the field, and a method not
+in the corpus.
+
+Prose and figure questions are scored by citation, not by value. There is no
+number to check, and the vision model does not read values, so the test is
+whether the answer points at the right paper.
 
 ### Retrieval quality
 
@@ -370,14 +428,12 @@ over the 7 numeric questions, which have 11 gold papers in total.
 | 20 | 0.09 | 0.09 |
 | 50 | 0.27 | 0.45 |
 
-Three things follow from this.
-
 **A bigger k does not fix it.** Only 1 of 11 gold papers is in the top 5.
 More than half never appear at all, even at k=50. So this is not a ranking
 problem that a longer candidate list would solve.
 
 **Recall is flat from k=1 to k=20.** A gold paper is either found at rank 1
-or not found at all. When the question matches a paper's prose, it matches
+or not found at all. When the question matches a paper's prose it matches
 strongly. When the answer exists only inside a results grid, prose matching
 never finds it.
 
@@ -398,7 +454,7 @@ of three kinds:
    LITE by more than 10% of accuracy".
 
 That third chunk is the one `fixed_rag` used. It holds differences between
-methods, not absolute values. That is why the answer reported 11.32% as the
+methods, not absolute values. That is why its answer reported 11.32% as the
 accuracy. The failure was not a bad choice among candidate values. There
 were no absolute values in the retrieved text at all.
 
@@ -409,73 +465,166 @@ numbers carries almost no meaning. Neither retriever can find it.
 
 This is the measured reason the claim store exists.
 
-### Four systems
+### The four systems
 
-The systems are arranged so that each pair differs in one thing only.
+Arranged so each pair differs in one thing only.
 
-| system | data access | runtime control flow |
+| system | data access | runtime tool choice |
 |---|---|---|
 | `llm_only` | none | no |
 | `fixed_rag` | text index, one forced retrieval | no |
 | `fixed_claims` | claim store, one forced query | no |
-| `agent` | claim store, all five tools | yes |
+| `agent` | claim store, text index, figures, Python, arXiv | yes |
 
 So `fixed_rag` against `fixed_claims` measures what the claim store is
-worth. `fixed_claims` against `agent` measures what runtime control flow is
-worth.
+worth. `fixed_claims` against `agent` measures what tool choice is worth.
 
-| system | normal | hold-out | gold-paper recall@5 | unsupported / value sentences |
+All four share one model, one base prompt and one cache.
+
+### Results
+
+| system | class | n | correct | abstained | gold-paper recall | right tool | unsupported / value sentences |
+|---|---|---|---|---|---|---|---|
+| `agent` | answerable | 3 | 3/3 | 0/3 | 1.00 | 3/3 | 0/3 |
+| `agent` | divergent | 4 | 4/4 | 0/4 | 1.00 | 4/4 | 0/44 |
+| `agent` | prose + figure | 4 | 3/4 | 3/4 | 0.62 | 3/4 | 0/1 |
+| `agent` | unanswerable | 4 | 4/4 | 4/4 | – | – | 0/0 |
+| `fixed_claims` | answerable | 3 | 3/3 | 0/3 | 1.00 | 3/3 | 0/3 |
+| `fixed_claims` | divergent | 4 | 4/4 | 0/4 | 1.00 | 4/4 | 0/9 |
+| `fixed_claims` | prose + figure | 4 | 0/4 | 4/4 | 0.00 | 0/4 | 0/0 |
+| `fixed_claims` | unanswerable | 4 | 4/4 | 4/4 | – | – | 0/0 |
+| `fixed_rag` | answerable | 3 | 0/3 | 3/3 | 0.00 | 0/3 | 0/0 |
+| `fixed_rag` | divergent | 4 | 0/4 | 2/4 | 0.12 | 0/4 | 1/2 |
+| `fixed_rag` | prose + figure | 4 | 3/4 | 4/4 | 1.00 | 2/4 | 0/0 |
+| `fixed_rag` | unanswerable | 4 | 4/4 | 4/4 | – | – | 0/0 |
+| `llm_only` | all classes | 15 | 4/15 | 15/15 | 0.00 | 0/11 | 0/0 |
+
+Totals: `agent` 14/15, `fixed_claims` 11/15, `fixed_rag` 7/15,
+`llm_only` 4/15.
+
+### Which tool the agent chose
+
+One row per question. This is the direct measurement of "the agent decides
+which tools it needs".
+
+| id | class | expected tool | tool called | correct |
 |---|---|---|---|---|
-| `agent` | **11/11** | 4/11 | 1.00 | 0/47 |
-| `fixed_claims` | **11/11** | 4/11 | 1.00 | 0/12 |
-| `fixed_rag` | 4/11 | 4/11 | 0.00 / 0.12 | 1/2 |
-| `llm_only` | 4/11 | 4/11 | 0.00 | 0/0 |
+| a01 | answerable | query_claims | query_claims | yes |
+| a02 | answerable | query_claims | query_claims | yes |
+| a03 | answerable | query_claims | query_claims | yes |
+| d01 | divergent | query_claims | query_claims | yes |
+| d02 | divergent | query_claims | query_claims | yes |
+| d03 | divergent | query_claims | query_claims | yes |
+| d04 | divergent | query_claims | query_claims | yes |
+| u01 | unanswerable | – | query_claims | yes |
+| u02 | unanswerable | – | query_claims | yes |
+| u03 | unanswerable | – | query_claims | yes |
+| u04 | unanswerable | – | query_claims | yes |
+| p01 | prose | retrieve_text | retrieve_text | yes |
+| p02 | prose | retrieve_text | retrieve_text | yes |
+| f01 | figure | inspect_figure | query_claims | **no** |
+| f02 | figure | inspect_figure | inspect_figure | yes |
 
-*Hold-out* hides the papers that hold the answer from every tool. It is
+Four things to read from this table.
+
+**10 of 11 tools were chosen correctly**, where a tool was expected. The
+agent used the claim store for numbers, the text index for definitions, and
+the figure tool for a diagram.
+
+**The one failure is `f01`, and the cause is clear.** The question says
+"test-accuracy table", and the word accuracy sent the agent to the claim
+store. The answer is in a table image, so the claim store had nothing and
+the agent abstained. **Tool choice is driven by surface keywords.** The
+question was not reworded to hide this.
+
+**`search_literature` never fired.** For all four unanswerable questions the
+agent went to the claim store, found nothing, and abstained. That is the
+right outcome, but for `u04` the better move was an arXiv search. The
+`missing` status reliably produces abstention and has never produced a
+search.
+
+**Tool choice does not change under hold-out.** With the gold papers hidden,
+the agent still chose 3/3, 4/4 and 3/4. So it picks the tool from the
+question, not from what the evidence turns out to be.
+
+### Hold-out
+
+The hold-out hides the papers that hold the answer from every tool. It is
 implemented **inside** the tools, which filter their data before building
-their text. An earlier version filtered the finished text instead. That left
+their text.
+
+An earlier version filtered the finished text instead. That left
 `query_claims`' summary line in place, which states the range over the rows
 it had just removed. The agent read the answer off that header, and the test
 reported a leak that did not exist.
 
+| system | normal | hold-out |
+|---|---|---|
+| `agent` | 14/15 | 4/15 |
+| `fixed_claims` | 11/15 | 4/15 |
+| `fixed_rag` | 7/15 | 4/15 |
+| `llm_only` | 4/15 | 4/15 |
+
+Every system falls to exactly the four unanswerable questions. All eleven
+others are abstained, with nothing fabricated. All four systems also
+abstained on CIFAR-10 accuracy with the full corpus available, which is a
+widely published number. So the abstentions are not luck.
+
 ### What the results mean
 
-**The claim store is what separates the systems. Not agency.**
-`fixed_claims` has one forced lookup, no choice of tool, no second step and
-no corrective check. It scores exactly what the full agent scores.
+**No fixed pipeline answers both kinds of question.** `fixed_claims` fails
+all four text and figure questions, because its only tool is the claim
+store. `fixed_rag` fails all seven numeric ones, because the numbers are not
+findable in prose. Only the agent does both. That is what tool choice buys:
+three points.
 
-This ablation was built to test whether runtime tool choice was doing the
-work. It is not, on this question set. Agency would be needed for a question
-that requires two different tools, or one where the first query comes back
-wrong and has to be rewritten. This set has neither.
+**The claim store is what makes numeric questions answerable at all.**
+`fixed_rag` scores 0/7 on them, with gold-paper recall of 0.00 and 0.12.
+Both claim-store systems reach 1.00.
 
-**Text search cannot answer these questions.** Recall@5 is 0.00 on the
-answerable questions and 0.12 on the divergent ones. Both claim-store
-systems reach 1.00. The values live in results grids, and grids do not rank
-as prose.
+**Text retrieval is still needed.** `fixed_claims` scores 0/4 on prose and
+figure questions. Neither representation is enough on its own.
 
-**The two text-based systems tie at 4/11, for different reasons.**
-`llm_only` abstains on all eleven, so it is honest and useless. `fixed_rag`
-abstains on the three answerable questions and answers all four divergent
-ones confidently from the wrong source. The same score, two different
-failure modes. The per-class rows show it.
-
-**The unanswerable class does not separate the systems.** All four score
-4/4. It only means something read next to the answerable column, where
-`llm_only` and `fixed_rag` score 0/3. Abstaining on everything is not
+**The two weakest systems tie on the unanswerable class, for different
+reasons.** `llm_only` abstains on all fifteen questions, so it is honest and
+useless. `fixed_rag` abstains on the numeric ones and answers the divergent
+ones confidently from the wrong source. The per-class rows show the
+difference that the total hides. Abstaining on everything is not
 calibration. It is silence.
 
-**No fabricated citations from the claim-store systems.** Across 59
-value-bearing sentences, every citation resolved to a record that was
-actually retrieved, and every reported number appeared in it. The one
-failure in the whole evaluation was `fixed_rag`: it produced two numeric
-claims and cited evidence it had not retrieved for one of them.
+**No fabricated citations from the agent.** Across 48 value-bearing
+sentences, every citation resolved to a record that was actually retrieved,
+and every reported number appeared in it. The one failure in the whole
+evaluation was `fixed_rag`, which produced two numeric claims and cited
+evidence it had not retrieved for one of them.
 
-**No memorisation leak.** Under hold-out every system drops to exactly 4/11,
-the four unanswerable questions. All seven numeric questions are abstained,
-with nothing fabricated. All four systems also abstained on CIFAR-10
-accuracy, a widely published number, with the full corpus available. So the
-abstentions are not luck.
+### Why the question set is the main limitation
+
+The size of the set is not the problem. The **variety** is. And this is not
+a guess, because changing the variety changed the conclusion.
+
+The first version had 11 questions, and every one of them needed the same
+tool. On that set `fixed_claims` tied the agent at 11/11, and the conclusion
+was that runtime tool choice added nothing.
+
+Adding four questions that need different tools changed that conclusion. The
+agent went to 14/15 and `fixed_claims` stayed at 11/15. The same change also
+exposed the `f01` tool-choice failure, which the earlier set could not see.
+
+So one conclusion was an artifact of the question set. A larger and more
+varied set would very likely expose more failures of the same kind. These
+results describe what 15 questions can show, not the limit of the system.
+
+What a bigger set should add:
+
+- questions that need two tools in sequence, such as a lookup and then a
+  computed gap
+- questions where the first query returns the wrong thing and must be
+  rewritten
+- figure questions whose answer is only in the image, with no caption text
+  that `retrieve_text` could find instead
+- more than one question per failure mode, so a single result is not one
+  data point
 
 ## Data analysis
 
@@ -563,6 +712,21 @@ real. The citation resolves. The sentence audit labels it `supported`. Only
 the evidence status over the claim store catches that the question was not
 answered.
 
+**A text question. The agent picks the text index and cites the paper.**
+
+> Channel selection for multivariate time series classification involves
+> selecting a subset of channels (or features) from the multivariate time
+> series data to improve the performance of the classification model. […]
+> The method described in (2206.09274v2 p6) adapts feature selection methods
+> from scikit-learn to work with multivariate time series data, considering
+> each channel as a single feature.
+
+**A figure question. The agent picks the figure tool.**
+
+> The figure shows the architecture of the Gated Transformer Networks (GTN),
+> which consists of two main components: a time channel module and a time
+> step module […]
+
 **Missing evidence. The agent abstains instead of recalling.**
 
 > The indexed corpus does not answer what accuracy is reported on the
@@ -570,7 +734,8 @@ answered.
 
 (produced under hold-out, with the gold papers hidden from every tool)
 
-**Figure inspection. Returned as interpretation, never as evidence.**
+**What the figure tool actually returns.** Caption and vision reading are
+two separate labelled fields:
 
 > Table from 2103.14438v1 p3.
 >
@@ -581,30 +746,57 @@ answered.
 > methods on a set of datasets. The methods listed in the table are: MLP,
 > FCN (Fully Connected Network), ResNet, Encoder, MCNN, t-LeNet, MCDCNN,
 > Time-CNN, TWIESN (Time-Weighted Intra-Event Sequence Network), GTN
-> (Generalized Time Series). The table shows the accuracy or performance
-> metrics for each method on different datasets, such as AUSLAN,
-> ArabicDigits, CMUSubject1, CharacterTrajectories, ECG, JapaneseVowels,
-> KickvsPunch, Libras, NetFlow, UWave, Wafer, WalkvsRun, and PEMS.
+> (Generalized Time Series) […]
 
-The 3B model reads the structure correctly. Every method and dataset name is
-right. It reports **no values at all**. And it invents three acronym
-expansions: GTN is a Gated Transformer Network, FCN is Fully Convolutional,
-TWIESN is a Time Warping Invariant Echo State Network.
+The 3B model reads the structure correctly here. Every method name is right.
+It reports **no values at all**. And it invents three acronym expansions:
+GTN is a Gated Transformer Network, FCN is Fully Convolutional, TWIESN is a
+Time Warping Invariant Echo State Network.
 
-So the caption and the reading are returned as two separate labelled fields.
-The reading is never cited as a value. The citation check would reject it
-anyway, because the numbers are not in the evidence record. Figures are used
-to find out **what** a table reports. The numbers come from `query_claims`.
+It is also not stable. On a second run over the same image, with a different
+question, it listed the **datasets** as if they were the compared methods.
+One run right, one run wrong.
+
+So the caption and the reading are returned separately, the reading is never
+cited as a value, and the citation check would reject it anyway because the
+numbers are not in the evidence record. Figures are used to find out **what**
+a table reports. The numbers come from `query_claims`.
+
+## Reproducibility
+
+- **Python 3.14.** `requirements.txt` holds minimum version bounds rather
+  than exact pins, so pip can pick releases with Python 3.14 wheels. Pinning
+  exact versions first caused source builds to fail.
+- **Every model call is cached on disk**, keyed by a hash of the whole prompt
+  and the tool schemas. So long runs are restartable, and changing a prompt
+  or a tool description invalidates its own cache entries. An earlier version
+  hashed only the prompt, and a changed tool description silently replayed
+  old replies.
+- **Temperature 0** for the agent, a fixed seed in `candidates.py`, and
+  `GroupKFold` is deterministic. Re-running the evaluation or the analysis on
+  the same data gives the same numbers.
+- **Committed:** `data/papers.json`, `data/collection_meta.json`,
+  `data/claims.db`, `data/figures.json`, `questions.yaml`, and the evaluation
+  and analysis outputs. From a clean clone this is enough to run
+  `fixed_claims`, `query_claims`, `run_python`, `analysis.py` and the
+  model-free `sanity_check.py` stages. The text index and the figure crops
+  are derived and not committed, so `retrieve_text`, `inspect_figure` and the
+  full `agent` need `ingest.py` and `index.py` to be run first.
+- **Not reproducible:** arXiv search results change over time, so
+  `collect.py` will not return the same 88 papers. `papers.json` records the
+  exact ids that were used.
+- **Each stage has a check** (`sanity_check.py`), including 23 verifier cases
+  that run without a model or an index.
 
 ## Limitations
 
-Split into two groups: what the method does not establish, and what the
-measurements cannot separate. Each one says what would be needed to fix it.
+Two groups: what the method does not establish, and what the measurements
+cannot separate. Each one says what would be needed to fix it.
 
 ### What the method does not establish
 
 **The central idea is not validated.** Claims are grouped by (dataset,
-metric) across methods. So legitimate differences between methods and real
+metric) across methods. So real differences between methods and real
 disagreement between papers are not separated. The analysis above shows
 method explains only 11–15% of the within-dataset spread.
 
@@ -619,27 +811,34 @@ are not guaranteed to measure the same thing.
 *To fix:* extract the metric definition from the paper's text, not just the
 column header.
 
-**Agency is untested, not disproven.** `fixed_claims` matches the agent, so
-on single-lookup questions runtime control flow adds nothing. The `missing`
-status reliably produces abstention, but it never routed to
-`search_literature` on real data.
+**Tool choice follows surface keywords.** `f01` is a figure question that
+contains the word accuracy, so it was routed to the claim store and failed.
+One failure in eleven, with a known cause.
 
-*To fix:* add a question class that needs two tools, or where the first
-query must come back wrong.
+*To fix:* route on the question's target, not on its vocabulary. A small
+classifier over question type would be the direct approach.
 
-**The agent fabricated tool arguments once.** On one question it filled in a
-dataset and a metric the question never mentioned, checked that one cell,
-and abstained. The answer was right. The justification did not support it,
-and the scorer counted it correct.
+**The corrective route to literature search is never taken.** The `missing`
+status reliably produces abstention, with wording traceable to the injected
+instruction. In 15 questions it never led to `search_literature`, including
+on `u04`, where an arXiv search was the right move.
+
+*To fix:* make the `missing` correction name one tool instead of offering a
+choice, and measure whether the search then fires.
+
+**The agent fabricated tool arguments.** On `u04` it filled in a dataset and
+a metric the question never mentioned, checked that one cell, and abstained.
+The answer was right. The justification did not support it, and the scorer
+counted it correct.
 
 *To fix:* reject tool arguments that do not appear in the question, and
 score the trace as well as the answer.
 
 ### What the measurements cannot separate
 
-**The gold standard is partly circular.** Gold values come from the same
-extractor the agent reads. So the numeric questions measure internal
-consistency as much as correctness.
+**The gold standard is partly circular.** Gold values for numeric questions
+come from the same extractor the agent reads. So those questions measure
+internal consistency as much as correctness.
 
 *To fix:* hand-check a random sample of claims against the PDFs. This is the
 single most useful missing measurement in the project.
@@ -655,23 +854,33 @@ tests the upper bound.
 *To fix:* learn the table filter from labelled tables instead of hand-coding
 it, and make the range check two-sided.
 
+**Prose and figure questions are scored by citation only.** A correct
+citation does not prove the content is right. For `f01` the vision model
+named the datasets as if they were the methods, and a citation-only score
+would have passed that answer if the agent had cited the paper.
+
+*To fix:* add content checks for prose answers, which needs either hand
+annotation or a second extraction step.
+
 **Abstention is detected crudely.** An answer that reports no number counts
 as an abstention. So vague prose is counted as abstaining.
 
 *To fix:* score abstention from the evidence status and the trace, not from
 the text.
 
-**n = 11.** No confidence interval and no significance claim is possible.
-These results are demonstrated failure modes, not a performance comparison.
+**The vision reading is not stable.** On two runs over the same table image,
+the 3B model named the compared methods correctly once and named the datasets
+as the methods once.
 
-**Figures are not evaluated.** No gold question exercises `inspect_figure`,
-so its contribution to answers is shown but not measured.
+**n = 15, and only 11 questions separate the systems.** The four unanswerable
+questions score 4/4 for every system. Three of the four divergent questions
+also draw on the same pair of papers. No confidence interval or significance
+claim is possible. These are demonstrated failure modes, not a performance
+comparison.
 
 **The corpus is partly selected on an observed outcome.** One arXiv query
 (`UEA archive OR UCR archive`) was added after an early run showed no
-cross-paper overlap. Also, re-running `collect.py` will not return the same
-88 papers, because arXiv search results change over time. `papers.json`
-records the exact ids that were used.
+cross-paper overlap.
 
 **`run_python` is not a sandbox.** It filters the source string. That is a
 limitation, not a security claim.
@@ -684,7 +893,8 @@ stage myself.
 
 The decisive fixes came from looking at real output, not from a first draft:
 
-- Two-column text interleaving, which no automated check caught.
+- Two-column text interleaving, which no automated check caught. Found by
+  reading three chunks by eye.
 - A metric-matching bug that silently threw away every extracted claim.
 - A retry prompt that caused fabrication. It invented `MethodA` and
   `Dataset2` with values exactly 0.0 and 1.0. Those matched across papers
@@ -694,3 +904,8 @@ The decisive fixes came from looking at real output, not from a first draft:
 - A hold-out test that leaked the answer through a summary line.
 - A citation audit that reported 13 formatting differences as fabrications,
   until each failure was inspected one by one.
+- A cache that hashed the prompt but not the tool schemas, so a changed tool
+  description silently replayed old replies and a fixed bug looked unfixed.
+- An empty-reply fallback that told the model to "give your final answer
+  now", which made it answer a definition question from memory with no tool
+  call at all.

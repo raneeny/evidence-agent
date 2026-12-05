@@ -37,18 +37,32 @@ SYSTEM = """You answer questions about a corpus of time series classification pa
 Rules:
 1. Answer only from what the tools return. You have no other knowledge of
    this corpus.
-2. Every number you report must carry its source in parentheses, copied
-   character for character from the tool's line. The tool prints it as
-   (2305.16642v1 p20), so you write (2305.16642v1 p20). Never write the
-   words paper_id, dataset or metric in an answer, and never write a
-   citation the tool did not print.
+2. 2. Every number and every statement you take from a paper must carry its
+   source in parentheses, copied character for character from the tool's
+   line. The tool prints it as (2305.16642v1 p20), so you write
+   (2305.16642v1 p20). Never write the words paper_id, dataset or metric in
+   an answer, and never write a citation the tool did not print.
 3. If the evidence gives different values for the same dataset and metric,
    report the range and attribute each value to its own paper and method.
    Do not pick one number and present it as the answer.
 4. If the tools return nothing relevant, say that the corpus does not answer
    the question. Never fall back on what you remember.
 5. When you have enough evidence, give the final answer as plain text with
-   no further tool calls."""
+   no further tool calls.
+   
+Choosing a tool:
+- query_claims: a reported number for a dataset or a method.
+- retrieve_text: anything else. Definitions, how a method works, what a
+  paper does or claims.
+- inspect_figure: when the answer is likely inside a figure or table image.
+- run_python: to compute over claim values, such as a gap or a mean.
+- search_literature: only when the local corpus has nothing.
+
+6. Always call at least one tool before you answer. Never answer from
+   memory without looking first.
+7. Only use argument values that appear in the question. Never invent a
+   dataset, method or metric that the question did not name.
+   """
 
 NO_TOOLS_SYSTEM = """You answer questions about time series classification.
 
@@ -64,14 +78,16 @@ write the word paper_id. If the passages do not contain the answer, say so.
 Do not use knowledge from outside the passages."""
 
 
-def cache_key(messages, model):
-    """In: the message list and the model name. Does: hashes them together.
-    Returns: a short stable string, so an identical conversation is read
-    from disk instead of re-run. Because the system prompt is part of the
-    key, changing a prompt invalidates its cache entries automatically."""
-    blob = json.dumps({"model": model, "messages": messages}, sort_keys=True)
-    return hashlib.sha256(blob.encode()).hexdigest()[:16]
+def cache_key(messages, model, schemas=None):
+    """In: the message list, the model name, and the tool schemas. Does:
+    hashes them together. Returns: a short stable string.
 
+    The schemas are part of the key. A tool description changes what the
+    model does, so a cached reply from an older description must not be
+    reused."""
+    blob = json.dumps({"model": model, "messages": messages,
+                       "tools": schemas}, sort_keys=True)
+    return hashlib.sha256(blob.encode()).hexdigest()[:16]
 
 def chat(messages, schemas, cache_dir, model=MODEL):
     """In: the conversation so far, the tool schemas (None to forbid tools),
@@ -80,7 +96,7 @@ def chat(messages, schemas, cache_dir, model=MODEL):
     Returns: the model's message dict - "content", maybe "tool_calls"."""
     path = None
     if cache_dir:
-        path = pathlib.Path(cache_dir) / f"chat-{cache_key(messages, model)}.json"
+        path = pathlib.Path(cache_dir) / f"chat-{cache_key(messages, model, schemas)}.json"
         if path.exists():
             return json.loads(path.read_text())
 
@@ -170,7 +186,10 @@ def run(question, cache_dir=None, max_steps=MAX_STEPS):
         # it and spend a step asking plainly.
         trace.append({"step": step + 1, "correction": "empty reply"})
         messages.append({"role": "user",
-                         "content": "Give your final answer now, as plain text."})
+                         "content": "Give your final answer now, as plain text. "
+                                    "Use only what the tools returned. If no "
+                                    "tool returned relevant evidence, say that "
+                                    "the corpus does not answer the question."})
 
     final = chat(messages, None, cache_dir)
     answer = (final.get("content") or "").strip()
