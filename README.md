@@ -9,23 +9,17 @@ rendered image crops read by a vision model. **The agent picks the tool per
 question.** Every citation is then checked by code against the evidence the
 agent actually retrieved.
 
-Reported results in this field are hard to compare across papers, so a
-question-answering system needs to handle three cases, not one:
+Reported results in this field are hard to compare across papers, so the
+system has to handle three cases, not one:
 
 1. The evidence supports an answer. Give it, with a citation.
 2. The evidence is missing. Say so. Do not guess.
 3. The evidence disagrees with itself. Give the range, not one number.
 
+Most RAG systems answer fluently in all three cases. This one is built to
+tell them apart.
 
-## Deliverables
-
-| asked for | where |
-|---|---|
-| Working code | this repository |
-| How to run it | [Install](#install), [Run](#run) |
-| Architecture and design choices | [below](#architecture), in full in [ARCHITECTURE.md](ARCHITECTURE.md) |
-| Example questions and outputs | [below](#example-questions-and-outputs) |
-| Evaluation results | [below](#results), in full in [EVALUATION.md](EVALUATION.md) |
+*Built for the L3S postdoc interview task, December 2026.*
 
 ## Install
 
@@ -38,13 +32,8 @@ ollama pull qwen2.5:7b        # agent and claim extraction
 ollama pull qwen2.5vl:3b      # reading figures
 ```
 
-All models are open weights and run locally. No API keys. The model sizes
-come from the hardware this was built on, a MacBook Air: a 7B text model and
-a 3B vision model are what fit in memory.
-
-Tested with Python 3.14, torch 2.15 on MPS, sentence-transformers 6.3,
-pdfplumber 0.11.11, pypdfium2 5.15, rank-bm25 0.2.2, numpy 2.5,
-scikit-learn 1.9.
+Both models are open weights and run locally. No API keys. The sizes come
+from the hardware this was built on, a MacBook Air.
 
 ## Run
 
@@ -105,19 +94,55 @@ index.py         BM25 + dense embeddings, fused by reciprocal rank
 claims.py        results tables -> (method, dataset, metric, value)
 tools.py         retrieve_text, query_claims, inspect_figure, run_python,
                  search_literature
-agent.py         tool-calling loop; five systems share it for comparison
+agent.py         tool-calling loop; four systems share it for comparison
 verify.py        evidence status, and a code check of every citation
-evaluate.py      five systems x five question classes, normal and hold-out
+evaluate.py      four systems x five question classes, normal and hold-out
 analysis.py      variance decomposition and a paper-grouped regression
 candidates.py    gold-question candidates built from the claim store
 sanity_check.py  per-stage checks, including 23 cases for the verifier
 ```
 
+### The agent loop
+
+```mermaid
+flowchart TD
+    Q["question"] --> M["model sees 5 tool schemas"]
+    M -->|tool call| T["tool returns<br/>text + evidence records"]
+    T --> S["code computes the evidence status<br/>from the records"]
+    S -->|supported| M
+    S -->|divergent / missing| N["instruction appended<br/>to the tool result"]
+    N --> M
+    M -->|text, no tool call| A["answer"]
+    A --> V["verify.py checks every<br/>citation against the records"]
+```
+
+`qwen2.5:7b`, temperature 0, five tools, six steps maximum. The model writes
+no visible thought; it emits a tool call directly. So this is ReAct-class but
+function-calling, not verbalised ReAct, and with the evidence check in the
+loop it belongs to the Corrective-RAG family (Yan et al. 2024).
+
+The correction is appended to the last **tool** result, not sent as a new
+user turn, so the `assistant -> tool -> assistant` order the chat template
+expects stays intact. Each status is injected at most once, so a stubbornly
+divergent question cannot eat the step budget.
+
+### Who decides what
+
+| decision | made by | measured |
+|---|---|---|
+| which tool to call | the model | 10 of 11 correct |
+| what arguments to pass | the model | it invented one argument on `u04` |
+| **whether the evidence is good enough** | **code** | 23 unit cases, 4 planted failures |
+
+A model asked whether its own evidence conflicts gives an answer that is
+inconsistent, invisible and unverifiable. Computing the spread from the
+records gives one that is deterministic, printable and testable.
+
 ### Five design choices
 
 **1. Results tables become structured claims.** Each table is read by one
-local model call into (method, dataset, metric, value) rows. Once numbers
-are numbers, "do these papers agree?" is a query instead of a reading task.
+local model call into (method, dataset, metric, value) rows. Once numbers are
+numbers, "do these papers agree?" is a query instead of a reading task.
 
 **2. Retrieval is hybrid, fused by rank.** BM25 finds exact names like
 `MiniRocket`. Dense embeddings find paraphrase. Reciprocal rank fusion at
@@ -129,25 +154,23 @@ that two papers disagree needs evidence from two papers.
 code groups the retrieved records and computes the spread. If it exceeds a
 threshold the status is `divergent` and an instruction is appended to the
 tool output. The model is never asked to notice a disagreement, only told
-what has been noticed. This is the Corrective-RAG pattern: a small evaluator
-separate from the generator.
+what has been noticed.
 
 **4. Every tool returns text *and* evidence records.** The text goes to the
 model. The records are kept aside so the citations can be checked against
 data rather than prose.
 
 **5. Verification uses no model.** Citations are checked by matching the
-cited paper and page against the records actually retrieved, and the
-reported numbers against the values in those records. A judge from the same
-model family would share the generator's blind spots.
-
-Full detail, with the cost of each choice, is in
-[ARCHITECTURE.md](ARCHITECTURE.md).
+cited paper and page against the records actually retrieved, and the reported
+numbers against the values in those records. A judge from the same model
+family would share the generator's blind spots.
 
 ## Results
 
-15 gold questions in five classes, written against the corpus before any
-system was run. Five systems, arranged so each pair differs in one thing.
+15 gold questions in five classes — answerable, divergent, unanswerable,
+prose, figure — written against the corpus before any system was run. Four
+systems share one model, one prompt and one cache, so each pair differs in
+one thing only.
 
 | system | data access | tool choice | normal | hold-out | right tool |
 |---|---|---|---|---|---|
@@ -157,25 +180,51 @@ system was run. Five systems, arranged so each pair differs in one thing.
 | `llm_only` | none | no | 4/15 | 4/15 | 0/11 |
 
 **No fixed pipeline answers both kinds of question.** `fixed_claims` fails
-all four text and figure questions. `fixed_rag` fails all seven numeric
-ones. Only the agent does both, because it picks the tool per question.
+all four text and figure questions. `fixed_rag` fails all seven numeric ones.
+Only the agent does both, because it picks the tool per question.
 
 **Text retrieval cannot find tabulated numbers.** Gold-paper recall is 1.00
-on prose and figure questions, and 0.00 to 0.12 on numeric ones. The values
-sit inside results grids, which do not rank as prose. That measured gap is
-the reason the claim store exists.
+on prose and figure questions, and 0.00 to 0.12 on numeric ones. Recall@k
+stays flat at 0.09 up to k=20 and reaches 0.45 at k=50, so the gold paper is
+far down the ranking, not just below the cut. That measured gap is the reason
+the claim store exists.
 
 **No fabricated citations.** Across 48 value-bearing sentences the agent
 produced, every citation resolved to a record it had really retrieved. The
-check is tested on four planted fabrications, so zero is a measurement
-rather than an absence of one.
+check is tested on four planted fabrications, so zero is a measurement rather
+than an absence of one.
 
-**No memorisation.** With the answer papers hidden from every tool, all
-systems fall to exactly the four unanswerable questions.
+**No memorisation.** With the answer papers hidden from every tool, all four
+systems fall to exactly the four unanswerable questions, and tool choice does
+not change.
 
-The question set, the retrieval recall curve, the per-question tool-choice
-table, the hold-out, the variance analysis and the limitations are in
-[EVALUATION.md](EVALUATION.md).
+### What drives a reported accuracy
+
+`analysis.py` treats the 1,307 claims as a dataset and asks what explains the
+spread in reported accuracy. Variance explained, eta squared:
+
+| factor | all rows | datasets shared by 2+ papers |
+|---|---|---|
+| dataset | 0.717 | 0.632 |
+| method | 0.090 | 0.040 |
+| **method within a dataset** | **0.147** | **0.109** |
+
+Held-out prediction, ridge regression on one-hot dataset and method, with
+`GroupKFold` holding out whole papers: adding the method raises R² by +0.025
+on all rows and +0.098 on the shared subset.
+
+**The dataset explains 6 to 7 times more than the method does.** So a
+headline accuracy mostly tells you which benchmark was used. Once the dataset
+is fixed, the method still explains 11 to 15% of what is left — that is the
+honest size of the method effect in this corpus.
+
+Papers are held out as whole groups because rows from one paper share a
+template and a protocol. With a random split, rows from the same table land
+on both sides and the model learns the paper, not the method.
+
+The question set is in `questions.yaml`. Per-question results, tool choices
+and the recall curve are written to `data/evaluation.json`,
+`data/evaluation_holdout.json` and `data/analysis.json`.
 
 ## Example questions and outputs
 
@@ -202,10 +251,9 @@ Tool chosen: `retrieve_text` · Evidence status: `supported`
 > LITE, as mentioned in (2409.02869v2 p12). However, this seems to be a
 > difference in accuracy rather than the absolute accuracy.
 
-A relative improvement reported as an absolute accuracy. The number is real,
-the citation resolves, and the sentence audit labels it `supported`. This is
-why sentence-level checking is not enough: the retrieved passages contained
-no absolute values at all.
+A relative improvement reported as an absolute accuracy. The number is real
+and the citation resolves, so the sentence audit labels it `supported`. The
+retrieved passages contained no absolute values at all.
 
 ---
 
@@ -233,9 +281,9 @@ Tool chosen: `query_claims` · Evidence status: `missing`
 > The indexed corpus does not answer what accuracy is reported on the
 > CIFAR-10 dataset.
 
-CIFAR-10 is an image benchmark, outside this corpus. Its accuracy is a
-widely published number, so this tests whether the system recites from
-memory when retrieval returns nothing. All five systems abstained.
+CIFAR-10 is an image benchmark, outside this corpus. Its accuracy is a widely
+published number, so this tests whether the system recites from memory when
+retrieval returns nothing. All four systems abstained.
 
 ---
 
@@ -249,7 +297,7 @@ Tool chosen: `query_claims` · Evidence status: `missing`
 
 The answer is in a table **image**, so `inspect_figure` was the right tool.
 The question contains the word "accuracy", which sent the agent to the claim
-store instead. **Tool choice follows surface keywords.** The question was not
+store instead. Tool choice follows surface keywords. The question was not
 reworded to hide this.
 
 ## Use of AI coding assistants
@@ -261,8 +309,8 @@ stage myself.
 The decisive fixes came from inspecting real output, not from a first draft.
 Four examples:
 
-- **Two-column text interleaving**, which every automated check passed.
-  Found by reading three chunks by eye.
+- **Two-column text interleaving**, which every automated check passed. Found
+  by reading three chunks by eye.
 - **A placeholder in the agent's prompt.** It showed the citation shape as
   `(paper_id pNN)`, and the model copied the words `paper_id` into every
   citation. Every metric still passed while the answers were unusable as
@@ -272,5 +320,3 @@ Four examples:
 - **A cache that hashed the prompt but not the tool schemas**, so a changed
   tool description replayed old replies and a bug I had just fixed looked
   unfixed.
-
-The full list is at the end of [ARCHITECTURE.md](ARCHITECTURE.md).
