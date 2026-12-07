@@ -2,8 +2,7 @@
 Step 4 of the pipeline: turn results tables into structured claims, then
 find where papers disagree.
 
-A claim is a (method, dataset, metric, value) tuple -- the same shape the
-ORKG leaderboard work uses for empirical AI papers. Once claims are
+A claim is a (method, dataset, metric, value) tuple. Once claims are
 structured, "do these papers agree?" becomes a query rather than a
 reading task.
 
