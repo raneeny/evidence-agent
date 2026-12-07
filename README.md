@@ -194,7 +194,9 @@ stays flat at 0.09 up to k=20 and reaches 0.45 at k=50, so the gold paper is
 far down the ranking, not just below the cut. That measured gap is the reason
 the claim store exists.
 
-**No fabricated citations.** Across 48 value-bearing sentences the agent
+The checker was corrected twice during development, both times in the system's favour, 
+so it is validated by planted failures rather than by field use. 
+Across 48 value-bearing sentences the agent
 produced, every citation resolved to a record it had really retrieved. The
 check is tested on four planted fabrications, so zero is a measurement rather
 than an absence of one.
@@ -220,8 +222,7 @@ on all rows and +0.098 on the shared subset.
 
 **The dataset explains 6 to 7 times more than the method does.** So a
 headline accuracy mostly tells you which benchmark was used. Once the dataset
-is fixed, the method still explains 11 to 15% of what is left — that is the
-honest size of the method effect in this corpus.
+is fixed, the method still explains 11 to 15% of what is left — that is the size of the method effect in this corpus, before extraction noise.
 
 Papers are held out as whole groups because rows from one paper share a
 template and a protocol. With a random split, rows from the same table land
@@ -230,6 +231,19 @@ on both sides and the model learns the paper, not the method.
 The question set is in `questions.yaml`. Per-question results, tool choices
 and the recall curve are written to `data/evaluation.json`,
 `data/evaluation_holdout.json` and `data/analysis.json`.
+
+### What these numbers do not show
+
+- **n = 15.** One question is 6.7 points. These results show failure modes,
+  not a performance ranking.
+- **Gold numeric answers come from the same extractor the agent queries**, so
+  numeric questions partly measure internal consistency.
+- **Coverage is narrow.** 11 of 88 papers produced claims, and 59% of raw
+  extracted claims were rejected by the validity checks.
+- **"Divergent" is spread, not conflict.** No cell in this corpus is reported
+  by two papers, so the spread is within one paper's table of baselines.
+- **Tool choice follows surface keywords** (see `f01`), and
+  `search_literature` never fired.
 
 ## Example questions and outputs
 
@@ -304,6 +318,7 @@ The answer is in a table **image**, so `inspect_figure` was the right tool.
 The question contains the word "accuracy", which sent the agent to the claim
 store instead. Tool choice follows surface keywords. The question was not
 reworded to hide this.
+
 
 ## Use of AI coding assistants
 
