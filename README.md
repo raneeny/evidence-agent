@@ -16,10 +16,6 @@ system has to handle three cases, not one:
 2. The evidence is missing. Say so. Do not guess.
 3. The evidence disagrees with itself. Give the range, not one number.
 
-Most RAG systems answer fluently in all three cases. This one is built to
-tell them apart.
-
-*Built for the L3S postdoc interview task, December 2026.*
 
 ## Install
 
@@ -116,15 +112,24 @@ flowchart TD
     A --> V["verify.py checks every<br/>citation against the records"]
 ```
 
-`qwen2.5:7b`, temperature 0, five tools, six steps maximum. The model writes
-no visible thought; it emits a tool call directly. So this is ReAct-class but
-function-calling, not verbalised ReAct, and with the evidence check in the
-loop it belongs to the Corrective-RAG family (Yan et al. 2024).
+`qwen2.5:7b`, temperature 0, five tools, six steps maximum.
 
-The correction is appended to the last **tool** result, not sent as a new
-user turn, so the `assistant -> tool -> assistant` order the chat template
-expects stays intact. Each status is injected at most once, so a stubbornly
-divergent question cannot eat the step budget.
+**The agent chooses the tool. Code judges the evidence.** That split is the
+design. A model asked whether its own evidence is good enough gives an
+answer that cannot be checked, so that question is never put to it. Instead
+the records it retrieved are grouped and measured, and the result is handed
+back to it as a fact about its own evidence.
+
+This places the system in the Corrective-RAG family (Yan et al. 2024): a
+small evaluator, separate from the generator, grades the retrieved evidence
+and triggers a corrective action. The evaluator here is arithmetic over the
+records, so it is deterministic, printable and unit-tested.
+
+The reasoning is not verbalised. The model emits a tool call directly rather
+than writing a thought first, so the loop is ReAct-class but
+function-calling. The trade is deliberate: the *action* is auditable and the
+*reason* is not. For a 7B model, a written thought is prose that cannot be
+verified, while a tool call is a fact that can be.
 
 ### Who decides what
 
@@ -305,18 +310,3 @@ reworded to hide this.
 The code was written in dialogue with Claude (Anthropic). I set the design
 and the research framing, reviewed every change, and ran and diagnosed every
 stage myself.
-
-The decisive fixes came from inspecting real output, not from a first draft.
-Four examples:
-
-- **Two-column text interleaving**, which every automated check passed. Found
-  by reading three chunks by eye.
-- **A placeholder in the agent's prompt.** It showed the citation shape as
-  `(paper_id pNN)`, and the model copied the words `paper_id` into every
-  citation. Every metric still passed while the answers were unusable as
-  evidence.
-- **A hold-out test that leaked the answer** through a summary line, and so
-  reported a memorisation leak that did not exist.
-- **A cache that hashed the prompt but not the tool schemas**, so a changed
-  tool description replayed old replies and a bug I had just fixed looked
-  unfixed.
