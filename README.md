@@ -187,8 +187,8 @@ one thing only.
 | `llm_only` | none | no | 4/15 | 4/15 | 0/11 |
 
 **No fixed pipeline answers both kinds of question.** `fixed_claims` fails
-all four text and figure questions. `fixed_rag` fails six of the seven
-numeric ones. Only the agent does both, because it picks the tool per
+all four text and figure questions. `fixed_rag` fall seven numeric ones. 
+Only the agent does both, because it picks the tool per
 question.
 
 **Text retrieval cannot find tabulated numbers.** Gold-paper recall is 1.00
