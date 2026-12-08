@@ -232,18 +232,6 @@ The question set is in `questions.yaml`. Per-question results, tool choices
 and the recall curve are written to `data/evaluation.json`,
 `data/evaluation_holdout.json` and `data/analysis.json`.
 
-### What these numbers do not show
-
-- **n = 15.** One question is 6.7 points. These results show failure modes,
-  not a performance ranking.
-- **Gold numeric answers come from the same extractor the agent queries**, so
-  numeric questions partly measure internal consistency.
-- **Coverage is narrow.** 11 of 88 papers produced claims, and 59% of raw
-  extracted claims were rejected by the validity checks.
-- **"Divergent" is spread, not conflict.** No cell in this corpus is reported
-  by two papers, so the spread is within one paper's table of baselines.
-- **Tool choice follows surface keywords** (see `f01`), and
-  `search_literature` never fired.
 
 ## Example questions and outputs
 
@@ -319,6 +307,39 @@ The question contains the word "accuracy", which sent the agent to the claim
 store instead. Tool choice follows surface keywords. The question was not
 reworded to hide this.
 
+### Limitations
+
+- **No keyword baseline.** The claim is that picking a tool per question
+  helps. The baselines here have no choice at all. A simple three-rule
+  router would show whether the model is needed, or whether these questions
+  are easy to route.
+
+- **The gold answers come from the claim store, not from the PDFs.** The
+  agent reads the same store. So a value extracted wrongly is wrong in both
+  and still scores as correct. The numeric score measures consistency, not
+  truth.
+
+- **The experimental protocol is not stored.** A claim has no train/test
+  split, no number of runs, no averaging method. Two claims with the same
+  method, dataset and metric may not measure the same thing, and the
+  divergence check assumes they do.
+
+- **The tool text and the agent loop are not separated.** The instruction to
+  report a range sits inside the claim tool's own output. `fixed_claims` has
+  no corrective check and also gets 4/4 on divergent questions, so how much
+  the loop adds is still open.
+
+- **Recall is measured per paper, not per chunk.** Gold chunks were never
+  labelled. A paper counts as found even if the retrieved chunk holds no
+  usable value, so this is the generous measure.
+
+- **The question set is small and self-drawn.** 15 questions, so one
+  question is worth 6.7 points. They were written from what the claim store
+  captured, so a table the extractor missed was never asked about.
+
+- **One model, one run, one step.** `qwen2.5:7b` at temperature 0, one run
+  per question. Every question was answered in a single tool call, so the
+  six-step budget was never used.
 
 ## Use of AI coding assistants
 
