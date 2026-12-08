@@ -309,26 +309,6 @@ reworded to hide this.
 
 ### Limitations
 
-- **No keyword baseline.** The claim is that picking a tool per question
-  helps. The baselines here have no choice at all. A simple three-rule
-  router would show whether the model is needed, or whether these questions
-  are easy to route.
-
-- **The gold answers come from the claim store, not from the PDFs.** The
-  agent reads the same store. So a value extracted wrongly is wrong in both
-  and still scores as correct. The numeric score measures consistency, not
-  truth.
-
-- **The experimental protocol is not stored.** A claim has no train/test
-  split, no number of runs, no averaging method. Two claims with the same
-  method, dataset and metric may not measure the same thing, and the
-  divergence check assumes they do.
-
-- **The tool text and the agent loop are not separated.** The instruction to
-  report a range sits inside the claim tool's own output. `fixed_claims` has
-  no corrective check and also gets 4/4 on divergent questions, so how much
-  the loop adds is still open.
-
 - **Recall is measured per paper, not per chunk.** Gold chunks were never
   labelled. A paper counts as found even if the retrieved chunk holds no
   usable value, so this is the generous measure.
